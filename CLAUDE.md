@@ -25,7 +25,7 @@
 - Version: **0.9.0-beta.1** (`mod_version` in `gradle.properties`; only bump it as part of a release).
 - Targets **MC 1.20 through 26.3** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
   1.20.5), and Fabric** → **54 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
-  `//?` blocks and the `legacyRenames` list in `stonecutter.gradle`; the source stays in the 26.x state).
+  `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 - Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.17.0). See
   `USING-CORE.md` for how it resolves and which Core APIs are used. NeroEconomy and NeroQuests are
@@ -46,9 +46,10 @@
 ## Repo layout — flattened cross-loader build
 
 - **The build IS the repo root.** `common/` (shared source spliced into every node), `neoforge/`
-  (ModDevGradle), `forge/` (ForgeGradle), `fabric/` (Fabric Loom). Root build files: `settings.gradle`,
-  `stonecutter.gradle` (the REAL root build script — Stonecutter repoints `buildFileName` here; the root
-  `build.gradle` is inert), `gradle.properties`, `gradlew`, `gradle/`.
+  (ModDevGradle), `forge/` (ForgeGradle), `fabric/` (Fabric Loom). Root build files: `settings.gradle.kts`,
+  `stonecutter.gradle.kts` (the REAL root build script — Stonecutter repoints `buildFileName` here; there is
+  no root `build.gradle.kts`), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
+  (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
   (`:fabric:26.1.2 :fabric:26.2 :fabric:26.3 :neoforge:26.1.2 :neoforge:26.2 :neoforge:26.3
   :forge:26.1.2 :forge:26.2 :forge:26.3`). `common` is NOT a node — its source is spliced via

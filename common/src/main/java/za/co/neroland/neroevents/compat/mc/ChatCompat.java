@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
  * Version seam for player chat/action-bar messages. 26.1 gave {@link Player} {@code sendSystemMessage(Component)}
  * and {@code sendOverlayMessage(Component)}; before that the same two calls were
  * {@code displayClientMessage(Component, false|true)}. The build rewrites {@code x.sendSystemMessage(c)} and
- * {@code x.sendOverlayMessage(c)} to these helpers on Minecraft 1.21.x (see legacyRenames in stonecutter.gradle),
+ * {@code x.sendOverlayMessage(c)} to these helpers on Minecraft 1.21.x (see legacyRenames in stonecutter.gradle.kts),
  * so the 26.x source keeps calling the player directly.
  */
 public final class ChatCompat {

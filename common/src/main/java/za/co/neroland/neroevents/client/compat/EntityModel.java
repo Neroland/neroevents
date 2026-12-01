@@ -2,7 +2,7 @@ package za.co.neroland.neroevents.client.compat;
 
 // Minecraft 1.21.1 only (empty on every other line). 1.21.2 re-based entity models on render states and a root
 // ModelPart; before it EntityModel took the entity itself. This look-alike (swapped in by an import rewrite in
-// stonecutter.gradle) keeps the 26.x shape: a root part, setupAnim(state) starting from the rest pose, and the
+// stonecutter.gradle.kts) keeps the 26.x shape: a root part, setupAnim(state) starting from the rest pose, and the
 // whole tree drawn by renderToBuffer.
 
 //? if <1.21.2 {

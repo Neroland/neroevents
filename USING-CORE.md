@@ -7,7 +7,7 @@ and is never bundled into the NeroEvents jar.
 
 - The version is pinned once, as `nerolandcore_version` in `gradle.properties` (currently `1.17.0`).
 - Each loader node depends on `za.co.neroland.nerolandcore:nerolandcore-<loader>-<mc>:<version>`.
-- `stonecutter.gradle` resolves it from `mavenLocal()` first (a Core you published locally with Core's
+- `stonecutter.gradle.kts` resolves it from `mavenLocal()` first (a Core you published locally with Core's
   `publishToMavenLocal`), then from Core's GitHub Packages Maven
   (`https://maven.pkg.github.com/Neroland/neroland-core`).
 - GitHub Packages needs credentials even for reads: set the Gradle properties `gpr.user` / `gpr.key`
@@ -21,7 +21,7 @@ The loader manifests require at least the Core version NeroEvents was compiled a
 Core fails with a clear loader message instead of a `NoSuchMethodError` in game:
 
 - NeoForge / Forge: `nerolandcore_version_range = "[${nerolandcoreVersion},2.0)"` in the loader's
-  `build.gradle`, expanded into `neoforge.mods.toml` / `mods.toml`.
+  `build.gradle.kts`, expanded into `neoforge.mods.toml` / `mods.toml`.
 - Fabric: `"nerolandcore": ">=${nerolandcore_version} <2.0.0"` in `fabric.mod.json`.
 
 Bump `nerolandcore_version` and the floor follows automatically.

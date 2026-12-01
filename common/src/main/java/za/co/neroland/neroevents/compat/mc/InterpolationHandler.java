@@ -2,7 +2,7 @@ package za.co.neroland.neroevents.compat.mc;
 
 // Minecraft 1.21.1 - 1.21.4 only (empty on every other line). 1.21.5 added Entity.getInterpolation() and the
 // vanilla InterpolationHandler; before it an entity smoothed client movement itself from lerpTo(..). This
-// look-alike (swapped in by an import rewrite in stonecutter.gradle) does the same linear stepping, and the
+// look-alike (swapped in by an import rewrite in stonecutter.gradle.kts) does the same linear stepping, and the
 // entities feed it from lerpTo(..) in a //? block.
 
 //? if <1.21.5 {
