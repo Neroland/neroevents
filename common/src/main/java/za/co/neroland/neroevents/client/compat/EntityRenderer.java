@@ -2,7 +2,7 @@ package za.co.neroland.neroevents.client.compat;
 
 // Minecraft 1.21.1 - 1.21.8 only (empty on every other line). Before 1.21.9 an entity renderer drew immediately
 // in render(..); 1.21.9 replaced that with submit(.., collector, camera). This base (same simple name, swapped in
-// by an import rewrite in stonecutter.gradle on those lines) declares the 26.x submit(..) and routes the old
+// by an import rewrite in stonecutter.gradle.kts on those lines) declares the 26.x submit(..) and routes the old
 // render(..) call into it, so the renderers compile unchanged. super.submit(..) draws what vanilla's render(..)
 // drew (the name tag). On 1.21.1, which has no render states, it also builds the state from the entity.
 
