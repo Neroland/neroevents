@@ -75,7 +75,7 @@ The build is the repo root, with a flattened cross-loader structure driven by St
 - `fabric/` — Fabric Loom
 - `forge/` — ForgeGradle
 - `neoforge/` — ModDevGradle
-- `stonecutter.gradle.kts` — the real root build script (there is no root `build.gradle.kts`)
+- `stonecutter.gradle.kts` — the real root build script (the root `build.gradle.kts` is a comment-only file kept for Dependabot)
 - `wiki/` — the player wiki, published to the GitHub wiki by CI
 - `tools/` — the asset generator, the lang merger and the build MCP helper
 
