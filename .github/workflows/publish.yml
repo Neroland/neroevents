@@ -165,6 +165,20 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
+      # Trial: keep only the downloaded dependency jars and their metadata between runs, one
+      # cache per cell. Decompiled or remapped Minecraft, transforms and loader tool caches are
+      # left out on purpose, so the cache stays small and nothing built is reused.
+      - name: Restore downloaded dependencies
+        id: deps
+        uses: actions/cache/restore@v4 # v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2/files-2.1
+            ~/.gradle/caches/modules-2/metadata-*
+          key: deps-v1-${{ matrix.loader }}-${{ matrix.mc }}-${{ hashFiles('gradle.properties', '*.gradle.kts', '*/build.gradle.kts') }}
+          restore-keys: |
+            deps-v1-${{ matrix.loader }}-${{ matrix.mc }}-
+
       # --- Neroland Core dependency ---
       # Core is consumed as a published Maven artifact from GitHub Packages (see the
       # NerolandCoreGitHubPackages repo in stonecutter.gradle.kts). The version comes solely from
@@ -194,7 +208,8 @@ jobs:
           # the Gradle plugin portal or a loader maven occasionally fails, and Gradle then
           # disables that repository for the rest of the build. Retry the whole invocation, but
           # only when the log shows a download/network failure; compile and test errors fail
-          # at once. Gradle's own per-request retries are raised too. No dependency cache is used.
+          # at once. Gradle's own per-request retries are raised too. Downloaded jars come from the
+          # per-cell dependency cache when it has them.
           set -o pipefail
           log="$RUNNER_TEMP/gradle-build.log"
           attempts=3
@@ -227,6 +242,15 @@ jobs:
           else
             cmp "$maven.jar" "cell/dist/$jar"
           fi
+
+      - name: Save downloaded dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4 # v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2/files-2.1
+            ~/.gradle/caches/modules-2/metadata-*
+          key: ${{ steps.deps.outputs.cache-primary-key }}
 
       - name: Upload this release cell
         uses: actions/upload-artifact@v7 # v4

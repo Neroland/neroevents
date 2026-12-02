@@ -1,0 +1,82 @@
+name: Dependency cache trial
+
+# Temporary: builds every cell without publishing, so the per-cell dependency cache in
+# publish.yml can be timed cold and warm on main. Run by hand; remove once the trial is done.
+# Privacy (POPIA/GDPR): logs only timings and cache sizes, no personal data.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Trial ${{ matrix.loader }} ${{ matrix.mc }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [fabric, neoforge, forge]
+        mc: ["1.20", "1.20.1", "1.20.2", "1.20.3", "1.20.4", "1.20.5", "1.20.6", "1.21.1", "1.21.3", "1.21.4",
+             "1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3"]
+        exclude:
+          - { loader: neoforge, mc: "1.20" }
+          - { loader: neoforge, mc: "1.20.1" }
+          - { loader: forge, mc: "1.20.5" }
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7 # v6
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDKs 17, 21 and 25
+        uses: actions/setup-java@v6 # v5
+        with:
+          java-version: |
+            17
+            21
+            25
+          distribution: "temurin"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6 # v4
+        with:
+          cache-disabled: true
+
+      - name: Restore downloaded dependencies
+        id: deps
+        uses: actions/cache/restore@v4 # v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2/files-2.1
+            ~/.gradle/caches/modules-2/metadata-*
+          key: deps-v1-${{ matrix.loader }}-${{ matrix.mc }}-${{ hashFiles('gradle.properties', '*.gradle.kts', '*/build.gradle.kts') }}
+          restore-keys: |
+            deps-v1-${{ matrix.loader }}-${{ matrix.mc }}-
+
+      - name: Build this cell
+        env:
+          LOADER: ${{ matrix.loader }}
+          MC: ${{ matrix.mc }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x ./gradlew
+          start=$(date +%s)
+          ./gradlew ":$LOADER:$MC:build" --configure-on-demand --max-workers=2 \
+            -Dorg.gradle.internal.repository.max.retries=5 \
+            -Dorg.gradle.internal.repository.initial.backoff=1000
+          echo "::notice::$LOADER $MC built in $(( $(date +%s) - start ))s, cache hit: ${{ steps.deps.outputs.cache-hit || 'none' }}, cache size: $(du -sh ~/.gradle/caches/modules-2 | cut -f1)"
+
+      - name: Save downloaded dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4 # v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2/files-2.1
+            ~/.gradle/caches/modules-2/metadata-*
+          key: ${{ steps.deps.outputs.cache-primary-key }}
