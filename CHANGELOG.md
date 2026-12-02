@@ -7,10 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-02
+
+### Changed
+
+- Build: the Gradle scripts now apply the shared Neroland convention plugins (`za.co.neroland.*` from
+  neroland-gradle) and keep only what NeroEvents does differently. The NeoForge and Fabric jars are unchanged.
+
 ### Fixed
 
 - Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
   evaluates it.
+- Forge: the `forge` dependency in `mods.toml` is floored at the Forge build the jar compiles against, instead of
+  the major version only.
+- Forge: the bundled Sentry SDK is 8.64.0, the version the code compiles against (was 8.45.0).
+- Forge 1.20.x: the mixin config is now named in the jar manifest and gets its refmap, as on the other loaders.
 
 ## [0.11.1]
 

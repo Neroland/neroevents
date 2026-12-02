@@ -61,6 +61,11 @@
   Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is
   merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 
+- **Shared build conventions.** The scripts apply the `za.co.neroland.*` convention plugins from
+  [neroland-gradle](https://github.com/Neroland/neroland-gradle) (`settings`, `controller`, `neoforge`, `forge`,
+  `fabric`) and hold only what this mod does differently, through the `neroland { }` extension. Change shared build
+  behaviour in neroland-gradle, not here; plugin and loader-tool versions are pinned there.
+
 ## Build & verify
 
 - **Always build the per-node tasks, never a plain `build`** (the vestigial root loader modules fail).
