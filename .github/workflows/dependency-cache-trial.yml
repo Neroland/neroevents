@@ -1,13 +1,10 @@
 name: Dependency cache trial
 
 # Temporary: builds every cell without publishing, so the per-cell dependency cache in
-# publish.yml can be timed cold and warm. Remove this file before the pull request merges.
+# publish.yml can be timed cold and warm on main. Run by hand; remove once the trial is done.
 # Privacy (POPIA/GDPR): logs only timings and cache sizes, no personal data.
 
 on:
-  pull_request:
-    paths:
-      - .github/workflows/dependency-cache-trial.yml
   workflow_dispatch:
 
 permissions:
