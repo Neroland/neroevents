@@ -44,9 +44,11 @@ folder.
 
 ## The companion app
 
-This build of NeroEvents sends nothing to the NeroLink companion app and sends no notifications. When
-that arrives, this page and PRIVACY.md will say exactly what it sends; see
-[NeroLink app and notifications](NeroLink-Companion.md) for what is planned.
+With the NeroLink bridge on the server and the app paired, the app shows the same events the Event
+Console shows plus your own rewards, and nothing about any other player. Notifications are off until you
+turn them on in the app, and contain only an event's name, place and timing. The events you asked to be
+reminded about, and the last few app requests you made, are kept in memory only — never on disk — and
+are removed by `/neroland data eraseme`. See [NeroLink app and notifications](NeroLink-Companion.md).
 
 ## Nothing leaves the server
 

@@ -1,13 +1,10 @@
 # Using NeroLink with NeroEvents
 
-> **Not implemented in this build.** NeroEvents 0.5.0-beta.1 registers **no** NeroLink module: the
-> companion app sees nothing from NeroEvents yet, and no notification is ever sent. This page describes
-> the planned contract so server owners and app developers know what to expect. It may still change
-> before it ships, and only additively.
-
 NeroLink is the Neroland companion bridge: it lets a paired phone see a server's state and send a few
-safe actions. Neroland Core owns the link API (`NeroLinkRegistry`, `LinkAlerts`); NeroEvents will plug
-into it as one module. Nothing in NeroEvents will depend on NeroLink being installed.
+safe actions. Neroland Core owns the link API (`NeroLinkRegistry`); NeroEvents plugs into it as one
+module, registered as the last step of start-up (since 0.12.0). Nothing in NeroEvents depends on NeroLink
+being installed: without the bridge the module is registered and simply never asked. If registration
+fails for any reason, one warning is logged and events work as before.
 
 ## Module
 
@@ -57,31 +54,60 @@ world.
 The app can **never** start, cancel, skip or reweight an event, change zones, or use the privacy
 commands — those stay in the game.
 
+Action results are the bridge's `data` object. A refused action answers a fixed sentence with the
+bridge's error code (`VALIDATION`, `ACTION_DISABLED`, `PLAYER_OFFLINE_REQUIRED`); a rate-limited one
+says `rate limited, retry in <s>s`. Repeating a `requestId` (up to 64 characters, remembered for 10
+minutes) returns the first answer and applies nothing twice.
+
+## Live topic
+
+`neroevents.events` carries two kinds of message:
+
+- **Broadcasts** (`type` = `ANNOUNCED`, `VOTING_OPENED`, `VOTE_CHANGED`, `VOTE_CLOSED`, `STARTED`,
+  `PROGRESS`, `RESOLVED`, `CANCELLED`, `SKIPPED`, `DONE`): the event's ids, definition, phase, the
+  number of players taking part, the vote as numbers while it is open and progress as numbers. They
+  refresh an open app and never notify a phone. Vote and progress changes come at most once per event
+  per second.
+- **Notifications** (`type` = `REMINDER_SOON`, `REMINDER_STARTED`, `REMINDER_CALLED_OFF`, `REWARDED`):
+  sent to one player only, with the event's instance id and a `_notify` object (`title`, `body`,
+  `deepLink`).
+
 ## Notifications
 
-Notifications are off until the player turns them on in the app.
+Notifications are off until the player turns them on in the app (NeroLink's per-module switch for
+NeroEvents). A player who has the app open gets the live update instead of a phone notification.
 
 - **Event reminders** — a "starts soon" note (two minutes before the start by default) for events you
   asked about, a note when such an event starts or is called off, and a note when an event you took
   part in ends and you earned something.
-- **Every server event** — a separate switch, never on by default: a note whenever any event is
-  announced, starts or ends.
 
 Every notification is built from three things only: the event's name, the place and a timing phrase —
-for example *"Meteor Shower on Cindara"* / *"Starts in 10 min."* — plus a link that opens that event. It
+for example *"Meteor Shower on Cindara"* / *"Starts in 2 min."* — plus a link that opens that event. It
 never contains another player's name or id, coordinates, how anyone voted, or what anyone earned. Each
-event sends at most one notification per step, and progress or vote changes never send one. The same
-text may be kept as an alert in Neroland Core's per-player alert list until you acknowledge it.
+event sends at most one notification per step to each player, and progress or vote changes never send
+one. NeroEvents raises no stored alerts.
 
-Which events you asked to be reminded about will be kept in memory only, and forgotten when the event
-ends or the server restarts. NeroEvents itself will store nothing new for the link.
+**Not in this build:** a "every server event" notification (a note whenever any event is announced,
+starts or ends, for players who never asked). The bridge has one notification switch per module, so it
+could not be offered separately from reminders; `linkPushAllEnabled` does not exist. Open apps still see
+every event live through the broadcasts.
+
+Which events you asked to be reminded about is kept in memory only, and forgotten when the event
+starts, ends or is called off, when the server stops, and when your data is erased. NeroEvents stores
+nothing new on disk for the link.
 
 ## Server switches
 
-| Key | Status in this build |
-| --- | --- |
-| `pushNotificationsEnabled` | Present (default `true`). `false` will send no notification or alert about events to anyone; it has no effect until the module ships. |
-| `linkModuleEnabled`, `linkPushAllEnabled`, `linkPushResolvedToContributors`, `linkActionVoteEnabled`, `linkActionClaimEnabled`, `linkActionRemindEnabled`, `linkRemindLeadTicks`, `linkMaxRemindersPerPlayer`, `linkHistoryDefaultLimit` | **Planned, not present yet.** They will switch the module, each kind of notification and each action on and off, and set the reminder lead time and limits. |
+All in `config/neroevents.properties`.
 
-When the module ships, `PRIVACY.md` and the wiki will describe exactly what it sends, and this page will
-lose its "not implemented" notice.
+| Key | Default | What it does |
+| --- | --- | --- |
+| `linkModuleEnabled` | `true` | Offer NeroEvents to the companion app at all (read at start-up). |
+| `pushNotificationsEnabled` | `true` | `false` sends no notification about events to anyone; live rows in open apps still update. |
+| `linkPushResolvedToContributors` | `true` | The "it ended and you earned something" note. |
+| `linkActionVoteEnabled` | `true` | The `vote` action. |
+| `linkActionClaimEnabled` | `true` | The `claim_rewards` action. |
+| `linkActionRemindEnabled` | `true` | The `remind` action (turning it off also stops new reminders; existing ones still notify). |
+| `linkRemindLeadTicks` | `2400` | How long before the start the "starts soon" note goes (200 to 72000 ticks). |
+| `linkMaxRemindersPerPlayer` | `16` | Reminders one player may hold at once (1 to 16). |
+| `linkHistoryDefaultLimit` | `50` | Rows in `history` when the app does not ask for a number (1 to 200). |

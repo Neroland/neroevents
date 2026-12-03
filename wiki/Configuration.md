@@ -72,7 +72,7 @@ which entry was wrong).
 | `destructiveEventsEnabled` | `true` | Allow events that can change blocks. `false` removes them from the schedule and refuses `/neroevents start` for them. |
 | `combatEventsEnabled` | `true` | Allow combat, raid, invasion, boss and war events. |
 | `economyEventsEnabled` | `true` | Allow economy events. |
-| `pushNotificationsEnabled` | `true` | Allow companion-app notifications and stored alerts about events. `false` sends none to anyone (live event rows in the app still update). Has no effect until a NeroLink module is present. |
+| `pushNotificationsEnabled` | `true` | Allow companion-app notifications about events. `false` sends none to anyone (live event rows in the app still update). See [NeroLink app and notifications](NeroLink-Companion.md). |
 | `eventsDisabled` | *(empty)* | Comma-separated event ids that never fire automatically. |
 
 ## Protection
@@ -177,6 +177,21 @@ How taking part is counted (see [Rewards](Rewards.md#who-takes-part)).
 | `privacyPurgeIntervalMinutes` | `60` | How often expired history, crate entries and export files are removed (also at every world load). |
 | `privacyExportCooldownSeconds` | `60` | Time between two `/neroevents privacy export` requests by one player. |
 | `historyMaxEntries` | `200` | How many past events the event history keeps (counts only). |
+
+## Companion app (NeroLink)
+
+These only matter when the NeroLink bridge is installed. See [NeroLink app and notifications](NeroLink-Companion.md).
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `linkModuleEnabled` | `true` | Offer NeroEvents to the companion app. `false` registers nothing (read at start-up). |
+| `linkPushResolvedToContributors` | `true` | Send "it ended and you earned something" to players an event paid. |
+| `linkActionVoteEnabled` | `true` | Let players vote from the app (only while they are in the game). |
+| `linkActionClaimEnabled` | `true` | Let players claim their reward crate from the app (only while they are in the game). |
+| `linkActionRemindEnabled` | `true` | Let players ask the app to remind them before an event starts. |
+| `linkRemindLeadTicks` | `2400` | How long before the start the "starts soon" note goes (200 to 72000 ticks; 2400 is two minutes). |
+| `linkMaxRemindersPerPlayer` | `16` | How many reminders one player may hold at once (1 to 16). |
+| `linkHistoryDefaultLimit` | `50` | Past events the app gets when it does not ask for a number (1 to 200). |
 
 ## Error reporting
 

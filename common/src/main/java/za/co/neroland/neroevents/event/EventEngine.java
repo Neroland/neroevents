@@ -200,6 +200,7 @@ public final class EventEngine {
         PayloadTypes.freeze();
         get(server).tickOnce();
         za.co.neroland.neroevents.fx.EventSounds.tick(server);
+        za.co.neroland.neroevents.link.EventsLinkModule.tick(server);
     }
 
     /**
@@ -325,7 +326,7 @@ public final class EventEngine {
 
     /**
      * What the running engine holds about one player, as counts only (the privacy export's {@code live}
-     * block): live tables naming them, open tallies with their vote, reminder sets (none yet).
+     * block): live tables naming them, open tallies with their vote, and the companion-app reminders they hold.
      */
     public PrivacyExport.LiveCounts liveCountsFor(UUID player) {
         int contributing = 0;
@@ -338,7 +339,8 @@ public final class EventEngine {
                 votes++;
             }
         }
-        return new PrivacyExport.LiveCounts(contributing, votes, 0);
+        return new PrivacyExport.LiveCounts(contributing, votes,
+                za.co.neroland.neroevents.link.EventsLinkModule.reminderCount(player));
     }
 
     /** Conformance probes for the in-memory stores the {@code live_instances} eraser covers. */

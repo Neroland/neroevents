@@ -26,6 +26,8 @@ neroland {
     legacyRecipes { unlocks = false }
     // No loot table uses match_tool, so the 1.20.x loot rewrite is off (it would only re-format the files).
     legacyLootMatchTool = false
+    // The wiki/ pages ship in every jar (assets/neroevents/wiki/ + index.json) for the NeroLink app's wiki section.
+    wikiResources = true
 
     // Mechanical renames for older lines, in this mod's own order (Neroland Core's baseline is interleaved below).
     coreRenames = false
