@@ -32,6 +32,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the server stops and erased by the new `link` erasure step; the privacy export counts a player's reminders.
   PRIVACY.md and the wiki describe what the app receives.
 
+## [0.11.3] - 2026-12-03
+
+### Fixed
+
+- HUD: in single player the event countdown no longer keeps running while the game is paused, and the event
+  messages no longer vanish after a long pause. The local countdown between two server updates now stops while
+  the game is paused and carries on where it was when you return (#14).
+
 ## [0.11.2] - 2026-12-02
 
 ### Changed
