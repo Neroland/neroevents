@@ -55,9 +55,12 @@ public final class EventsClient {
     private EventsClient() {
     }
 
-    /** One client tick: the HUD's local countdown, the dismiss key, the HUD-settings key. */
+    /**
+     * One client tick: the HUD's local countdown (frozen while the game is paused), the dismiss key, the
+     * HUD-settings key.
+     */
     public static void tick() {
-        ClientHudState.tick();
+        ClientHudState.tick(Minecraft.getInstance().isPaused());
         EventHud.tick();
         while (DISMISS_HUD.consumeClick()) {
             ClientHudState.dismiss();

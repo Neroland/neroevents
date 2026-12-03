@@ -44,8 +44,20 @@ public final class ClientHudState {
         return out.toString();
     }
 
-    /** One client tick (counts the local countdown; drops a stale HUD). */
+    /** One running client tick (counts the local countdown; drops a stale HUD). */
     public static synchronized void tick() {
+        tick(false);
+    }
+
+    /**
+     * One client tick. While {@code paused} (a single-player game with the pause menu open) the integrated server
+     * stops ticking and pushes nothing, so the local clock stops too: the countdown freezes and the HUD is not
+     * dropped as stale, and both carry on where they were when the game resumes.
+     */
+    public static synchronized void tick(boolean paused) {
+        if (paused) {
+            return;
+        }
         clientTicks++;
         if (!entries.isEmpty() && clientTicks - receivedAt > STALE_TICKS) {
             entries = List.of();

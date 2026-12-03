@@ -14,6 +14,9 @@ The event messages on your screen are small, can be hidden with one key, and can
 
 Each message has the event's colour band and symbol on its left.
 
+Event timers run on game time. In single player, pausing the game freezes the countdown, and it carries on
+from the same time when you return.
+
 ## Hide them
 
 Press **H** (change it under *Controls*, "Hide event messages") to hide all event messages until
