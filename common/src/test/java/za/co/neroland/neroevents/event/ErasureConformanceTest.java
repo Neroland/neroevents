@@ -23,6 +23,7 @@ import za.co.neroland.nerolandcore.data.PlayerDataErasure;
 
 import za.co.neroland.neroevents.data.NeroEventsData;
 import za.co.neroland.neroevents.event.reward.RewardResolver;
+import za.co.neroland.neroevents.link.LinkErasureProbe;
 import za.co.neroland.neroevents.privacy.BackupHook;
 import za.co.neroland.neroevents.privacy.EventsPrivacy;
 import za.co.neroland.neroevents.privacy.EventsPrivacyActions;
@@ -42,8 +43,8 @@ import za.co.neroland.neroevents.war.WarErasureProbe;
  * POPIA/GDPR erasure conformance through Core's {@link ErasureConformance} harness: every NeroEvents store
  * that names a player — the reward ledger, the reward crates, the opt-out set, export files and the
  * engine's in-memory state (contributions, votes, session crate, session paid markers, a war's frozen sides,
- * a storm's exposure flags) — loses the
- * subject through the composite eraser while a bystander keeps theirs; and every persisted store refreshes
+ * a storm's exposure flags, the companion-app link module's reminders, request ids and rate-limit windows) —
+ * loses the subject through the composite eraser while a bystander keeps theirs; and every persisted store refreshes
  * its backup exactly once per erasure.
  */
 class ErasureConformanceTest {
@@ -79,6 +80,7 @@ class ErasureConformanceTest {
         UUID stormId = UUID.randomUUID();
         WarErasureProbe.seed(warId, subject, bystander);
         StormErasureProbe.seed(stormId, subject, bystander);
+        LinkErasureProbe.seed(instanceId, subject, bystander);
 
         RewardLedgerState ledger = new RewardLedgerState();
         RewardCrateState crateState = new RewardCrateState();
@@ -114,6 +116,7 @@ class ErasureConformanceTest {
             add(PrivacyOptOuts.eraser(server -> optOuts));
             add(EventsPrivacy.exportEraser(server -> exports));
             add(EventEngine.liveEraser(() -> t.engine));
+            add(LinkErasureProbe.eraser());
             PlayerDataErasure.register(NeroEventsData.eraser());
             registered = true;
 
@@ -129,6 +132,7 @@ class ErasureConformanceTest {
                     .probe("neroevents:export_cooldown", EventsPrivacyActions.cooldown()::holds)
                     .probe("neroevents:war_sides", WarErasureProbe::holds)
                     .probe("neroevents:storm_exposure", StormErasureProbe::holds)
+                    .probe("neroevents:link", LinkErasureProbe::holds)
                     .run(null, subject);
             assertTrue(report.passed(), report.describe());
             assertFalse(report.describe().contains(subject.toString()), "the report never carries the UUID");
@@ -144,9 +148,11 @@ class ErasureConformanceTest {
             assertTrue(EventsPrivacyActions.cooldown().holds(bystander));
             assertTrue(WarErasureProbe.holds(bystander));
             assertTrue(StormErasureProbe.holds(bystander));
+            assertTrue(LinkErasureProbe.holds(bystander));
         } finally {
             WarErasureProbe.remove(warId);
             StormErasureProbe.remove(stormId);
+            LinkErasureProbe.clear();
             EventsPrivacyActions.cooldown().forget(subject);
             EventsPrivacyActions.cooldown().forget(bystander);
         }
@@ -161,7 +167,8 @@ class ErasureConformanceTest {
                 RewardCrateState.eraser(server -> new RewardCrateState()),
                 PrivacyOptOuts.eraser(server -> new PrivacyOptOuts()),
                 EventsPrivacy.exportEraser(server -> null),
-                EventEngine.liveEraser(() -> null));
+                EventEngine.liveEraser(() -> null),
+                LinkErasureProbe.eraser());
         for (NeroEventsData.StoreEraser store : stores) {
             store.erase(null, UUID.randomUUID());
             store.backupNow(null);

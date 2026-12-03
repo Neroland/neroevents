@@ -64,7 +64,7 @@ Each sibling integration is compiled `compileOnly` behind its `compat/` façade,
 | NeroCreatures | raids, invasions, the world boss | `nerocreatures_compat=false` (artifact not resolvable yet) |
 | NeroAgriculture | slower crops during storms | `neroagriculture_compat=false` (artifact not resolvable yet) |
 | NeroQuests | the *Event Log* chapter | none (plain data) |
-| NeroLink | the companion-app module | not built yet — see [USING-NEROLINK.md](USING-NEROLINK.md) |
+| NeroLink | the companion-app module: events, your rewards, reminders | none (registered when the bridge is installed) — see [USING-NEROLINK.md](USING-NEROLINK.md) |
 
 ## Layout
 

@@ -7,8 +7,8 @@
 ## The mod
 
 - **NeroEvents** — server events for the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland
-  Core**. Current state: **0.9.0-beta.1** (0.5.0-beta.1 and beta.2 released; 0.6.0 adds the Minecraft 1.21.x
-  builds and requires Core 1.17.0; 0.7.0 makes event messages freely movable; 0.8.0 makes the Event Console craftable and gives salvage uses), feature-complete except the NeroLink module, pending runtime verification. In: the event engine
+  Core**. Current state: **0.12.0** (0.5.0-beta.1 and beta.2 released; 0.6.0 adds the Minecraft 1.21.x
+  builds and requires Core 1.17.0; 0.7.0 makes event messages freely movable; 0.8.0 makes the Event Console craftable and gives salvage uses; 0.12.0 adds the NeroLink module), feature-complete, pending runtime verification. In: the event engine
   (datapack definitions documented in `EVENT-DEFINITIONS.md`, payload registry, scheduler, lifecycle,
   resumable records, anchor picker, protection contract, `/neroevents` commands); participation, the
   budgeted reward split, reward crate, reward history and aggregate history, consent voting, the privacy
@@ -18,11 +18,13 @@
   `war_beacon` block (NeroFactions) — plus NeroColonies and Open Parties and Claims protection; the Event
   Console, the HUD and its settings screen, effects and sounds; the full wiki. Each sibling integration
   is a build flag (`<x>_compat` in `gradle.properties`); Nerospace, NeroCreatures, NeroAgriculture and
-  NeroFactions default to off in this build. **Not built:** the NeroLink link module and push
-  (`USING-NEROLINK.md` describes the planned contract).
+  NeroFactions default to off in this build. The NeroLink link module (`link/`, contract in
+  `USING-NEROLINK.md`): world sections built from the console's public views, a `me` section scoped to the
+  requester, the `vote` / `claim_rewards` / `remind` actions, id-and-count broadcasts and opt-in notifications;
+  its in-memory reminders, request ids and rate-limit windows are erased by the `link` store eraser.
 - Mod id: **`neroevents`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroevents`. Author: **Neroland**.
-- Version: **0.9.0-beta.1** (`mod_version` in `gradle.properties`; only bump it as part of a release).
+- Version: **0.12.0** (`mod_version` in `gradle.properties`; only bump it as part of a release).
 - Targets **MC 1.20 through 26.3** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
   1.20.5), and Fabric** → **54 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
@@ -94,8 +96,8 @@
   store erasers in order: reward ledger, reward crates, privacy opt-outs, exports, `live_instances`),
   5 compat detection (NeroEconomy signals + `EventsEconomy`, then `CompatRegistry.init` for every
   sibling façade), 6 network payload declaration
-  (`EventNetwork.init()`), 7 quest hooks (+ the Supply Beacon delivery), 7b the reward bus, 8 a NeroLink
-  module (reserved; goes LAST and swallows its own failures). Fill the slots; do not insert work wherever is convenient.
+  (`EventNetwork.init()`), 7 quest hooks (+ the Supply Beacon delivery), 7b the reward bus, 8 the NeroLink
+  module (`EventsLinkModule.init()`; goes LAST and swallows its own failures). Fill the slots; do not insert work wherever is convenient.
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one

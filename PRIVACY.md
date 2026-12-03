@@ -132,6 +132,34 @@ public event, so using one tells others roughly where you are. The console's but
 actions as the commands below. Where you put the event messages on your screen is saved only on your
 own computer (`config/neroevents-hud.properties`) and never sent to a server.
 
+### The NeroLink companion app
+
+When the server runs the NeroLink bridge and you pair the NeroLink app, NeroEvents answers the app
+through Neroland Core's link API (switch it off with `linkModuleEnabled=false`). What it sends:
+
+- **To anyone who asks:** the same world information the Event Console shows — which events are
+  announced, voting or running, their names, places, times, how many players take part (a number),
+  vote tallies as numbers, progress as numbers, past events as counts and totals, and a location only
+  for an event whose definition makes it public (never a raid or invasion target).
+- **Only to you:** your own reward history rows (unless you opted out), your reward crate as counts,
+  your opt-out flag and retention days, your own vote on an open vote, the events you asked to be
+  reminded about, and which running events you are taking part in (yes or no — never a share or rank).
+  Nothing about another player is ever sent: no name, no id, no share, no vote.
+- **Live updates:** each event step is broadcast to open apps as ids and counts only.
+- **Notifications** (only if you turn on NeroEvents notifications in the app, and never with
+  `pushNotificationsEnabled=false`): a "starts soon", "started" or "called off" note for an event you
+  asked to be reminded about, and "it ended and you earned something" after an event that paid you. The
+  text is the event's name, the place and a timing phrase only — never an amount, a vote or another
+  player.
+
+The app can vote (online only), claim your own reward crate (online only, exactly like
+`/neroevents claim`) and ask for a reminder. To do that NeroEvents keeps in memory only, by player UUID:
+the events you asked to be reminded about (at most 16, forgotten when the event starts, ends or is called
+off), the request ids of your last app actions (at most 64 for 10 minutes, so a repeated tap is not
+applied twice) and the times of your recent app actions (for the rate limits). None of it is written
+to disk or logged; all of it is dropped when the server stops and removed at once by an erasure request
+(store `link`). Your privacy export counts your reminders. NeroEvents raises no stored alerts.
+
 ### Your choices
 
 The same choices are on the Event Console's **Privacy** tab (Export, Opt out / Opt in, and Erase, which
@@ -155,10 +183,6 @@ opens the chat with the `/neroland data eraseme` command typed in for you to sen
   held in memory about you, and refreshes the stores' backups so nothing comes back from them.
   **Erasure forfeits unclaimed reward crate items; claim them first with /neroevents claim.**
 
-This version of NeroEvents registers no NeroLink companion-app module: it sends no event data to the
-app and no notification to anyone. A server operator can already switch off every future event
-notification and stored alert with `pushNotificationsEnabled=false`. When the module ships, this
-document will describe exactly what it sends before it is enabled.
 
 Credits are paid through NeroEconomy when it is installed; NeroEconomy keeps its own ledger and
 documents it in its own PRIVACY.md. Reputation changes go through NeroFactions when it is installed:

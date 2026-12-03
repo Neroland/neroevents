@@ -11,7 +11,7 @@ Player- and server-owner documentation for **NeroEvents**, part of the Neroland 
 > protection, the `/neroevents` commands), participation and budgeted rewards with a reward crate, the
 > privacy commands, the Event Console, the on-screen event messages, and the supply drop, meteor shower,
 > debris crash and market shock events are in. Storms, raids, invasions, the world boss and faction wars
-> are written but not switched on in this build; the NeroLink app module comes in a later build.
+> are written but not switched on in this build. The NeroLink companion app shows events and your rewards.
 
 ## Start here
 
@@ -49,7 +49,8 @@ Player- and server-owner documentation for **NeroEvents**, part of the Neroland 
 
 ## Other mods
 
-- [NeroLink app and notifications](NeroLink-Companion.md) — coming in a later build
+- [NeroLink app and notifications](NeroLink-Companion.md) — the companion app: events, your rewards,
+  reminders
 - [NeroEconomy integration](NeroEconomy-Integration.md) — what changes when NeroEconomy is installed
 - [NeroQuests integration](NeroQuests-Integration.md) — the *Event Log* quest chapter
 

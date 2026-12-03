@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-03
+
+### Added
+
+- NeroLink companion-app module (`neroevents`, schema 1), registered as the last step of start-up and guarded so a
+  missing or broken bridge never affects events. Sections: `schedule`, `events`, `active`, `upcoming`, `history`,
+  `wiki` (the same for everyone, built from what the Event Console shows; a location only for a public event, never a
+  raid or invasion target) and `me` (the requester's own rewards, crate counts, opt-out flag, own vote, reminders and
+  events they take part in). Actions: `vote` and `claim_rewards` (online only, through the same engine and crate calls
+  as the console and commands) and `remind` (works offline). Each action has a switch, a per-player rate limit and
+  request-id replay protection.
+- Live topic `neroevents.events`: lifecycle broadcasts carry ids and counts only. Notifications, off until a player
+  turns them on in the app: "starts soon", "started" and "called off" for events the player asked to be reminded
+  about, and "it ended and you earned something". The text is the event's name, place and timing only.
+- Config keys `linkModuleEnabled`, `linkPushResolvedToContributors`, `linkActionVoteEnabled`,
+  `linkActionClaimEnabled`, `linkActionRemindEnabled`, `linkRemindLeadTicks`, `linkMaxRemindersPerPlayer` and
+  `linkHistoryDefaultLimit`. `pushNotificationsEnabled=false` now stops every event notification.
+- The wiki is bundled into the jar so the app can show it.
+
+### Changed
+
+- Privacy: reminders, recent request ids and rate-limit windows for app actions are kept in memory only, dropped when
+  the server stops and erased by the new `link` erasure step; the privacy export counts a player's reminders.
+  PRIVACY.md and the wiki describe what the app receives.
+
 ## [0.11.3] - 2026-12-03
 
 ### Fixed

@@ -15,6 +15,7 @@ import za.co.neroland.neroevents.fx.EventParticles;
 import za.co.neroland.neroevents.fx.EventSounds;
 import za.co.neroland.neroevents.item.EventItems;
 import za.co.neroland.neroevents.item.SupplyBeaconDelivery;
+import za.co.neroland.neroevents.link.EventsLinkModule;
 import za.co.neroland.neroevents.map.EventsMapLayers;
 import za.co.neroland.neroevents.network.EventNetwork;
 import za.co.neroland.neroevents.payload.debris.WreckDecay;
@@ -130,7 +131,8 @@ public final class NeroEventsCommon {
 
         EventsMapLayers.register(); // 7d. Map layers through Core's map registry; no map mod is named.
 
-        // 8. Reserved: a NeroLink module, when one exists, goes LAST and swallows its own failures — a
-        //    broken companion integration must never take the mod down with it.
+        // 8. The NeroLink module goes LAST and swallows its own failures — a broken companion integration
+        //    must never take the mod down with it.
+        EventsLinkModule.init();
     }
 }

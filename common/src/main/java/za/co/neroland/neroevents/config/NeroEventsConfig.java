@@ -145,9 +145,38 @@ public final class NeroEventsConfig {
             "allow economy events");
     public static final ConfigValue<Boolean> PUSH_NOTIFICATIONS_ENABLED = SCHEMA.bool(
             "pushNotificationsEnabled", true, true,
-            "allow companion-app notifications and stored alerts about events; false sends none to anyone (live event "
-                    + "rows in the app still update). Has no effect until a NeroLink module is present");
+            "allow companion-app notifications about events; false sends none to anyone (live event "
+                    + "rows in the app still update). Only matters when the NeroLink bridge is installed");
     public static boolean isPushNotificationsEnabled() { return PUSH_NOTIFICATIONS_ENABLED.get(); }
+
+    // --- NeroLink companion app --------------------------------------------------------------------
+
+    public static final ConfigValue<Boolean> LINK_MODULE_ENABLED = SCHEMA.bool(
+            "linkModuleEnabled", true, true,
+            "offer NeroEvents to the NeroLink companion app (read at startup); false registers no module, so the app "
+                    + "shows nothing from NeroEvents and no notification about events is sent");
+    public static final ConfigValue<Boolean> LINK_PUSH_RESOLVED_TO_CONTRIBUTORS = SCHEMA.bool(
+            "linkPushResolvedToContributors", true, true,
+            "tell players who took part in an event, in the app, that it ended and they earned something (no amounts; "
+                    + "only players who turned on NeroEvents notifications in the app)");
+    public static final ConfigValue<Boolean> LINK_ACTION_VOTE_ENABLED = SCHEMA.bool(
+            "linkActionVoteEnabled", true, true,
+            "let the app cast a player's own vote while they are online");
+    public static final ConfigValue<Boolean> LINK_ACTION_CLAIM_ENABLED = SCHEMA.bool(
+            "linkActionClaimEnabled", true, true,
+            "let the app move a player's own reward crate into their inventory while they are online");
+    public static final ConfigValue<Boolean> LINK_ACTION_REMIND_ENABLED = SCHEMA.bool(
+            "linkActionRemindEnabled", true, true,
+            "let the app ask for a \"starts soon\" notification for an event that has not started yet");
+    public static final ConfigValue<Integer> LINK_REMIND_LEAD_TICKS = SCHEMA.intRange(
+            "linkRemindLeadTicks", 2400, 200, 72000, true,
+            "how long before an event starts its \"starts soon\" notification is sent (ticks; 2400 = 2 minutes)");
+    public static final ConfigValue<Integer> LINK_MAX_REMINDERS_PER_PLAYER = SCHEMA.intRange(
+            "linkMaxRemindersPerPlayer", 16, 1, 16, true,
+            "most events one player can ask to be reminded about at a time");
+    public static final ConfigValue<Integer> LINK_HISTORY_DEFAULT_LIMIT = SCHEMA.intRange(
+            "linkHistoryDefaultLimit", 50, 1, 200, true,
+            "past events the app's history list shows when it does not ask for a number");
     public static final ConfigValue<String> EVENTS_DISABLED = SCHEMA.string(
             "eventsDisabled", "", true,
             "comma-separated event definition ids that never fire automatically");

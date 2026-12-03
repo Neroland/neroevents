@@ -1,0 +1,14 @@
+{
+  "link.neroevents.push.called_off": "Called off.",
+  "link.neroevents.push.rewarded": "Over. You earned a reward.",
+  "link.neroevents.push.started": "Started now.",
+  "link.neroevents.schedule.headline": "%1$s live · %2$s coming up",
+  "link.neroevents.schedule.headline_next": "%1$s live · %2$s coming up · next in %3$s min",
+  "link.neroevents.schedule.line": "%1$s — %2$s",
+  "link.neroevents.schedule.quiet": "Nothing is happening right now",
+  "link.neroevents.time.left_min": "%s min left",
+  "link.neroevents.time.left_s": "%s s left",
+  "link.neroevents.time.starts_in_min": "Starts in %s min.",
+  "link.neroevents.time.starts_in_s": "Starts in %s s.",
+  "link.neroevents.title": "%1$s on %2$s"
+}
