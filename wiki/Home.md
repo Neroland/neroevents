@@ -53,6 +53,7 @@ Player- and server-owner documentation for **NeroEvents**, part of the Neroland 
   reminders
 - [NeroEconomy integration](NeroEconomy-Integration.md) — what changes when NeroEconomy is installed
 - [NeroQuests integration](NeroQuests-Integration.md) — the *Event Log* quest chapter
+- [Create Compatibility](Create-Compatibility.md) — which blocks Create's contraptions leave in place, and why
 
 ## Privacy
 

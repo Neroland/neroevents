@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Create compatibility (data only): the War Objective (war beacon) and the Salvage Crate are in Create's
+  `create:non_movable` block tag (`data/create/tags/block/non_movable.json`), so a Create contraption cannot carry an
+  event block away from the position its event recorded. No dependency on Create; the tag is only read when Create is
+  installed (Create for Minecraft 1.20.1 on Forge and Fabric, 1.21.1 on NeoForge). Wiki page `Create-Compatibility.md`.
+
+### Changed
+
+- Dependencies: Neroland Core 1.26.4; optional siblings NeroEconomy 0.9.2, Nerospace 2.8.0, NeroCreatures 0.8.3,
+  NeroColonies 0.11.0, NeroAgriculture 0.11.4 and NeroFactions 0.10.3; NeoForge, Forge 26.3 and Fabric API patch
+  updates on their Minecraft lines.
+
 ## [0.12.1] - 2026-12-03
 
 ### Changed
