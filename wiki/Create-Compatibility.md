@@ -1,6 +1,6 @@
 # Create Compatibility
 
-Since 0.13.0, NeroEvents ships optional data for [Create](https://github.com/Creators-of-Create/Create): a block tag
+NeroEvents ships optional data for [Create](https://github.com/Creators-of-Create/Create): a block tag
 that tells Create's contraptions (mechanical pistons, bearings, gantries, rope pulleys, carts and the like) which
 NeroEvents blocks they must leave where they are.
 
