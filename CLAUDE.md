@@ -7,7 +7,7 @@
 ## The mod
 
 - **NeroEvents** — server events for the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland
-  Core**. Current state: **0.12.0** (0.5.0-beta.1 and beta.2 released; 0.6.0 adds the Minecraft 1.21.x
+  Core**. Current state: **0.13.0** (0.5.0-beta.1 and beta.2 released; 0.6.0 adds the Minecraft 1.21.x
   builds and requires Core 1.17.0; 0.7.0 makes event messages freely movable; 0.8.0 makes the Event Console craftable and gives salvage uses; 0.12.0 adds the NeroLink module), feature-complete, pending runtime verification. In: the event engine
   (datapack definitions documented in `EVENT-DEFINITIONS.md`, payload registry, scheduler, lifecycle,
   resumable records, anchor picker, protection contract, `/neroevents` commands); participation, the
@@ -24,12 +24,12 @@
   its in-memory reminders, request ids and rate-limit windows are erased by the `link` store eraser.
 - Mod id: **`neroevents`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroevents`. Author: **Neroland**.
-- Version: **0.12.0** (`mod_version` in `gradle.properties`; only bump it as part of a release).
+- Version: **0.13.0** (`mod_version` in `gradle.properties`; only bump it as part of a release).
 - Targets **MC 1.20 through 26.3** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
   1.20.5), and Fabric** → **54 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
-- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.17.0). See
+- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.29.0). See
   `USING-CORE.md` for how it resolves and which Core APIs are used. NeroEconomy and NeroQuests are
   optional and never required.
 

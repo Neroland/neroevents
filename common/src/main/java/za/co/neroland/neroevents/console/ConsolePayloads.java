@@ -83,10 +83,10 @@ public final class ConsolePayloads {
         static void write(FriendlyByteBuf buf, EventRow row) {
             buf.writeInt(row.key);
             buf.writeByte(row.severity);
-            buf.writeUtf(row.titleKey, MAX_STRING);
-            buf.writeUtf(row.definitionTodoKey, MAX_STRING);
-            buf.writeUtf(row.todoKey, MAX_STRING);
-            buf.writeUtf(row.whatToDoKey, MAX_STRING);
+            writeText(buf, row.titleKey);
+            writeText(buf, row.definitionTodoKey);
+            writeText(buf, row.todoKey);
+            writeText(buf, row.whatToDoKey);
             buf.writeIdentifier(row.dimension);
             buf.writeByte(row.phase);
             buf.writeVarInt(Math.max(0, row.ticksLeft));
@@ -143,8 +143,8 @@ public final class ConsolePayloads {
             long ageSeconds, int participants) {
 
         static void write(FriendlyByteBuf buf, HistoryRow row) {
-            buf.writeUtf(row.typePath, MAX_STRING);
-            buf.writeUtf(row.titleKey, MAX_STRING);
+            writeText(buf, row.typePath);
+            writeText(buf, row.titleKey);
             buf.writeIdentifier(row.dimension);
             buf.writeByte(row.terminal);
             buf.writeByte(row.outcome);
@@ -168,7 +168,7 @@ public final class ConsolePayloads {
     public record LedgerRow(String titleKey, int items, long credits, long xp, long ageSeconds) {
 
         static void write(FriendlyByteBuf buf, LedgerRow row) {
-            buf.writeUtf(row.titleKey, MAX_STRING);
+            writeText(buf, row.titleKey);
             buf.writeVarInt(Math.max(0, row.items));
             buf.writeVarLong(Math.max(0L, row.credits));
             buf.writeVarLong(Math.max(0L, row.xp));
@@ -205,9 +205,9 @@ public final class ConsolePayloads {
         static void write(FriendlyByteBuf buf, HudEntry e) {
             buf.writeInt(e.key);
             buf.writeByte(e.severity);
-            buf.writeUtf(e.titleKey, MAX_STRING);
-            buf.writeUtf(e.definitionTodoKey, MAX_STRING);
-            buf.writeUtf(e.todoKey, MAX_STRING);
+            writeText(buf, e.titleKey);
+            writeText(buf, e.definitionTodoKey);
+            writeText(buf, e.todoKey);
             buf.writeIdentifier(e.dimension);
             buf.writeByte(e.phase);
             buf.writeVarInt(Math.max(0, e.ticksLeft));
@@ -218,7 +218,7 @@ public final class ConsolePayloads {
             buf.writeVarInt(Math.max(0, e.progressDone));
             buf.writeVarInt(Math.max(0, e.progressTotal));
             buf.writeVarInt(Math.max(-1, e.remaining) + 1);
-            buf.writeUtf(e.objective, MAX_STRING);
+            writeText(buf, e.objective);
             buf.writeBoolean(e.marker);
             if (e.marker) {
                 buf.writeBlockPos(e.markerPos);
@@ -304,8 +304,8 @@ public final class ConsolePayloads {
             buf.writeVarInt(Math.max(0, s.crateDays));
             writeList(buf, s.ledger, MAX_LEDGER, LedgerRow::write);
             buf.writeBoolean(s.ok);
-            buf.writeUtf(s.messageKey, MAX_STRING);
-            buf.writeUtf(s.messageArg, MAX_STRING);
+            writeText(buf, s.messageKey);
+            writeText(buf, s.messageArg);
         }
 
         private static ConsoleSnapshot read(FriendlyByteBuf buf) {
@@ -438,6 +438,24 @@ public final class ConsolePayloads {
         public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
             return TYPE;
         }
+    }
+
+    // --- string writer ----------------------------------------------------------------------------------------
+
+    /**
+     * Writes {@code value} exactly as {@link FriendlyByteBuf#writeUtf(String, int)} with {@link #MAX_STRING} does (a
+     * VarInt byte length, then the UTF-8 bytes; read back with {@code readUtf}), but without the pooled scratch
+     * buffer {@code writeUtf} borrows from Netty's allocator for every string. The HUD state is re-sent every
+     * second, and some Netty 4.2 builds fail that scratch allocation with "Free list is empty".
+     */
+    static void writeText(FriendlyByteBuf buf, String value) {
+        if (value.length() > MAX_STRING) {
+            throw new io.netty.handler.codec.EncoderException(
+                    "String too big (was " + value.length() + " characters, max " + MAX_STRING + ")");
+        }
+        byte[] bytes = value.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        buf.writeVarInt(bytes.length);
+        buf.writeBytes(bytes);
     }
 
     // --- list helpers (26.3 dropped FriendlyByteBuf#readList/writeCollection) ------------------------------

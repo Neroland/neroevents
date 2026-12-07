@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-07
+
 ### Added
 
 - Create compatibility (data only): the War Objective (war beacon) and the Salvage Crate are in Create's
@@ -16,9 +18,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.26.4; optional siblings NeroEconomy 0.9.2, Nerospace 2.8.0, NeroCreatures 0.8.3,
-  NeroColonies 0.11.0, NeroAgriculture 0.11.4 and NeroFactions 0.10.3; NeoForge, Forge 26.3 and Fabric API patch
-  updates on their Minecraft lines.
+- Dependencies: Neroland Core 1.29.0 (now required); optional siblings NeroEconomy 0.11.0, Nerospace 2.13.0,
+  NeroCreatures 0.11.0, NeroColonies 1.2.0, NeroAgriculture 0.12.0 and NeroFactions 0.10.3; NeoForge, Forge 26.3,
+  Fabric API and JEI patch updates on their Minecraft lines; neroland-gradle 0.2.1.
+
+### Fixed
+
+- The event HUD update, sent every second, no longer borrows a pooled scratch buffer from Netty for each line of
+  text. Some Netty 4.2 builds (seen on Forge 1.21.11) fail that allocation with "Free list is empty", which dropped
+  the player's connection. The bytes on the wire are unchanged.
+- Crash reporting could crash the game: when another mod logged an error whose exception chain loops back on
+  itself, the log listener followed the loop until the stack overflowed and the log call threw. It now walks each
+  chain once, stops after 64 exceptions, and never lets its own failure reach the code that was logging.
 
 ## [0.12.1] - 2026-12-03
 

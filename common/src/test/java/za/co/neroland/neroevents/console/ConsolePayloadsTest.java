@@ -221,4 +221,17 @@ class ConsolePayloadsTest {
     private static final class EventRowCodec {
         static final StreamCodec<FriendlyByteBuf, EventRow> CODEC = StreamCodec.of(EventRow::write, EventRow::read);
     }
+
+    @Test
+    void writeTextMatchesVanillaWriteUtf() {
+        for (String value : List.of("", "event.neroevents.storm.title", "Ünïcødé ✓ \uD83D\uDE80",
+                "x".repeat(ConsolePayloads.MAX_STRING))) {
+            FriendlyByteBuf vanilla = new FriendlyByteBuf(Unpooled.buffer());
+            vanilla.writeUtf(value, ConsolePayloads.MAX_STRING);
+            FriendlyByteBuf ours = new FriendlyByteBuf(Unpooled.buffer());
+            ConsolePayloads.writeText(ours, value);
+            assertEquals(vanilla, ours, value);
+            assertEquals(value, ours.readUtf(ConsolePayloads.MAX_STRING));
+        }
+    }
 }
