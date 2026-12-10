@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-10
+
+### Fixed
+
+- The event HUD update, sent every second, no longer borrows a pooled scratch buffer from Netty for each line of
+  text. Some Netty 4.2 builds (seen on Forge 1.21.11) fail that allocation with "Free list is empty", which dropped
+  the player's connection. The bytes on the wire are unchanged.
+- Crash reporting could crash the game: when another mod logged an error whose exception chain loops back on
+  itself, the log listener followed the loop until the stack overflowed and the log call threw. It now walks each
+  chain once, stops after 64 exceptions, and never lets its own failure reach the code that was logging.
+
+### Changed
+
+- Dependencies: Neroland Core 1.31.1.
+
 ## [0.14.0] - 2026-12-08
 
 ### Added

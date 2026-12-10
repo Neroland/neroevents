@@ -295,21 +295,40 @@ public final class NeroEventsTelemetry {
         return active;
     }
 
-    /** True if any frame of the throwable (or its causes/suppressed) is NeroEvents code. */
-    static boolean touchesNeroEvents(Throwable t) {
-        int depth = 0;
-        while (t != null && depth++ < 16) {
+    /** Most throwables {@link #touchesNeroEvents} inspects; a cause/suppressed graph can be cyclic or very wide. */
+    static final int MAX_THROWABLES = 64;
+
+    /**
+     * True if any frame of the throwable (or its causes/suppressed) is this mod's code. Walks the graph
+     * iteratively with an identity set, so a cycle (an exception suppressed by its own cause) can never recurse
+     * without end.
+     */
+    static boolean touchesNeroEvents(Throwable root) {
+        if (root == null) {
+            return false;
+        }
+        java.util.Set<Throwable> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        java.util.ArrayDeque<Throwable> queue = new java.util.ArrayDeque<>();
+        queue.add(root);
+        while (!queue.isEmpty() && seen.size() < MAX_THROWABLES) {
+            Throwable t = queue.poll();
+            if (!seen.add(t)) {
+                continue;
+            }
             for (StackTraceElement el : t.getStackTrace()) {
                 if (el.getClassName().startsWith(PACKAGE_MARKER)) {
                     return true;
                 }
             }
-            for (Throwable s : t.getSuppressed()) {
-                if (touchesNeroEvents(s)) {
-                    return true;
+            Throwable cause = t.getCause();
+            if (cause != null) {
+                queue.add(cause);
+            }
+            for (Throwable sup : t.getSuppressed()) {
+                if (sup != null) {
+                    queue.add(sup);
                 }
             }
-            t = t.getCause();
         }
         return false;
     }
