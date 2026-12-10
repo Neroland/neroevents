@@ -308,9 +308,11 @@ subprojects {
             val on = compatOn("${id}_compat") && compatOn("${id}_compat_$mc") && compatOn("${id}_compat_${loader}_$mc")
             node.tokens["${id}_$tokenSuffix"] = if (on) metadataDep(id, version) else ""
             if (on) {
-                val coordinate = "za.co.neroland.$id:$id-$loader-$mc:$version"
+                val siblingMc = rootPropOrNull("${id}_mc_${loader}_$mc") ?: rootPropOrNull("${id}_mc_$mc")
+                        ?: rootPropOrNull("siblings_mc_${loader}_$mc") ?: rootPropOrNull("siblings_mc_$mc") ?: mc
+                val coordinate = "za.co.neroland.$id:$id-$loader-$siblingMc:$version"
                 dependencies.add(compileOnlyConf, coordinate)
-                if (project.hasProperty(siblingRun.getValue(id))) {
+                if (project.hasProperty(siblingRun.getValue(id)) && siblingMc == mc) {
                     dependencies.add(runtimeOnlyConf, coordinate)
                 }
             } else {
