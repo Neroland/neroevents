@@ -29,7 +29,7 @@
   1.20.5), and Fabric** → **54 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
-- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.29.0). See
+- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.30.1). See
   `USING-CORE.md` for how it resolves and which Core APIs are used. NeroEconomy and NeroQuests are
   optional and never required.
 

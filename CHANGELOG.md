@@ -18,9 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.29.0 (now required); optional siblings NeroEconomy 0.11.0, Nerospace 2.13.0,
+- Dependencies: Neroland Core 1.30.1 (now required); optional siblings NeroEconomy 0.11.0, Nerospace 2.13.0,
   NeroCreatures 0.11.0, NeroColonies 1.2.0, NeroAgriculture 0.12.0 and NeroFactions 0.10.3; NeoForge, Forge 26.3,
-  Fabric API and JEI patch updates on their Minecraft lines; neroland-gradle 0.2.1.
+  Fabric API and JEI patch updates on their Minecraft lines; neroland-gradle 0.3.0.
 
 ### Fixed
 
