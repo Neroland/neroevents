@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
@@ -16,6 +17,7 @@ import net.minecraft.network.chat.Component;
 
 import za.co.neroland.neroevents.event.EventEngine;
 import za.co.neroland.neroevents.event.EventInstance;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The {@code <instance>} argument: an instance's 8-character short id (any unambiguous prefix), with
@@ -42,8 +44,8 @@ final class InstanceArgument {
     private InstanceArgument() {
     }
 
-    static StringArgumentType type() {
-        return StringArgumentType.word();
+    static ArgumentType<String> type() {
+        return CommandArguments.word();
     }
 
     /** The one instance the argument names, or empty after telling the invoker why. */
