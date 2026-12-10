@@ -307,7 +307,12 @@ public class SupplyPodEntity extends Entity {
         if (breakProgress >= BREAK_AT) {
             breakPod(level, player, true);
         } else {
+            //? if >=26.4 {
+            /*level.playSound(null, getX(), getY(), getZ(),
+                    SoundEvents.METAL.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 0.9F);
+            *///?} else {
             level.playSound(null, getX(), getY(), getZ(), SoundEvents.METAL_HIT, SoundSource.BLOCKS, 0.8F, 0.9F);
+            //?}
         }
         return true;
     }
@@ -341,7 +346,12 @@ public class SupplyPodEntity extends Entity {
         for (ItemStack stack : drops) {
             Containers.dropItemStack(level, getX(), getY() + 0.5D, getZ(), stack);
         }
+        //? if >=26.4 {
+        /*level.playSound(null, getX(), getY(), getZ(),
+                SoundEvents.METAL.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 0.8F);
+        *///?} else {
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.METAL_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
+        //?}
     }
 
     //? if >=1.21.6 {

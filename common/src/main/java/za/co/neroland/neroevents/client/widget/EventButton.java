@@ -88,7 +88,11 @@ public class EventButton extends EventWidget {
     }
 
     @Override
+    //? if >=26.4 {
+    /*protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
+    *///?} else {
     protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    //?}
         int x = getX();
         int y = getY();
         int w = getWidth();

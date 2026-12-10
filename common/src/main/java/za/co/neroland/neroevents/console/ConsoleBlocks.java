@@ -6,7 +6,11 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -43,7 +47,11 @@ public final class ConsoleBlocks {
                     .mapColor(MapColor.COLOR_GRAY)
                     .strength(2.5F, 6.0F)
                     .lightLevel(state -> state.getValue(EventConsoleBlock.ACTIVE) ? 7 : 3)
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .sound(SoundType.METAL)));
+                    //?}
 
     public static final RegistryEntry<BlockEntityType<EventConsoleBlockEntity>> EVENT_CONSOLE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("event_console",

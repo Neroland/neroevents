@@ -9,7 +9,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.minecraft.commands.CommandSourceStack;
+//? if <26.4 {
 import net.minecraft.commands.SharedSuggestionProvider;
+//?}
 import net.minecraft.network.chat.Component;
 
 import za.co.neroland.neroevents.event.EventEngine;
@@ -30,7 +32,11 @@ final class InstanceArgument {
             engine.live().forEach(i -> ids.add(i.shortId()));
             engine.recent().forEach(i -> ids.add(i.shortId()));
         }
+        //? if >=26.4 {
+        /*return net.minecraft.commands.suggestions.SuggestionContext.suggest(ids, builder);
+        *///?} else {
         return SharedSuggestionProvider.suggest(ids, builder);
+        //?}
     };
 
     private InstanceArgument() {

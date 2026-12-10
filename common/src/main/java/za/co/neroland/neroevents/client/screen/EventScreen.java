@@ -231,7 +231,31 @@ public abstract class EventScreen<T extends AbstractContainerMenu> extends Abstr
 
     // --- drawing -------------------------------------------------------------------------------------------
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public final void extractContents(GuiGraphicsExtractor g) {
+        ConfirmPanel modal = confirm;
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
+        this.frameMouseX = modal != null ? OFFSCREEN : mouseX;
+        this.frameMouseY = modal != null ? OFFSCREEN : mouseY;
+        if (modal == null) {
+            extractFrame(g, partialTick);
+            return;
+        }
+        // 26.4 widgets read the mouse from the extractor: hide it from them while the confirm panel is open.
+        g.extractWithoutMouse(() -> extractFrame(g, partialTick));
+        g.nextStratum();
+        modal.extract(g, this.font, mouseX, mouseY, partialTick);
+    }
+
+    private void extractFrame(GuiGraphicsExtractor g, float partialTick) {
+        drawHull(g);
+        extractPanel(g, frameMouseX, frameMouseY, partialTick);
+        super.extractContents(g);
+    }
+    *///?} else if >=26.1 {
     @Override
     public final void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         ConfirmPanel modal = confirm;
@@ -305,7 +329,11 @@ public abstract class EventScreen<T extends AbstractContainerMenu> extends Abstr
 
     /** No vanilla labels: the hull draws the title. */
     @Override
+    //? if >=26.4 {
+    /*protected void extractLabels(GuiGraphicsExtractor g) {
+    *///?} else {
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    //?}
     }
 
     /** A hover sentence over an absolute rectangle (suppressed while a confirm panel is open). */
