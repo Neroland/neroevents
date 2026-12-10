@@ -164,8 +164,8 @@ public final class EventCommands {
         }
         String name = token.substring(1, token.length() - 1);
         return switch (name) {
-            case "instance" -> Commands.argument(name, InstanceArgument.type()).suggests(InstanceArgument.SUGGEST);
-            case "definition" -> Commands.argument(name, DefinitionArgument.type()).suggests(DefinitionArgument.SUGGEST);
+            case "instance" -> Commands.argument(name, InstanceArgument.type()).suggests(CommandArguments.suggest(InstanceArgument.SUGGEST));
+            case "definition" -> Commands.argument(name, DefinitionArgument.type()).suggests(CommandArguments.suggest(DefinitionArgument.SUGGEST));
             case "dimension" -> Commands.argument(name, DimensionArgument.dimension());
             case "anchor" -> Commands.argument(name, BlockPosArgument.blockPos());
             case "weight" -> Commands.argument(name, CommandArguments.integer(0, 1000));
@@ -173,17 +173,17 @@ public final class EventCommands {
             case "from", "to" -> Commands.argument(name, ColumnPosArgument.columnPos());
             case "storm" -> Commands.argument(name, CommandArguments.word())
                     //? if >=26.4 {
-                    /*.suggests((ctx, builder) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(
-                            GalleryStations.STORM_IDS, builder));
+                    /*.suggests(CommandArguments.suggest((ctx, builder) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(
+                            GalleryStations.STORM_IDS, builder)));
                     *///?} else {
-                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(GalleryStations.STORM_IDS, builder));
+                    .suggests(CommandArguments.suggest((ctx, builder) -> SharedSuggestionProvider.suggest(GalleryStations.STORM_IDS, builder)));
                     //?}
             case "station" -> Commands.argument(name, CommandArguments.word())
                     //? if >=26.4 {
-                    /*.suggests((ctx, builder) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(
-                            GalleryStations.CUE_IDS, builder));
+                    /*.suggests(CommandArguments.suggest((ctx, builder) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(
+                            GalleryStations.CUE_IDS, builder)));
                     *///?} else {
-                    .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(GalleryStations.CUE_IDS, builder));
+                    .suggests(CommandArguments.suggest((ctx, builder) -> SharedSuggestionProvider.suggest(GalleryStations.CUE_IDS, builder)));
                     //?}
             default -> throw new IllegalStateException("Unknown command argument " + token);
         };
