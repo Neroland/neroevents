@@ -1,7 +1,7 @@
 # NeroEvents Wiki
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.4 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
-Minecraft 1.21.1 through 26.3 run on all three loaders, and 26.4 on Fabric and NeoForge (Forge has no 26.4 release yet).
+Minecraft 1.21.1 through 26.4 run on all three loaders.
 Use Neroland Core 1.30.0 or newer (below 2.0) for the same Minecraft version and loader.
 
 

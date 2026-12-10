@@ -16,7 +16,9 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+//? if <26.4 {
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+//?}
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -57,7 +59,20 @@ public final class ForgeClientSetup {
 
     /** Forge 26.x: each event class owns a static {@code BUS}; the client-setup event lives on the mod bus group. */
     public static void init(FMLJavaModLoadingContext context) {
-        //? if >=1.21.9 {
+        //? if >=26.4 {
+        /*FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(ForgeClientSetup::onClientSetup);
+        // 26.4: renderers and particle providers are client registries with no Forge register event; they are
+        // added in client setup (onClientSetup).
+        AddGuiOverlayLayersEvent.BUS.addListener(ForgeClientSetup::onAddGuiLayers);
+        RegisterKeyMappingsEvent.BUS.addListener(event -> {
+            event.register(EventsClient.DISMISS_HUD);
+            event.register(EventsClient.OPEN_HUD_SETTINGS);
+        });
+        RegisterColorHandlersEvent.Block.BUS.addListener(ForgeClientSetup::onRegisterBlockColors);
+        TickEvent.ClientTickEvent.Post.BUS.addListener(event -> clientTick());
+        RegisterClientCommandsEvent.BUS.addListener(ForgeClientSetup::onRegisterClientCommands);
+        ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> loggedOut());
+        *///?} else if >=1.21.9 {
         FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(ForgeClientSetup::onClientSetup);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
         RegisterParticleProvidersEvent.BUS.addListener(ForgeClientSetup::onRegisterParticleProviders);
@@ -170,8 +185,94 @@ public final class ForgeClientSetup {
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
+        //? if >=26.4 {
+        /*event.enqueueWork(ForgeClientSetup::registerClientContent);
+        *///?} else {
         event.enqueueWork(() -> MenuScreens.register(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new));
+        //?}
     }
+
+    //? if >=26.4 {
+    /*// 26.4 keeps renderers, menu screens and particle providers in client registries.
+    private static void registerClientContent() {
+        PayloadEntityRenderers.registerAll(new PayloadEntityRenderers.Sink() {
+            @Override
+            public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
+                registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+            }
+        });
+        blockEntityRenderer(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
+        blockEntityRenderer(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(), ctx -> new EventConsoleRenderer());
+        screen(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new);
+        for (StormVariant variant : StormVariant.values()) {
+            spriteParticle(StormParticles.forVariant(variant).get(),
+                    sprites -> StormParticle.provider(variant).apply(sprites));
+        }
+        for (EventParticles.Kind kind : EventParticles.Kind.values()) {
+            spriteParticle(EventParticles.forKind(kind).get(), sprites -> EventParticle.provider(kind).apply(sprites));
+        }
+    }
+
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
+            S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
+            void blockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType<? extends T> type,
+                    net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+    }
+
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void screen(net.minecraft.world.inventory.MenuType<? extends M> type,
+                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> ctor) {
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
+    }
+
+    // A sprite-set particle: vanilla's own helper and sprite-set class are private, so the sprite set is created
+    // and filed for the particle-description reload the way ParticleResources.register does it.
+    private static <T extends net.minecraft.core.particles.ParticleOptions> void spriteParticle(
+            net.minecraft.core.particles.ParticleType<T> type,
+            java.util.function.Function<net.minecraft.client.particle.SpriteSet,
+                    ? extends net.minecraft.client.particle.ParticleProvider<T>> factory) {
+        net.minecraft.resources.Identifier id = net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(type);
+        net.minecraft.client.particle.SpriteSet sprites;
+        try {
+            Class<?> setClass = Class.forName("net.minecraft.client.particle.ParticleResources$MutableSpriteSet");
+            java.lang.reflect.Constructor<?> ctor = setClass.getDeclaredConstructor();
+            ctor.setAccessible(true);
+            sprites = (net.minecraft.client.particle.SpriteSet) ctor.newInstance();
+            java.lang.reflect.Field setsField =
+                    net.minecraft.client.particle.ParticleResources.class.getDeclaredField("SPRITE_SETS");
+            setsField.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            java.util.Map<Object, Object> sets = (java.util.Map<Object, Object>) setsField.get(null);
+            sets.put(net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.client.core.registries.ClientRegistries.PARTICLE_PROVIDER, id), sprites);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot register the sprite set for particle " + id, e);
+        }
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.PARTICLE_PROVIDER, id,
+                factory.apply(sprites));
+    }
+
+    // 26.4 keeps screens/renderers in client registries. Forge 26.4 freezes them before mods load and fires no
+    // register event for them, so each registry is opened just long enough to add this mod's entries.
+    @SuppressWarnings("unchecked")
+    private static <T> void registerClient(net.minecraft.core.Registry<T> registry,
+            net.minecraft.resources.Identifier id, T value) {
+        net.minecraft.core.MappedRegistry<T> mapped = (net.minecraft.core.MappedRegistry<T>) registry;
+        synchronized (mapped) {
+            mapped.unfreeze();
+            try {
+                net.minecraft.core.Registry.register(mapped, id, value);
+            } finally {
+                mapped.freeze();
+            }
+        }
+    }
+    *///?} else {
 
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         PayloadEntityRenderers.registerAll(new PayloadEntityRenderers.Sink() {
@@ -194,4 +295,5 @@ public final class ForgeClientSetup {
             event.registerSpriteSet(EventParticles.forKind(kind).get(), sprites -> EventParticle.provider(kind).apply(sprites));
         }
     }
+    //?}
 }

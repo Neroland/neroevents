@@ -26,7 +26,7 @@
   `za.co.neroland.neroevents`. Author: **Neroland**.
 - Version: **0.14.0** (`mod_version` in `gradle.properties`; only bump it as part of a release).
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
-  1.20.5 and 26.4, which Forge has no release for), and Fabric** → **56 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
+  1.20.5, which Forge has no release for), and Fabric** → **57 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 - Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.30.0). See
