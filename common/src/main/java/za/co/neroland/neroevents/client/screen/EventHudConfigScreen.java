@@ -288,7 +288,13 @@ public class EventHudConfigScreen extends Screen {
 
     // --- drawing -------------------------------------------------------------------------------------------
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        drawBody(g, g.mouseX(), g.mouseY());
+        super.extractRenderState(g); // the buttons
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         drawBody(g, mouseX, mouseY);

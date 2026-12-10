@@ -7,20 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.13.0] - 2026-12-07
-
-### Added
-
-- Create compatibility (data only): the War Objective (war beacon) and the Salvage Crate are in Create's
-  `create:non_movable` block tag (`data/create/tags/block/non_movable.json`), so a Create contraption cannot carry an
-  event block away from the position its event recorded. No dependency on Create; the tag is only read when Create is
-  installed (Create for Minecraft 1.20.1 on Forge and Fabric, 1.21.1 on NeoForge). Wiki page `Create-Compatibility.md`.
-
-### Changed
-
-- Dependencies: Neroland Core 1.30.1 (now required); optional siblings NeroEconomy 0.11.0, Nerospace 2.13.0,
-  NeroCreatures 0.11.0, NeroColonies 1.2.0, NeroAgriculture 0.12.0 and NeroFactions 0.10.3; NeoForge, Forge 26.3,
-  Fabric API and JEI patch updates on their Minecraft lines; neroland-gradle 0.3.0.
+## [0.14.1] - 2026-12-10
 
 ### Fixed
 
@@ -30,6 +17,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Crash reporting could crash the game: when another mod logged an error whose exception chain loops back on
   itself, the log listener followed the loop until the stack overflowed and the log call threw. It now walks each
   chain once, stops after 64 exceptions, and never lets its own failure reach the code that was logging.
+
+### Changed
+
+- Dependencies: Neroland Core 1.31.1.
+
+## [0.14.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge, Fabric and Forge.
+- The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls).
+- Create compatibility (data only): the War Objective (war beacon) and the Salvage Crate are in Create's
+  `create:non_movable` block tag (`data/create/tags/block/non_movable.json`), so a Create contraption cannot carry an
+  event block away from the position its event recorded. No dependency on Create; the tag is only read when Create is
+  installed (Create for Minecraft 1.20.1 on Forge and Fabric, 1.21.1 on NeoForge). Wiki page `Create-Compatibility.md`.
+
+### Changed
+
+- Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136
+  (26.3), NeroAgriculture 0.12.0, NeroColonies 1.2.0, NeroCreatures 0.11.0, NeroEconomy 0.11.0, Nerospace 2.13.0, the
+  Neroland convention plugins 0.3.0.
 
 ## [0.12.1] - 2026-12-03
 

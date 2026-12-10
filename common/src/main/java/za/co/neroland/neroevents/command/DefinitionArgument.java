@@ -6,7 +6,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.minecraft.commands.CommandSourceStack;
+//? if <26.4 {
 import net.minecraft.commands.SharedSuggestionProvider;
+//?}
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -23,14 +25,23 @@ final class DefinitionArgument {
         if (ctx.getSource().getServer() == null) {
             return builder.buildFuture();
         }
+        //? if >=26.4 {
+        /*return net.minecraft.commands.suggestions.SuggestionContext.suggestResource(
+                EventDefinitions.definitionsForServer(ctx.getSource().getServer()).keySet(), builder);
+        *///?} else {
         return SharedSuggestionProvider.suggestResource(
                 EventDefinitions.definitionsForServer(ctx.getSource().getServer()).keySet(), builder);
+        //?}
     };
 
     private DefinitionArgument() {
     }
 
+    //? if >=26.4 {
+    /*static com.mojang.brigadier.arguments.ArgumentType<Identifier> type() {
+    *///?} else {
     static IdentifierArgument type() {
+    //?}
         return IdentifierArgument.id();
     }
 

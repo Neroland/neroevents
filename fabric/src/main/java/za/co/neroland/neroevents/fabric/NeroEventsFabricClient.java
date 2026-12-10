@@ -10,8 +10,10 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 //? if >=26.1 {
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 //?}
+//? if <26.4 {
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+//?}
 //? if >=1.21.6 {
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 //?}
@@ -54,16 +56,34 @@ public final class NeroEventsFabricClient implements ClientModInitializer {
         PayloadEntityRenderers.registerAll(new PayloadEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
+                //? if >=26.4 {
+                /*net.minecraft.core.Registry.register(
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+                        net.minecraft.resources.ResourceKey.create(
+                                net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER,
+                                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type)),
+                        provider);
+                *///?} else {
                 EntityRendererRegistry.register(type, provider);
+                //?}
             }
         });
+        //? if >=26.4 {
+        /*blockEntityRenderer(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
+        menuScreen(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new);
+        blockEntityRenderer(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(), ctx -> new EventConsoleRenderer());
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"),
+                graphics -> EventHud.render(graphics));
+        *///?} else {
         // The war beacon's pylon, emitter ring and ground capture ring.
         BlockEntityRendererRegistry.register(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
         // The Event Console: its screen, the severity glyph on its face and the event HUD + its dismiss key.
         MenuScreens.register(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new);
         BlockEntityRendererRegistry.register(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(),
                 ctx -> new EventConsoleRenderer());
-        //? if >=1.21.6 {
+        //?}
+        //? if >=26.4 {
+        //?} else if >=1.21.6 {
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"),
                 (graphics, delta) -> EventHud.render(graphics));
         //?} else {
@@ -117,4 +137,30 @@ public final class NeroEventsFabricClient implements ClientModInitializer {
             EventNetwork.clearClientCaches();
         });
     }
+    //? if >=26.4 {
+
+    /*// 26.4 keeps renderers and menu screens in client registries; Fabric leaves them open until mod initialisation ends.
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
+            S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
+            void blockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType<? extends T> type,
+                    net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
+                provider);
+    }
+
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void menuScreen(net.minecraft.world.inventory.MenuType<M> type,
+                    MenuScreens.ScreenConstructor<M, U> constructor) {
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
+                        net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
+                constructor);
+    }
+    *///?}
 }

@@ -102,8 +102,13 @@ public final class ConfirmPanel {
             g.text(font, line, x + PAD, ty, EventColours.TITLE, false);
             ty += LINE;
         }
+        //? if >=26.4 {
+        /*yes.extractRenderState(g);
+        cancel.extractRenderState(g);
+        *///?} else {
         yes.extractRenderState(g, mouseX, mouseY, partialTick);
         cancel.extractRenderState(g, mouseX, mouseY, partialTick);
+        //?}
     }
 
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {

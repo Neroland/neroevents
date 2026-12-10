@@ -55,7 +55,11 @@ public final class TabBar {
 
     public void setVisible(int index, boolean visible) {
         if (index >= 0 && index < tabs.size()) {
+            //? if >=26.4 {
+            /*tabs.get(index).setVisible(visible);
+            *///?} else {
             tabs.get(index).visible = visible;
+            //?}
         }
     }
 
@@ -90,7 +94,11 @@ public final class TabBar {
         }
 
         @Override
+        //? if >=26.4 {
+        /*protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
+        *///?} else {
         protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        //?}
             int x = getX();
             int y = getY();
             int w = getWidth();
