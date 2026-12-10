@@ -19,10 +19,12 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 //?}
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-//? if >=1.20.4 {
+//? if >=1.20.4 <26.4 {
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 //?}
+//? if <26.4 {
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+//?}
 //? if >=1.20.5 {
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 //?}
@@ -63,9 +65,14 @@ public final class NeoForgeClientSetup {
     }
 
     public static void init(IEventBus modEventBus, ModContainer modContainer) {
+        //? if >=26.4 {
+        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterClient);
+        *///?} else {
         modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
         modEventBus.addListener(NeoForgeClientSetup::onRegisterParticleProviders);
-        //? if >=1.20.4 {
+        //?}
+        //? if >=26.4 {
+        //?} else if >=1.20.4 {
         modEventBus.addListener((RegisterMenuScreensEvent event) ->
                 event.register(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new));
         //?} else {
@@ -73,7 +80,10 @@ public final class NeoForgeClientSetup {
                 event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(
                         ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new)));
         *///?}
-        //? if >=1.20.5 {
+        //? if >=26.4 {
+        /*modEventBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(
+                Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"), g -> EventHud.render(g)));
+        *///?} else if >=1.20.5 {
         modEventBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(
                 Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"), (g, delta) -> EventHud.render(g)));
         //?} else {
@@ -124,6 +134,61 @@ public final class NeoForgeClientSetup {
         });
     }
 
+    //? if >=26.4 {
+    /*// 26.4 keeps renderers, menu screens and particle providers in client registries.
+    private static void onRegisterClient(net.neoforged.neoforge.registries.RegisterEvent event) {
+        event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, helper ->
+                PayloadEntityRenderers.registerAll(new PayloadEntityRenderers.Sink() {
+                    @Override
+                    public <E extends Entity> void register(EntityType<? extends E> type,
+                            EntityRendererProvider<E> provider) {
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type),
+                                provider);
+                    }
+                }));
+        event.register(net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+            blockEntityRenderer(helper, WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
+            blockEntityRenderer(helper, ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(),
+                    ctx -> new EventConsoleRenderer());
+        });
+        event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper ->
+                menuScreen(helper, ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new));
+        event.register(net.minecraft.client.core.registries.ClientRegistries.PARTICLE_PROVIDER, helper -> {
+            for (StormVariant variant : StormVariant.values()) {
+                helper.register(net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(
+                        StormParticles.forVariant(variant).get()),
+                        net.minecraft.client.particle.ParticleResources.instantiateSpriteParticleRegistration(
+                                StormParticles.forVariant(variant).get(),
+                                sprites -> StormParticle.provider(variant).apply(sprites)));
+            }
+            for (EventParticles.Kind kind : EventParticles.Kind.values()) {
+                helper.register(net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(
+                        EventParticles.forKind(kind).get()),
+                        net.minecraft.client.particle.ParticleResources.instantiateSpriteParticleRegistration(
+                                EventParticles.forKind(kind).get(),
+                                sprites -> EventParticle.provider(kind).apply(sprites)));
+            }
+        });
+    }
+
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
+            S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
+            void blockEntityRenderer(net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper<
+                    net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<?, ?>> helper,
+                    net.minecraft.world.level.block.entity.BlockEntityType<? extends T> type,
+                    net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
+        helper.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+    }
+
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void menuScreen(net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper<
+                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<?, ?>> helper,
+                    net.minecraft.world.inventory.MenuType<M> type,
+                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
+        helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
+    }
+    *///?} else {
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         PayloadEntityRenderers.registerAll(new PayloadEntityRenderers.Sink() {
             @Override
@@ -145,4 +210,5 @@ public final class NeoForgeClientSetup {
             event.registerSpriteSet(EventParticles.forKind(kind).get(), sprites -> EventParticle.provider(kind).apply(sprites));
         }
     }
+    //?}
 }

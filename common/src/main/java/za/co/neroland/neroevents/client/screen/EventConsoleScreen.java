@@ -148,7 +148,11 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
                     Component.translatable("console.neroevents.cancel_event"), b -> confirmCancel(slot))
                     .icon(EventButton.Icon.CROSS).tone(EventButton.Tone.DANGER));
             cancel[i].setHelp(Component.translatable("console.neroevents.cancel_event.help"));
+            //? if >=26.4 {
+            /*cancel[i].setVisible(false);
+            *///?} else {
             cancel[i].visible = false;
+            //?}
         }
         for (int i = 0; i < VOTE_SLOTS; i++) {
             final int slot = i;
@@ -158,8 +162,13 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
             no[i] = add(EventButton.of(0, 0, ConsoleLayout.NO.width(), ConsoleLayout.NO.height(),
                     Component.translatable("console.neroevents.vote.no"), b -> vote(slot, false))
                     .tone(EventButton.Tone.DANGER));
+            //? if >=26.4 {
+            /*yes[i].setVisible(false);
+            no[i].setVisible(false);
+            *///?} else {
             yes[i].visible = false;
             no[i].visible = false;
+            //?}
         }
 
         ConsoleLayout.Box c = ConsoleLayout.CLAIM;
@@ -198,9 +207,15 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
 
     private static void playUi(String path, float pitch) {
         try {
+            //? if >=26.4 {
+            /*Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(
+                    SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, path))),
+                    pitch, 0.25F));
+            *///?} else {
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(
                     SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, path)),
                     pitch));
+            //?}
         } catch (RuntimeException | LinkageError ignored) {
             // A missing sound never breaks the screen.
         }
@@ -245,13 +260,22 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
         setSubtitle(Component.translatable(ConsoleText.solo("console.neroevents.subtitle." + TAB_NAMES[tab], single)));
         for (EventButton b : cancel) {
             if (b != null) {
+                //? if >=26.4 {
+                /*b.setVisible(false);
+                *///?} else {
                 b.visible = false;
+                //?}
             }
         }
         for (int i = 0; i < VOTE_SLOTS; i++) {
             if (yes[i] != null) {
+                //? if >=26.4 {
+                /*yes[i].setVisible(false);
+                no[i].setVisible(false);
+                *///?} else {
                 yes[i].visible = false;
                 no[i].visible = false;
+                //?}
             }
         }
         setVisible(claim, tab == MINE);
@@ -273,7 +297,11 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
 
     private static void setVisible(@Nullable EventButton button, boolean visible) {
         if (button != null) {
+            //? if >=26.4 {
+            /*button.setVisible(visible);
+            *///?} else {
             button.visible = visible;
+            //?}
         }
     }
 
@@ -297,7 +325,11 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
                 EventButton x = cancel[i];
                 x.setX(left() + ConsoleLayout.CANCEL_X);
                 x.setY(y + 3);
+                //? if >=26.4 {
+                /*x.setVisible(true);
+                *///?} else {
                 x.visible = true;
+                //?}
                 x.enable();
                 cancelKeys[i] = row.key();
                 cancelTitles[i] = ConsoleText.titleLine(row.titleKey(), row.dimension());
@@ -311,8 +343,13 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
                 y1.setY(stripY + ConsoleLayout.YES.y0());
                 n1.setX(left() + ConsoleLayout.NO.x0());
                 n1.setY(stripY + ConsoleLayout.NO.y0());
+                //? if >=26.4 {
+                /*y1.setVisible(true);
+                n1.setVisible(true);
+                *///?} else {
                 y1.visible = true;
                 n1.visible = true;
+                //?}
                 ConsoleIntents.Deny block = ConsoleIntents.Deny.fromWire(row.voteBlock());
                 if (block == null) {
                     y1.enable();

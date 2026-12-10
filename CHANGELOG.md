@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-08
+
 ### Added
 
+- Minecraft 26.4 on NeoForge, Fabric and Forge.
+- The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls).
 - Create compatibility (data only): the War Objective (war beacon) and the Salvage Crate are in Create's
   `create:non_movable` block tag (`data/create/tags/block/non_movable.json`), so a Create contraption cannot carry an
   event block away from the position its event recorded. No dependency on Create; the tag is only read when Create is
@@ -16,9 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.26.4; optional siblings NeroEconomy 0.9.2, Nerospace 2.8.0, NeroCreatures 0.8.3,
-  NeroColonies 0.11.0, NeroAgriculture 0.11.4 and NeroFactions 0.10.3; NeoForge, Forge 26.3 and Fabric API patch
-  updates on their Minecraft lines.
+- Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136
+  (26.3), NeroAgriculture 0.12.0, NeroColonies 1.2.0, NeroCreatures 0.11.0, NeroEconomy 0.11.0, Nerospace 2.13.0, the
+  Neroland convention plugins 0.3.0.
 
 ## [0.12.1] - 2026-12-03
 
