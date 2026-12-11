@@ -11,9 +11,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 //?}
 //? if <26.4 {
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+/*import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-//?}
+*///?}
 //? if >=1.21.6 {
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 //?}
@@ -57,36 +57,36 @@ public final class NeroEventsFabricClient implements ClientModInitializer {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
                 //? if >=26.4 {
-                /*net.minecraft.core.Registry.register(
+                net.minecraft.core.Registry.register(
                         net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
                         net.minecraft.resources.ResourceKey.create(
                                 net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER,
                                 net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type)),
                         provider);
-                *///?} else {
-                EntityRendererRegistry.register(type, provider);
-                //?}
+                //?} else {
+                /*EntityRendererRegistry.register(type, provider);
+                *///?}
             }
         });
         //? if >=26.4 {
-        /*blockEntityRenderer(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
+        blockEntityRenderer(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
         menuScreen(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new);
         blockEntityRenderer(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(), ctx -> new EventConsoleRenderer());
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"),
                 graphics -> EventHud.render(graphics));
-        *///?} else {
-        // The war beacon's pylon, emitter ring and ground capture ring.
+        //?} else {
+        /*// The war beacon's pylon, emitter ring and ground capture ring.
         BlockEntityRendererRegistry.register(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
         // The Event Console: its screen, the severity glyph on its face and the event HUD + its dismiss key.
         MenuScreens.register(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new);
         BlockEntityRendererRegistry.register(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(),
                 ctx -> new EventConsoleRenderer());
-        //?}
+        *///?}
         //? if >=26.4 {
         //?} else if >=1.21.6 {
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"),
+        /*HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"),
                 (graphics, delta) -> EventHud.render(graphics));
-        //?} else {
+        *///?} else {
         /*// Fabric API before 1.21.6 has no HUD element registry: the event HUD is drawn from the HUD callback.
         net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register(
                 (graphics, delta) -> EventHud.render(graphics));
@@ -139,7 +139,7 @@ public final class NeroEventsFabricClient implements ClientModInitializer {
     }
     //? if >=26.4 {
 
-    /*// 26.4 keeps renderers and menu screens in client registries; Fabric leaves them open until mod initialisation ends.
+    // 26.4 keeps renderers and menu screens in client registries; Fabric leaves them open until mod initialisation ends.
     private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
             S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
             void blockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType<? extends T> type,
@@ -162,5 +162,5 @@ public final class NeroEventsFabricClient implements ClientModInitializer {
                         net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
                 constructor);
     }
-    *///?}
+    //?}
 }

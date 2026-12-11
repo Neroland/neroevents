@@ -369,10 +369,10 @@ public final class GalleryShowcase {
 
     private static void invulnerable(Entity entity) {
         //? if >=26.3 {
-        /*entity.setPermanentlyInvulnerable(true);
-        *///?} else {
-        entity.setInvulnerable(true);
-        //?}
+        entity.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*entity.setInvulnerable(true);
+        *///?}
     }
 
     private static void buildStorms(ServerLevel level, BlockPos origin) {

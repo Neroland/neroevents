@@ -169,10 +169,10 @@ public class WarBeaconBlockEntity extends BlockEntity {
     /** Only what the renderer needs: never the instance id. */
     @Override
     //? if >=26.4 {
-    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-    //?}
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else {
+    /*public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    *///?}
         CompoundTag tag = new CompoundTag();
         writeVisible(tag);
         return tag;

@@ -188,7 +188,7 @@ public class SupplyPodRenderer extends EntityRenderer<SupplyPodEntity, SupplyPod
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public boolean shouldRender(SupplyPodEntity entity, Frustum frustum, double camX, double camY, double camZ,
             float partialTick) {
         boolean show = entity.distanceToSqr(camX, camY, camZ) <= VIEW_DISTANCE * VIEW_DISTANCE
@@ -198,8 +198,8 @@ public class SupplyPodRenderer extends EntityRenderer<SupplyPodEntity, SupplyPod
         }
         return show;
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean shouldRender(SupplyPodEntity entity, Frustum frustum, double camX, double camY, double camZ) {
         boolean show = entity.distanceToSqr(camX, camY, camZ) <= VIEW_DISTANCE * VIEW_DISTANCE
                 && super.shouldRender(entity, frustum, camX, camY, camZ);
@@ -208,7 +208,7 @@ public class SupplyPodRenderer extends EntityRenderer<SupplyPodEntity, SupplyPod
         }
         return show;
     }
-    //?}
+    *///?}
 
     @Override
     public void extractRenderState(SupplyPodEntity entity, State state, float partialTick) {

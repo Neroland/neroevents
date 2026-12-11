@@ -74,7 +74,7 @@
   All nine cells plus the analyzer:
   `:neoforge:26.1.2:build :neoforge:26.2:build :neoforge:26.3:build :forge:26.1.2:build
   :forge:26.2:build :forge:26.3:build :fabric:26.1.2:build :fabric:26.2:build :fabric:26.3:build
-  :fabric:26.2:ecjCheck`.
+  :fabric:26.4:ecjCheck`.
 - `ecjCheck` runs the Eclipse analyzer (the VS Code Problems panel, via `tools/ecj.prefs`); it only
   FAILS on errors.
 - Recipe-book unlocks: after adding or changing a recipe, run `python tools/gen_recipe_unlocks.py`; `--check` fails on a missing, stale or orphaned unlock.

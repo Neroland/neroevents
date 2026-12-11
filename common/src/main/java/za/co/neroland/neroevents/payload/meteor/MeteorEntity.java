@@ -37,8 +37,8 @@ public class MeteorEntity extends Entity {
     private double vz;
 
     //? if <26.3 {
-    private final InterpolationHandler interpolation = new InterpolationHandler(this);
-    //?}
+    /*private final InterpolationHandler interpolation = new InterpolationHandler(this);
+    *///?}
 
     @SuppressWarnings("this-escape")
     public MeteorEntity(EntityType<? extends MeteorEntity> type, Level level) {
@@ -98,16 +98,16 @@ public class MeteorEntity extends Entity {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected InterpolationHandler createInterpolationHandler() {
         return net.minecraft.world.entity.LinearInterpolationHandler.create(this);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public InterpolationHandler getInterpolation() {
         return this.interpolation;
     }
-    //?}
+    *///?}
     //? if <1.21.5 {
     /*@Override
     public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
@@ -120,10 +120,10 @@ public class MeteorEntity extends Entity {
         super.tick();
         if (level().isClientSide()) {
             //? if <26.3 {
-            if (this.interpolation.hasActiveInterpolation()) {
+            /*if (this.interpolation.hasActiveInterpolation()) {
                 this.interpolation.interpolate();
             }
-            //?}
+            *///?}
             EventFx.meteorTick(this); // smoke and ember trail
             return;
         }
