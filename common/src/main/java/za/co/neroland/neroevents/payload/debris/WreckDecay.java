@@ -26,7 +26,7 @@ import za.co.neroland.neroevents.telemetry.NeroEventsTelemetry;
 /**
  * Wreck decay without a block-entity ticker: one sweep of the {@code neroevents:wrecks} records per scheduler
  * pass (≤ {@value #MAX_PER_PASS} records, round robin). After {@code wreckLingerDays} real days a wreck goes
- * from stage 0 to 1 (hull plating → scorched panel, bent struts and empty crates → air); after twice that, to
+ * from stage 0 to 1 (wreck plating → scorched panel, bent struts and empty crates → air); after twice that, to
  * stage 2 (scorched panels → cobbled deepslate, empty crates → air). A crate that still holds loot is left alone
  * and keeps the record at stage 1. A record is forgotten once none of its cells is ours any more.
  *

@@ -30,8 +30,8 @@ public class DebrisEntity extends Entity {
     private double vz;
 
     //? if <26.3 {
-    private final InterpolationHandler interpolation = new InterpolationHandler(this);
-    //?}
+    /*private final InterpolationHandler interpolation = new InterpolationHandler(this);
+    *///?}
 
     @SuppressWarnings("this-escape")
     public DebrisEntity(EntityType<? extends DebrisEntity> type, Level level) {
@@ -85,16 +85,16 @@ public class DebrisEntity extends Entity {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected InterpolationHandler createInterpolationHandler() {
         return net.minecraft.world.entity.LinearInterpolationHandler.create(this);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public InterpolationHandler getInterpolation() {
         return this.interpolation;
     }
-    //?}
+    *///?}
     //? if <1.21.5 {
     /*@Override
     public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
@@ -107,10 +107,10 @@ public class DebrisEntity extends Entity {
         super.tick();
         if (level().isClientSide()) {
             //? if <26.3 {
-            if (this.interpolation.hasActiveInterpolation()) {
+            /*if (this.interpolation.hasActiveInterpolation()) {
                 this.interpolation.interpolate();
             }
-            //?}
+            *///?}
             za.co.neroland.neroevents.fx.EventFx.debrisTick(this); // smoke trail
             return;
         }

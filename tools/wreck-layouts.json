@@ -14,7 +14,7 @@
   "variants": {
     "wreck_pod_shell": {
       "size": [5, 3, 5],
-      "description": "A split landing-pod half-shell: a 2-high curved wall of hull plating on the north/east side, scorched panels on the ground side, one salvage crate inside, one bent strut leaning out.",
+      "description": "A split landing-pod half-shell: a 2-high curved wall of wreck plating on the north/east side, scorched panels on the ground side, one salvage crate inside, one bent strut leaning out.",
       "loot_blocks": 1,
       "layers": [
         { "y": 0, "rows": [

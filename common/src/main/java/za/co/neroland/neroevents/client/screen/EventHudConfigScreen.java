@@ -289,18 +289,18 @@ public class EventHudConfigScreen extends Screen {
     // --- drawing -------------------------------------------------------------------------------------------
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractRenderState(GuiGraphicsExtractor g) {
         drawBody(g, g.mouseX(), g.mouseY());
         super.extractRenderState(g); // the buttons
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         drawBody(g, mouseX, mouseY);
         super.extractRenderState(g, mouseX, mouseY, partialTick); // the buttons
     }
-    //?} elif >=1.20.2 {
+    *///?} elif >=1.20.2 {
     /*// Before 26.1 Screen.render(..) (or the frame, from 1.21.6) draws the blurred background first; the panel
     // goes on top of it here, then render(..) draws the buttons.
     @Override
