@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Rotation;
  * {@code {"size": [x, y, z], "loot_blocks": n, "layers": [{"y": int, "rows": ["..."]}]}} — rows run north to
  * south, each row's cells west to east; {@code y = 0} is the first block above the ground plane and
  * {@code y = -1} replaces exactly one ground block. The cell key is fixed:
- * {@code .} structure void, {@code P} hull plating, {@code S} scorched panel, {@code n e s w} bent strut facing
+ * {@code .} structure void, {@code P} wreck plating, {@code S} scorched panel, {@code n e s w} bent strut facing
  * north/east/south/west, {@code C} salvage crate facing north, {@code c} salvage crate facing west.
  *
  * <p>{@link #CODEC} rejects a file whose rows are not all {@code size.x} long, whose row count is not
