@@ -15,7 +15,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-//? if >=1.20.5 {
+//? if >=1.20.5 <26.4 {
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 //?}
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -81,7 +81,7 @@ public final class NeoForgeClientSetup {
                         ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new)));
         *///?}
         //? if >=26.4 {
-        /*modEventBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(
+        /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) -> event.registerAboveAll(
                 Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"), g -> EventHud.render(g)));
         *///?} else if >=1.20.5 {
         modEventBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(

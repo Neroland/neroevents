@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.3] - 2026-12-11
+
+### Fixed
+
+- NeoForge 26.4: the game no longer crashes at startup on current NeoForge 26.4 builds. NeoForge renamed its HUD
+  layer classes (gui layers became hud layers) during the 26.4 beta, and the event HUD overlay was registered through
+  the old name.
+
+### Changed
+
+- Dependencies: NeoForge 26.4.0.16-beta, Forge 26.4-67.0.2, NeroAgriculture 0.14.2, NeroColonies 1.3.2,
+  NeroCreatures 0.12.1, NeroEconomy 0.12.1, NeroFactions 0.12.1.
+
 ## [0.14.2] - 2026-12-10
 
 ### Fixed
