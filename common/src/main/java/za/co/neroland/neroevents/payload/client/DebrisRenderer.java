@@ -89,7 +89,7 @@ public class DebrisRenderer extends EntityRenderer<DebrisEntity, DebrisRenderer.
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public boolean shouldRender(DebrisEntity debris, Frustum frustum, double camX, double camY, double camZ,
             float partialTick) {
         boolean show = debris.distanceToSqr(camX, camY, camZ) <= VIEW_DISTANCE * VIEW_DISTANCE
@@ -99,8 +99,8 @@ public class DebrisRenderer extends EntityRenderer<DebrisEntity, DebrisRenderer.
         }
         return show;
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean shouldRender(DebrisEntity debris, Frustum frustum, double camX, double camY, double camZ) {
         boolean show = debris.distanceToSqr(camX, camY, camZ) <= VIEW_DISTANCE * VIEW_DISTANCE
                 && super.shouldRender(debris, frustum, camX, camY, camZ);
@@ -109,7 +109,7 @@ public class DebrisRenderer extends EntityRenderer<DebrisEntity, DebrisRenderer.
         }
         return show;
     }
-    //?}
+    *///?}
 
     @Override
     public void extractRenderState(DebrisEntity debris, State state, float partialTick) {

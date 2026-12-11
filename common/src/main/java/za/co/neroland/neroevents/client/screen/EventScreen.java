@@ -232,7 +232,7 @@ public abstract class EventScreen<T extends AbstractContainerMenu> extends Abstr
     // --- drawing -------------------------------------------------------------------------------------------
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public final void extractContents(GuiGraphicsExtractor g) {
         ConfirmPanel modal = confirm;
         int mouseX = g.mouseX();
@@ -255,8 +255,8 @@ public abstract class EventScreen<T extends AbstractContainerMenu> extends Abstr
         extractPanel(g, frameMouseX, frameMouseY, partialTick);
         super.extractContents(g);
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public final void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         ConfirmPanel modal = confirm;
         this.frameMouseX = modal != null ? OFFSCREEN : mouseX;
@@ -269,7 +269,7 @@ public abstract class EventScreen<T extends AbstractContainerMenu> extends Abstr
             modal.extract(g, this.font, mouseX, mouseY, partialTick);
         }
     }
-    //?} else {
+    *///?} else {
     /*// Before 26.1 the container screen draws background (renderBg), widgets, slots and labels in render(..);
     // the hull and panel go in renderBg so they stay behind the widgets, exactly as on 26.x.
     @Override
@@ -330,10 +330,10 @@ public abstract class EventScreen<T extends AbstractContainerMenu> extends Abstr
     /** No vanilla labels: the hull draws the title. */
     @Override
     //? if >=26.4 {
-    /*protected void extractLabels(GuiGraphicsExtractor g) {
-    *///?} else {
-    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-    //?}
+    protected void extractLabels(GuiGraphicsExtractor g) {
+    //?} else {
+    /*protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    *///?}
     }
 
     /** A hover sentence over an absolute rectangle (suppressed while a confirm panel is open). */

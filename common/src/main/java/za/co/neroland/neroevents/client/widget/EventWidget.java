@@ -113,10 +113,10 @@ public abstract class EventWidget extends AbstractWidget {
     /** {@code true} when the mouse is over (or keyboard focus is on) an active widget. */
     protected final boolean hot() {
         //? if >=26.4 {
-        /*return this.active && (isHovered() || isFocused());
-        *///?} else {
-        return this.active && isHoveredOrFocused();
-        //?}
+        return this.active && (isHovered() || isFocused());
+        //?} else {
+        /*return this.active && isHoveredOrFocused();
+        *///?}
     }
 
     @Override

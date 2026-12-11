@@ -91,7 +91,7 @@ public class MeteorRenderer extends EntityRenderer<MeteorEntity, MeteorRenderer.
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public boolean shouldRender(MeteorEntity meteor, Frustum frustum, double camX, double camY, double camZ,
             float partialTick) {
         boolean show = meteor.distanceToSqr(camX, camY, camZ) <= VIEW_DISTANCE * VIEW_DISTANCE
@@ -101,8 +101,8 @@ public class MeteorRenderer extends EntityRenderer<MeteorEntity, MeteorRenderer.
         }
         return show;
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean shouldRender(MeteorEntity meteor, Frustum frustum, double camX, double camY, double camZ) {
         boolean show = meteor.distanceToSqr(camX, camY, camZ) <= VIEW_DISTANCE * VIEW_DISTANCE
                 && super.shouldRender(meteor, frustum, camX, camY, camZ);
@@ -111,7 +111,7 @@ public class MeteorRenderer extends EntityRenderer<MeteorEntity, MeteorRenderer.
         }
         return show;
     }
-    //?}
+    *///?}
 
     @Override
     public void extractRenderState(MeteorEntity meteor, State state, float partialTick) {

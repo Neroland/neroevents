@@ -94,8 +94,8 @@ public class SupplyPodEntity extends Entity {
     private float hatchPrev;
 
     //? if <26.3 {
-    private final InterpolationHandler interpolation = new InterpolationHandler(this);
-    //?}
+    /*private final InterpolationHandler interpolation = new InterpolationHandler(this);
+    *///?}
 
     @SuppressWarnings("this-escape")
     public SupplyPodEntity(EntityType<? extends SupplyPodEntity> type, Level level) {
@@ -143,16 +143,16 @@ public class SupplyPodEntity extends Entity {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected InterpolationHandler createInterpolationHandler() {
         return net.minecraft.world.entity.LinearInterpolationHandler.create(this);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public InterpolationHandler getInterpolation() {
         return this.interpolation;
     }
-    //?}
+    *///?}
     //? if <1.21.5 {
     /*@Override
     public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
@@ -202,10 +202,10 @@ public class SupplyPodEntity extends Entity {
         super.tick();
         if (level().isClientSide()) {
             //? if <26.3 {
-            if (this.interpolation.hasActiveInterpolation()) {
+            /*if (this.interpolation.hasActiveInterpolation()) {
                 this.interpolation.interpolate();
             }
-            //?}
+            *///?}
             clientAnimate();
             za.co.neroland.neroevents.fx.EventFx.podTick(this); // landing dust, beacon ring, reward sparks, descent loop
             return;
@@ -308,11 +308,11 @@ public class SupplyPodEntity extends Entity {
             breakPod(level, player, true);
         } else {
             //? if >=26.4 {
-            /*level.playSound(null, getX(), getY(), getZ(),
+            level.playSound(null, getX(), getY(), getZ(),
                     SoundEvents.METAL.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 0.9F);
-            *///?} else {
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.METAL_HIT, SoundSource.BLOCKS, 0.8F, 0.9F);
-            //?}
+            //?} else {
+            /*level.playSound(null, getX(), getY(), getZ(), SoundEvents.METAL_HIT, SoundSource.BLOCKS, 0.8F, 0.9F);
+            *///?}
         }
         return true;
     }
@@ -347,11 +347,11 @@ public class SupplyPodEntity extends Entity {
             Containers.dropItemStack(level, getX(), getY() + 0.5D, getZ(), stack);
         }
         //? if >=26.4 {
-        /*level.playSound(null, getX(), getY(), getZ(),
+        level.playSound(null, getX(), getY(), getZ(),
                 SoundEvents.METAL.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 0.8F);
-        *///?} else {
-        level.playSound(null, getX(), getY(), getZ(), SoundEvents.METAL_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
-        //?}
+        //?} else {
+        /*level.playSound(null, getX(), getY(), getZ(), SoundEvents.METAL_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
+        *///?}
     }
 
     //? if >=1.21.6 {

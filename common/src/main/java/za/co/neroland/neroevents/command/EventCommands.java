@@ -20,8 +20,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 //? if <26.4 {
-import net.minecraft.commands.SharedSuggestionProvider;
-//?}
+/*import net.minecraft.commands.SharedSuggestionProvider;
+*///?}
 import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.commands.arguments.coordinates.ColumnPosArgument;
@@ -145,11 +145,11 @@ public final class EventCommands {
                 }
                 if (i == 0 && !PLAYER_LITERALS.contains(tokens[0])) {
                     //? if >=26.4 {
-                    /*node.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                    node.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                             net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)));
-                    *///?} else {
-                    node.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
-                    //?}
+                    //?} else {
+                    /*node.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                    *///?}
                 }
                 chain = node;
             }
@@ -173,18 +173,18 @@ public final class EventCommands {
             case "from", "to" -> Commands.argument(name, ColumnPosArgument.columnPos());
             case "storm" -> Commands.argument(name, CommandArguments.word())
                     //? if >=26.4 {
-                    /*.suggests(CommandArguments.suggest((ctx, builder) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(
+                    .suggests(CommandArguments.suggest((ctx, builder) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(
                             GalleryStations.STORM_IDS, builder)));
-                    *///?} else {
-                    .suggests(CommandArguments.suggest((ctx, builder) -> SharedSuggestionProvider.suggest(GalleryStations.STORM_IDS, builder)));
-                    //?}
+                    //?} else {
+                    /*.suggests(CommandArguments.suggest((ctx, builder) -> SharedSuggestionProvider.suggest(GalleryStations.STORM_IDS, builder)));
+                    *///?}
             case "station" -> Commands.argument(name, CommandArguments.word())
                     //? if >=26.4 {
-                    /*.suggests(CommandArguments.suggest((ctx, builder) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(
+                    .suggests(CommandArguments.suggest((ctx, builder) -> net.minecraft.commands.suggestions.SuggestionContext.suggest(
                             GalleryStations.CUE_IDS, builder)));
-                    *///?} else {
-                    .suggests(CommandArguments.suggest((ctx, builder) -> SharedSuggestionProvider.suggest(GalleryStations.CUE_IDS, builder)));
-                    //?}
+                    //?} else {
+                    /*.suggests(CommandArguments.suggest((ctx, builder) -> SharedSuggestionProvider.suggest(GalleryStations.CUE_IDS, builder)));
+                    *///?}
             default -> throw new IllegalStateException("Unknown command argument " + token);
         };
     }
@@ -783,11 +783,11 @@ public final class EventCommands {
 
     private static boolean isOp(CommandSourceStack source) {
         //? if >=26.4 {
-        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+        return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                 net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(source);
-        *///?} else {
-        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
-        //?}
+        //?} else {
+        /*return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
+        *///?}
     }
 
     private static Component phaseName(EventPhase phase) {

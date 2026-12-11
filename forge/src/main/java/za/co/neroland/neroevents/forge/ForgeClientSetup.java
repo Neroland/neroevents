@@ -17,8 +17,8 @@ import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 //? if <26.4 {
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-//?}
+/*import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+*///?}
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -60,7 +60,7 @@ public final class ForgeClientSetup {
     /** Forge 26.x: each event class owns a static {@code BUS}; the client-setup event lives on the mod bus group. */
     public static void init(FMLJavaModLoadingContext context) {
         //? if >=26.4 {
-        /*FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(ForgeClientSetup::onClientSetup);
+        FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(ForgeClientSetup::onClientSetup);
         // 26.4: renderers and particle providers are client registries with no Forge register event; they are
         // added in client setup (onClientSetup).
         AddGuiOverlayLayersEvent.BUS.addListener(ForgeClientSetup::onAddGuiLayers);
@@ -72,8 +72,8 @@ public final class ForgeClientSetup {
         TickEvent.ClientTickEvent.Post.BUS.addListener(event -> clientTick());
         RegisterClientCommandsEvent.BUS.addListener(ForgeClientSetup::onRegisterClientCommands);
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> loggedOut());
-        *///?} else if >=1.21.9 {
-        FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(ForgeClientSetup::onClientSetup);
+        //?} else if >=1.21.9 {
+        /*FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(ForgeClientSetup::onClientSetup);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
         RegisterParticleProvidersEvent.BUS.addListener(ForgeClientSetup::onRegisterParticleProviders);
         AddGuiOverlayLayersEvent.BUS.addListener(ForgeClientSetup::onAddGuiLayers);
@@ -85,7 +85,7 @@ public final class ForgeClientSetup {
         TickEvent.ClientTickEvent.Post.BUS.addListener(event -> clientTick());
         RegisterClientCommandsEvent.BUS.addListener(ForgeClientSetup::onRegisterClientCommands);
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> loggedOut());
-        //?} else if >=1.21.6 {
+        *///?} else if >=1.21.6 {
         /*// Forge 1.21.6 - 1.21.8: the mod-bus events are reached through the mod's bus group.
         var modBusGroup = context.getModBusGroup();
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
@@ -186,14 +186,14 @@ public final class ForgeClientSetup {
 
     private static void onClientSetup(FMLClientSetupEvent event) {
         //? if >=26.4 {
-        /*event.enqueueWork(ForgeClientSetup::registerClientContent);
-        *///?} else {
-        event.enqueueWork(() -> MenuScreens.register(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new));
-        //?}
+        event.enqueueWork(ForgeClientSetup::registerClientContent);
+        //?} else {
+        /*event.enqueueWork(() -> MenuScreens.register(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new));
+        *///?}
     }
 
     //? if >=26.4 {
-    /*// 26.4 keeps renderers, menu screens and particle providers in client registries.
+    // 26.4 keeps renderers, menu screens and particle providers in client registries.
     private static void registerClientContent() {
         PayloadEntityRenderers.registerAll(new PayloadEntityRenderers.Sink() {
             @Override
@@ -272,9 +272,9 @@ public final class ForgeClientSetup {
             }
         }
     }
-    *///?} else {
+    //?} else {
 
-    private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    /*private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         PayloadEntityRenderers.registerAll(new PayloadEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
@@ -295,5 +295,5 @@ public final class ForgeClientSetup {
             event.registerSpriteSet(EventParticles.forKind(kind).get(), sprites -> EventParticle.provider(kind).apply(sprites));
         }
     }
-    //?}
+    *///?}
 }

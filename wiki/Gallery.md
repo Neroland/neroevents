@@ -39,7 +39,7 @@ it. Only one demo runs per server: a second operator building a gallery replaces
 ## The exhibits
 
 The three rows nearest you: meteor slag, cooled crust, embedded meteor ore, a crater pocket, an idle and an
-active Event Console, hull plating, a scorched panel, a bent strut, a closed and an opened salvage crate;
+active Event Console, wreck plating, a scorched panel, a bent strut, a closed and an opened salvage crate;
 supply pods of tiers 1 to 3 landed with their beacons lit, a fourth descending under its canopy, and a war
 beacon; two meteors and a piece of debris hanging in the air, tumbling and trailing smoke.
 

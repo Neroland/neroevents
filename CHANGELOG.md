@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.4] - 2026-12-11
+
+### Changed
+
+- Display name: Hull Plating is now **Wreck Plating**, to keep item names distinct across the Neroland mods.
+  Only the English name changes: the id `neroevents:hull_plating`, its loot, tags and wreck layouts stay the
+  same, so existing wrecks and placed blocks keep working. The Scorched Panel tooltip, the gallery label and the
+  wiki use the new name.
+- Dependencies: Neroland Core 1.32.1, NeroAgriculture 0.14.3, NeroColonies 1.3.4, NeroCreatures 0.12.3,
+  NeroFactions 0.12.2, Nerospace 2.15.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
+
 ## [0.14.3] - 2026-12-11
 
 ### Fixed

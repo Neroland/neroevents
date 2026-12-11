@@ -6,7 +6,7 @@ A piece of wreckage crashes and leaves a small wreck with salvage crates.
 | --- | --- |
 | Severity | **HAZARD** (amber warning triangle) |
 | Needs | Neroland Core only |
-| Can damage | **Terrain**: the wreck places blocks (hull plating, scorched panels, bent struts and salvage crates) where it lands |
+| Can damage | **Terrain**: the wreck places blocks (wreck plating, scorched panels, bent struts and salvage crates) where it lands |
 | Location | Announced by dimension only |
 
 ## What to do
@@ -23,7 +23,7 @@ drops where it stood.
 
 After `wreckLingerDays` (3) real days the wreck starts to rust away, and after twice that it becomes
 rubble. Rusting only ever replaces the wreck's own blocks with rubble or air — even if someone claims
-the area later — and never touches anything else. Hull plating, panels and struts you mine and place
+the area later — and never touches anything else. Wreck plating, panels and struts you mine and place
 elsewhere are yours and never rust. At most `wreckRecordsMax` (200) wrecks are remembered; when that
 is full the oldest is forgotten and its blocks then never decay.
 

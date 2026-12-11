@@ -24,12 +24,12 @@
   its in-memory reminders, request ids and rate-limit windows are erased by the `link` store eraser.
 - Mod id: **`neroevents`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroevents`. Author: **Neroland**.
-- Version: **0.14.3** (`mod_version` in `gradle.properties`; only bump it as part of a release).
+- Version: **0.14.4** (`mod_version` in `gradle.properties`; only bump it as part of a release).
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but
   1.20.5, which Forge has no release for), and Fabric** → **57 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
-- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.30.0). See
+- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.32.1). See
   `USING-CORE.md` for how it resolves and which Core APIs are used. NeroEconomy and NeroQuests are
   optional and never required.
 
@@ -74,7 +74,7 @@
   All nine cells plus the analyzer:
   `:neoforge:26.1.2:build :neoforge:26.2:build :neoforge:26.3:build :forge:26.1.2:build
   :forge:26.2:build :forge:26.3:build :fabric:26.1.2:build :fabric:26.2:build :fabric:26.3:build
-  :fabric:26.2:ecjCheck`.
+  :fabric:26.4:ecjCheck`.
 - `ecjCheck` runs the Eclipse analyzer (the VS Code Problems panel, via `tools/ecj.prefs`); it only
   FAILS on errors.
 - Recipe-book unlocks: after adding or changing a recipe, run `python tools/gen_recipe_unlocks.py`; `--check` fails on a missing, stale or orphaned unlock.

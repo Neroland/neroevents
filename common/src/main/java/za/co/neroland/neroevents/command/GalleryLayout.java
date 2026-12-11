@@ -111,7 +111,7 @@ public final class GalleryLayout {
             new Exhibit("crater_pocket", new Offset(-6, 1, BLOCK_ROW_DZ), "Crater Pocket"),
             new Exhibit("event_console", new Offset(-2, 1, BLOCK_ROW_DZ), "Event Console"),
             new Exhibit("event_console_active", new Offset(0, 1, BLOCK_ROW_DZ), "Event Console (event live)"),
-            new Exhibit("hull_plating", new Offset(4, 1, BLOCK_ROW_DZ), "Hull Plating"),
+            new Exhibit("hull_plating", new Offset(4, 1, BLOCK_ROW_DZ), "Wreck Plating"),
             new Exhibit("scorched_panel", new Offset(6, 1, BLOCK_ROW_DZ), "Scorched Panel"),
             new Exhibit("bent_strut", new Offset(8, 1, BLOCK_ROW_DZ), "Bent Strut"),
             new Exhibit("salvage_crate", new Offset(10, 1, BLOCK_ROW_DZ), "Salvage Crate"),
