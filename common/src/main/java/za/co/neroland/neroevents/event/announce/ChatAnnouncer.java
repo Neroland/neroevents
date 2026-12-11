@@ -36,7 +36,7 @@ public final class ChatAnnouncer implements Announcer {
     @Override
     public void announced(EventView view) {
         long minutes = Math.max(0L, (view.startsAt() - view.now() + 1199L) / 1200L);
-        Component dimension = Component.literal(view.dimension().toString());
+        Component dimension = DimensionNames.component(view.dimension());
         Component line = Component.translatable(definitionAnnounceKey(view), dimension, minutes, where(view));
         broadcast(Component.translatable("announce.neroevents.generic", Component.translatable(view.titleKey()), line));
     }
@@ -91,7 +91,7 @@ public final class ChatAnnouncer implements Announcer {
         BlockPos anchor = view.publicAnchor();
         if (anchor == null) {
             return Component.translatable("announce.neroevents.where.somewhere",
-                    Component.literal(view.dimension().toString()));
+                    DimensionNames.component(view.dimension()));
         }
         //? if >=1.21.9 {
         LevelData.RespawnData spawn = server.overworld().getRespawnData();

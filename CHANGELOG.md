@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-11
+
+### Changed
+
+- Meteor showers come less often: the Meteor Shower's weight drops from 8 to 4 and the Meteor Storm's from 6 to 3, and
+  both wait at least 3 hours between showers (was 90 minutes).
+- Meteor showers cover a larger area: the Meteor Shower now spreads over 256 blocks around its centre (was 160) and
+  the Meteor Storm over 320 (was 192). Meteors are placed evenly over that area on a spiral, each turned away from the
+  last, instead of at random spots that could clump together. A meteor whose landing spot is not loaded is moved
+  closer to the centre before it is given up.
+- Dimensions are named the way players say them in every announcement and command reply: "the Overworld",
+  "the Nether", "the End", "Cindara", instead of ids such as `minecraft:overworld`. A modded dimension without a name
+  of its own is named from its id (`mymod:crystal_caves` reads "Crystal Caves").
+- Dependencies: Neroland Core 1.32.1, NeoForge 26.4.0.19-beta, Nerospace 2.15.2, NeroAgriculture 0.14.3,
+  NeroColonies 1.3.4, NeroCreatures 0.12.3, NeroFactions 0.12.2.
+
 ## [0.14.3] - 2026-12-11
 
 ### Fixed

@@ -1,6 +1,6 @@
 # Meteor shower
 
-Meteors fall over an area for a few minutes. Each one digs a small crater with a hot crater pocket in
+Meteors fall over a wide area for a few minutes. Each one digs a small crater with a hot crater pocket in
 the middle.
 
 | | |
@@ -35,12 +35,19 @@ Embedded Meteor Ore is a Neroland Core block (`nerolandcore:embedded_meteor_ore`
 place it, and blocks from older worlds load as the Core block. Without NeroEvents, Core's Ore Reclaimer turns it into
 Deepslate Iron Ore.
 
+## Where the meteors land
+
+The first meteor lands on the event's centre; the rest are spread evenly over the whole event area on a
+spiral, each one turned away from the last, so a shower covers its area instead of clumping in one spot.
+A meteor whose landing spot is not loaded is moved closer to the centre (up to four times) before it is
+given up.
+
 ## The two meteor events
 
-| Event | Where |
-| --- | --- |
-| Meteor Shower (`neroevents:core/meteor_shower`) | The overworld. |
-| Meteor Storm (`neroevents:core/meteor_shower_space`) | Space dimensions (dimension types in `neroland:space/dimensions`), with more meteors and more ore. |
+| Event | Where | Area | How often |
+| --- | --- | --- | --- |
+| Meteor Shower (`neroevents:core/meteor_shower`) | The Overworld. | 256 blocks around the centre | Weight 4, at most once every 3 hours |
+| Meteor Storm (`neroevents:core/meteor_shower_space`) | Space dimensions (dimension types in `neroland:space/dimensions`), with more meteors and more ore. | 320 blocks | Weight 3, at most once every 3 hours |
 
 ## Switches
 

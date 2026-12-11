@@ -21,7 +21,10 @@ way the event's cooldown is halved, so it can come back sooner.
 ### Where it is
 
 Some events say where they are ("look a fair way to the north-east of spawn"); others only say which
-dimension they are in. Announcements never give coordinates and never mention a player.
+dimension they are in. Dimensions are named the way players say them ("the Overworld", "the Nether",
+"Cindara"), never by their id; a modded dimension without a name of its own is named from its id
+(`mymod:crystal_caves` reads "Crystal Caves"). Announcements never give coordinates and never mention a
+player.
 
 ### When events come
 
