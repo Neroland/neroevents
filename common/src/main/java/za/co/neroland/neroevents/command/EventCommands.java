@@ -55,6 +55,7 @@ import za.co.neroland.neroevents.event.SchedulerSnapshot;
 import za.co.neroland.neroevents.event.ValidationIssue;
 import za.co.neroland.neroevents.event.VoteTally;
 import za.co.neroland.neroevents.event.anchor.AnchorPicker;
+import za.co.neroland.neroevents.event.announce.DimensionNames;
 import za.co.neroland.neroevents.event.world.SinglePlayer;
 import za.co.neroland.neroevents.history.EventHistoryState;
 import za.co.neroland.neroevents.privacy.EventsPrivacy;
@@ -309,7 +310,8 @@ public final class EventCommands {
         }
         // Storms are weather: everyone may see them (dimension, variant, intensity; no position, no player).
         for (Map.Entry<Identifier, ActiveStorms.StormStatus> storm : new TreeMap<>(ActiveStorms.all()).entrySet()) {
-            reply(source, Component.translatable("command.neroevents.status.storm", storm.getKey().toString(),
+            reply(source, Component.translatable("command.neroevents.status.storm",
+                    DimensionNames.component(storm.getKey()),
                     storm.getValue().variant().serializedName(), storm.getValue().intensity()));
         }
         if (!op) {
@@ -444,13 +446,15 @@ public final class EventCommands {
         Eligibility e = EventScheduler.eligibility(def, snap, engine.settings());
         List<Identifier> candidates = def.conditions().evaluate(snap).candidateDimensions();
         for (Identifier dimension : candidates) {
-            reply(source, Component.translatable("command.neroevents.preview.dimension", dimension.toString(),
+            reply(source, Component.translatable("command.neroevents.preview.dimension",
+                    DimensionNames.component(dimension),
                     snap.onlinePerDimension().getOrDefault(dimension, 0)));
         }
         if (!candidates.isEmpty()) {
             Identifier pick = EventScheduler.pickDimension(candidates, snap.onlinePerDimension(),
                     new java.util.Random(now));
-            reply(source, Component.translatable("command.neroevents.preview.would_pick", pick.toString()));
+            reply(source, Component.translatable("command.neroevents.preview.would_pick",
+                    DimensionNames.component(pick)));
             previewAnchor(source, engine, def, pick, now);
         }
         boolean votes = !def.consentExempt() && snap.effectiveConsent() == ConsentMode.VOTE;
@@ -650,7 +654,7 @@ public final class EventCommands {
         RequestResult result = engine.request(new EventRequest(found.get().id(), dimension, EventOrigin.ADMIN, anchor));
         if (result instanceof RequestResult.Queued queued) {
             reply(source, Component.translatable("command.neroevents.start.queued", found.get().id().toString(),
-                    queued.instance().shortId(), dimension.toString()));
+                    queued.instance().shortId(), DimensionNames.component(dimension)));
             return 1;
         }
         RequestResult.Refused refused = (RequestResult.Refused) result;
@@ -744,7 +748,8 @@ public final class EventCommands {
             source.sendFailure(Component.translatable("command.neroevents.zones.exists", name));
             return 0;
         }
-        reply(source, Component.translatable("command.neroevents.zones.added", name, dimension.toString()));
+        reply(source, Component.translatable("command.neroevents.zones.added", name,
+                DimensionNames.component(dimension)));
         return 1;
     }
 
@@ -772,7 +777,8 @@ public final class EventCommands {
         }
         for (Map.Entry<ExclusionZone, Boolean> entry : zones.entrySet()) {
             ExclusionZone z = entry.getKey();
-            reply(source, Component.translatable("command.neroevents.zones.row", z.name(), z.dimension().toString(),
+            reply(source, Component.translatable("command.neroevents.zones.row", z.name(),
+                    DimensionNames.component(z.dimension()),
                     z.minX(), z.minZ(), z.maxX(), z.maxZ(), entry.getValue()
                             ? Component.translatable("command.neroevents.zones.config") : Component.empty()));
         }

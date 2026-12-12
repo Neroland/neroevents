@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.SplittableRandom;
 import java.util.UUID;
 
 import org.junit.jupiter.api.AfterEach;
@@ -378,5 +379,49 @@ class MeteorShowerPayloadTest {
         List<String> warnings = type.validate(config);
         assertEquals(1, warnings.size());
         assertTrue(warnings.get(0).contains("minecraft:lava") && warnings.get(0).contains("plain solid"));
+    }
+
+    // --- spread ----------------------------------------------------------------------------------------
+
+    @Test
+    void theFirstMeteorLandsOnTheAnchor() {
+        int[] first = MeteorShowerPayload.spreadOffset(0, 24, 256, 1.0D, 0, new SplittableRandom(3L));
+        assertEquals(0, first[0]);
+        assertEquals(0, first[1]);
+    }
+
+    @Test
+    void meteorsSpreadEvenlyOverTheWholeDisc() {
+        int count = 24;
+        int radius = 256;
+        SplittableRandom random = new SplittableRandom(42L);
+        List<int[]> spots = new ArrayList<>();
+        int outerHalf = 0;
+        for (int i = 0; i < count; i++) {
+            int[] o = MeteorShowerPayload.spreadOffset(i, count, radius, 0.7D, 0, random);
+            double d = Math.hypot(o[0], o[1]);
+            assertTrue(d <= radius + 1, "inside the bounds");
+            if (d > radius / Math.sqrt(2.0D)) {
+                outerHalf++;
+            }
+            spots.add(o);
+        }
+        // Equal area per meteor: about half land in the outer half of the disc's area.
+        assertTrue(outerHalf >= 8 && outerHalf <= 16, "outer half held " + outerHalf);
+        double closest = Double.MAX_VALUE;
+        for (int a = 0; a < spots.size(); a++) {
+            for (int b = a + 1; b < spots.size(); b++) {
+                closest = Math.min(closest, Math.hypot(spots.get(a)[0] - spots.get(b)[0],
+                        spots.get(a)[1] - spots.get(b)[1]));
+            }
+        }
+        assertTrue(closest >= 24.0D, "no two meteors clump together, closest " + closest);
+    }
+
+    @Test
+    void aReRollPullsTheTargetTowardTheAnchor() {
+        int[] far = MeteorShowerPayload.spreadOffset(23, 24, 256, 0.0D, 0, new SplittableRandom(9L));
+        int[] pulled = MeteorShowerPayload.spreadOffset(23, 24, 256, 0.0D, 3, new SplittableRandom(9L));
+        assertTrue(Math.hypot(pulled[0], pulled[1]) < Math.hypot(far[0], far[1]) * 0.5D);
     }
 }

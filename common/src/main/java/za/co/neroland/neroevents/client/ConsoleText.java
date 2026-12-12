@@ -9,6 +9,7 @@ import net.minecraft.resources.Identifier;
 import za.co.neroland.neroevents.client.HistorySentences.Place;
 import za.co.neroland.neroevents.client.HistorySentences.Sentence;
 import za.co.neroland.neroevents.client.HistorySentences.Title;
+import za.co.neroland.neroevents.event.announce.DimensionNames;
 
 /**
  * The console's and the HUD's copy rules in code: the title line ({@code <Event noun> on <Dimension>}, at most
@@ -56,18 +57,7 @@ public final class ConsoleText {
         if (has(ours)) {
             return Language.getInstance().getOrDefault(ours);
         }
-        String last = dimension.getPath().substring(dimension.getPath().lastIndexOf('/') + 1).replace('_', ' ');
-        StringBuilder out = new StringBuilder();
-        for (String word : last.split(" ")) {
-            if (word.isEmpty()) {
-                continue;
-            }
-            if (!out.isEmpty()) {
-                out.append(' ');
-            }
-            out.append(word.substring(0, 1).toUpperCase(Locale.ROOT)).append(word.substring(1));
-        }
-        return out.toString();
+        return DimensionNames.fallback(dimension);
     }
 
     /** {@code mm:ss} of a tick count. */

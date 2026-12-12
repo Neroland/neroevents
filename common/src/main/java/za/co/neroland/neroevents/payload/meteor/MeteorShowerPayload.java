@@ -59,10 +59,10 @@ import za.co.neroland.neroevents.protect.ProtectionQuery;
 import za.co.neroland.neroevents.telemetry.NeroEventsTelemetry;
 
 /**
- * {@code neroevents:meteor_shower} — {@code meteor_count} meteors over the duration, spread over the bounds
- * disc (the first lands on the anchor column). Each impact is gated in order by the kill switches
- * ({@code destructiveEventsEnabled}, {@code meteorBlockDamage}, the definition's {@code soft_landing_only}),
- * the per-chunk and per-event crater caps, one fresh protection pre-check of the crater box, and — so a crater never
+ * {@code neroevents:meteor_shower} — {@code meteor_count} meteors over the duration, spread evenly over the bounds
+ * disc on a jittered sunflower spiral (the first lands on the anchor column; see {@link #spreadOffset}). Each
+ * impact is gated in order by the kill switches ({@code destructiveEventsEnabled}, {@code meteorBlockDamage}, the
+ * definition's {@code soft_landing_only}), the per-chunk and per-event crater caps, one fresh protection pre-check of the crater box, and — so a crater never
  * swallows a chest or machine —
  * any block entity within {@code craterBlockEntityMarginBlocks} (or an unloaded chunk) of the box; any of those
  * makes it a <b>soft landing</b> (one loot pocket on the surface). Then every cell is checked again by
@@ -406,15 +406,11 @@ public final class MeteorShowerPayload implements PayloadType<MeteorShowerPayloa
         int radius = ctx.instance().definition().bounds().radius();
         Identifier dim = ctx.dimension();
         RandomGenerator random = ctx.random();
+        int count = Math.max(1, state.spawnAt.length);
         for (int attempt = 0; attempt < 5; attempt++) {
-            int x = anchor.getX();
-            int z = anchor.getZ();
-            if (index > 0 || attempt > 0) {
-                double r = radius * Math.sqrt(random.nextDouble());
-                double phi = random.nextDouble() * Math.PI * 2.0D;
-                x += (int) Math.round(r * Math.cos(phi));
-                z += (int) Math.round(r * Math.sin(phi));
-            }
+            int[] offset = spreadOffset(index, count, radius, state.bearing, attempt, random);
+            int x = anchor.getX() + offset[0];
+            int z = anchor.getZ() + offset[1];
             if (!ctx.world().isChunkLoaded(dim, x >> 4, z >> 4)) {
                 continue;
             }
@@ -437,6 +433,29 @@ public final class MeteorShowerPayload implements PayloadType<MeteorShowerPayloa
             return;
         }
         state.skipped++;
+    }
+
+    /** Golden angle in radians: consecutive meteors turn this far, so no two land in the same direction. */
+    private static final double GOLDEN_ANGLE = Math.PI * (3.0D - Math.sqrt(5.0D));
+    /** Each re-roll pulls the target this share of the radius back toward the anchor. */
+    static final double PULL_IN_PER_ATTEMPT = 0.2D;
+
+    /**
+     * Where meteor {@code index} of {@code count} lands, as an offset from the anchor. The first meteor lands on the
+     * anchor; the rest follow a jittered sunflower spiral over the whole bounds disc (equal area per meteor, each
+     * turned a golden angle from the last), so a shower covers its area evenly instead of clumping. A re-roll
+     * ({@code attempt > 0}, the target's chunk was not loaded) keeps the direction and pulls the target in by
+     * {@link #PULL_IN_PER_ATTEMPT} of the radius each time, so a meteor still lands near the players.
+     */
+    static int[] spreadOffset(int index, int count, int radius, double rotation, int attempt, RandomGenerator random) {
+        if (index <= 0 || count <= 1) {
+            return new int[] {0, 0};
+        }
+        double share = (index - 0.5D + random.nextDouble()) / (count - 1);
+        double r = radius * Math.sqrt(Math.min(1.0D, Math.max(0.0D, share)));
+        r *= Math.max(0.0D, 1.0D - PULL_IN_PER_ATTEMPT * attempt);
+        double phi = rotation + index * GOLDEN_ANGLE + (random.nextDouble() - 0.5D) * 0.4D;
+        return new int[] {(int) Math.round(r * Math.cos(phi)), (int) Math.round(r * Math.sin(phi))};
     }
 
     /** One impact, under the four gates. Package-visible for the tests. */
