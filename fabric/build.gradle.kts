@@ -11,7 +11,7 @@ val node = nerolandNode
 dependencies {
     // 1.20.x Fabric Loader does not bundle MixinExtras' annotations.
     if (node.mc == "1.20" || node.mc.startsWith("1.20.")) {
-        compileOnly("io.github.llamalad7:mixinextras-common:0.4.1")
+        compileOnly("io.github.llamalad7:mixinextras-common:0.5.5")
     }
     // 1.20.5 has no JEI build of its own; it compiles against the 1.20.6 common API.
     if (node.mc == "1.20.5") {
