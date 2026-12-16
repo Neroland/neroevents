@@ -644,7 +644,7 @@ public final class EventEngine {
             return new RequestResult.Refused("unknown_dimension", request.dimension().toString());
         }
         if (request.origin() == EventOrigin.REQUEST) {
-            if (!def.enabled() || settings.eventsDisabled.contains(def.id())) {
+            if (settings.disabled(def)) {
                 return new RequestResult.Refused("disabled", null);
             }
             SchedulerSnapshot snap = snapshot(now, defs);

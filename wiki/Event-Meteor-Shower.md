@@ -51,8 +51,11 @@ given up.
 
 ## Switches
 
-- `meteorBlockDamage=false` — every impact is a soft landing.
-- `destructiveEventsEnabled=false` — no meteor events at all.
+- `eventsDisabled=meteor_shower` — no meteor showers at all, on any world. Use `meteor_shower_space` or
+  `core/meteor_shower` to turn off only one of the two. See
+  [Turning off single events](Configuration.md#turning-off-single-events).
+- `meteorBlockDamage=false` — meteors still fall but every impact is a soft landing, so roofs stay whole.
+- `destructiveEventsEnabled=false` — no meteor events, and no other event that can change blocks either.
 - `craterAvoidsBlockEntities`, `craterBlockEntityMarginBlocks` — keep craters away from block entities.
 - On your own screen, the *Impact flash* switch in [HUD settings](HUD-Settings.md) turns the bright
   impact flash off.

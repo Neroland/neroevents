@@ -246,7 +246,7 @@ public final class EventCommands {
         SchedulerSnapshot snap = op ? engine.snapshot() : null;
         for (EventDefinition def : defs.values()) {
             int weight = engine.state().reweight(def.id()).orElse(def.weight());
-            Component enabled = Component.translatable(def.enabled()
+            Component enabled = Component.translatable(!engine.settings().disabled(def)
                     ? "command.neroevents.list.enabled" : "command.neroevents.list.disabled");
             Component row = Component.translatable("command.neroevents.list.row", def.id().toString(),
                     def.category().serializedName(), def.severity().name(), enabled, weight);

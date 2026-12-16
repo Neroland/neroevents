@@ -47,7 +47,13 @@ public final class EngineSettings {
     public boolean destructiveEventsEnabled = true;
     public boolean combatEventsEnabled = true;
     public boolean economyEventsEnabled = true;
-    public Set<Identifier> eventsDisabled = Set.of();
+    /**
+     * The {@code eventsDisabled} entries, lower-cased. An entry switches an event off when it is the event's full id
+     * ({@code neroevents:core/meteor_shower}), its path ({@code core/meteor_shower}), its name (the last path part,
+     * {@code meteor_shower}) or its kind (the payload type, {@code neroevents:meteor_shower} or {@code meteor_shower},
+     * which covers every event of that kind). See {@link #switchedOff}.
+     */
+    public Set<String> eventsDisabled = Set.of();
     public String eventExclusionZones = "";
     public int protectSpawnRadiusBlocks = 64;
     public Set<String> protectedBlockNamespaces = Set.of("nerosecurity", "nerocolonies");
@@ -119,7 +125,7 @@ public final class EngineSettings {
         s.destructiveEventsEnabled = NeroEventsConfig.DESTRUCTIVE_EVENTS_ENABLED.get();
         s.combatEventsEnabled = NeroEventsConfig.COMBAT_EVENTS_ENABLED.get();
         s.economyEventsEnabled = NeroEventsConfig.ECONOMY_EVENTS_ENABLED.get();
-        s.eventsDisabled = parseIds(NeroEventsConfig.EVENTS_DISABLED.get());
+        s.eventsDisabled = parseWords(NeroEventsConfig.EVENTS_DISABLED.get());
         s.eventExclusionZones = NeroEventsConfig.EVENT_EXCLUSION_ZONES.get();
         s.protectSpawnRadiusBlocks = NeroEventsConfig.PROTECT_SPAWN_RADIUS_BLOCKS.get();
         s.protectedBlockNamespaces = parseWords(NeroEventsConfig.PROTECTED_BLOCK_NAMESPACES.get());
@@ -156,6 +162,33 @@ public final class EngineSettings {
             }
         }
         return Set.copyOf(out);
+    }
+
+    /** True when the definition is off in its own file or through {@code eventsDisabled}. */
+    public boolean disabled(EventDefinition def) {
+        return !def.enabled() || switchedOff(eventsDisabled, def.id(), def.type());
+    }
+
+    /**
+     * Whether any {@code eventsDisabled} entry names this event: its full id, its path, the last part of its path, or
+     * its kind (type id, or the type's path). Pure, so the matching rules are unit-tested.
+     */
+    public static boolean switchedOff(Set<String> entries, Identifier id, Identifier type) {
+        if (entries.isEmpty()) {
+            return false;
+        }
+        String path = id.getPath();
+        String name = path.substring(path.lastIndexOf('/') + 1);
+        for (String entry : entries) {
+            if (entry.indexOf(':') >= 0) {
+                if (entry.equals(id.toString()) || (type != null && entry.equals(type.toString()))) {
+                    return true;
+                }
+            } else if (entry.equals(path) || entry.equals(name) || (type != null && entry.equals(type.getPath()))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Comma-separated lower-case words, blanks dropped. */

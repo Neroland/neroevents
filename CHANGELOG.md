@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-16
+
+### Added
+
+- `eventsDisabled` now takes plain event names as well as full ids. `eventsDisabled=meteor_shower` turns off meteor
+  showers; the name of a kind of event turns off every event of that kind (`supply_drop` stops every supply drop), and
+  a full id or path (`core/meteor_shower`) still turns off just that one. Entries are no longer case-sensitive.
+- `/neroevents list` now shows events turned off through `eventsDisabled` as disabled.
+- The Configuration wiki page lists every event's name and kind, with an example.
+
+### Changed
+
+- Dependencies: NeoForge 26.4.0.34-beta, Forge 26.3-66.1.12, Forge 26.4-67.0.6, Neroland Core 1.35.2, NeroEconomy
+  0.13.2, Nerospace 2.19.3, NeroCreatures 0.12.6, NeroColonies 1.5.2, NeroAgriculture 0.16.1, NeroFactions 0.12.3.
+
 ## [0.15.1] - 2026-12-14
 
 ### Changed

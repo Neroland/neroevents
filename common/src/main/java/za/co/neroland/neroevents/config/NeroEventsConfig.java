@@ -179,7 +179,8 @@ public final class NeroEventsConfig {
             "past events the app's history list shows when it does not ask for a number");
     public static final ConfigValue<String> EVENTS_DISABLED = SCHEMA.string(
             "eventsDisabled", "", true,
-            "comma-separated event definition ids that never fire automatically");
+            "comma-separated events that never fire on their own or by request, by id (neroevents:core/meteor_shower), "
+                    + "name (meteor_shower) or kind (supply_drop turns off every supply drop); /neroevents list shows them");
 
     // --- Protection ---------------------------------------------------------------
 
