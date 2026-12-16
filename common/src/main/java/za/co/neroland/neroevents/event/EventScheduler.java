@@ -105,7 +105,7 @@ public final class EventScheduler {
 
     private static boolean fails(String rule, EventDefinition def, SchedulerSnapshot snap, EngineSettings s) {
         return switch (rule) {
-            case "disabled" -> !def.enabled() || s.eventsDisabled.contains(def.id());
+            case "disabled" -> s.disabled(def);
             case "request_only" -> def.weight() == 0;
             case "payload_missing" -> def.payloadType() == null || PayloadTypes.get(def.type()).isEmpty();
             case "kill_switch" -> killSwitch(def, s).isPresent();

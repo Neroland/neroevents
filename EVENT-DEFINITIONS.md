@@ -20,7 +20,7 @@ that is the id you type in `/neroevents start`, `/neroevents preview` and `event
 - Run `/reload` after editing; the event engine notices the new definitions at its next scheduler check.
 - To **change** a shipped event, put a file with the same namespace and path in a pack that loads after
   the mod's own data (data-pack order, as for any data). To **stop one firing automatically**, either
-  override it with `"enabled": false` or list its id in `eventsDisabled` (operators can still start it
+  override it with `"enabled": false` or list its id (or just its name, `meteor_shower`) in `eventsDisabled` (operators can still start it
   by hand; the kill switches stop it for everyone).
 - At most `schedulerDefinitionsCap` (256) definitions load; extras (by id order) are skipped with a
   warning.

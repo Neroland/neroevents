@@ -73,7 +73,43 @@ which entry was wrong).
 | `combatEventsEnabled` | `true` | Allow combat, raid, invasion, boss and war events. |
 | `economyEventsEnabled` | `true` | Allow economy events. |
 | `pushNotificationsEnabled` | `true` | Allow companion-app notifications about events. `false` sends none to anyone (live event rows in the app still update). See [NeroLink app and notifications](NeroLink-Companion.md). |
-| `eventsDisabled` | *(empty)* | Comma-separated event ids that never fire automatically. |
+| `eventsDisabled` | *(empty)* | Comma-separated events to turn off. They never fire on their own and players can't ask for them. See [Turning off single events](#turning-off-single-events). |
+
+### Turning off single events
+
+`eventsDisabled` takes a comma-separated list. Each entry can be:
+
+- an event's **name**, the last part of its id: `meteor_shower` turns off the Meteor Shower;
+- an event's **full id** or its path: `neroevents:core/meteor_shower` or `core/meteor_shower`;
+- a **kind** of event: the short name of a kind turns off every event of that kind. `meteor_shower` is also a kind,
+  so it turns off the Meteor Storm in space too; write `meteor_shower_space` to turn off only the storm, or
+  `core/meteor_shower` to turn off only the Overworld shower. `supply_drop` turns off every supply drop, the
+  Supply Beacon's included; write `core/supply_drop` to keep the beacon.
+
+For example, to stop meteors and pirate raids:
+
+```properties
+eventsDisabled=meteor_shower,pirate_raid
+```
+
+Save the file and run `/neroland config reload` (or restart). `/neroevents list` shows every event's id and marks
+turned-off events as disabled. An event that is already running is not stopped; use `/neroevents cancel <instance>` for that.
+
+| Event | Name | Kind |
+| --- | --- | --- |
+| Supply Drop | `supply_drop` | `supply_drop` |
+| Major Supply Drop | `supply_drop_major` | `supply_drop` |
+| Supply Beacon drop | `beacon_supply_drop` | `supply_drop` |
+| Meteor Shower | `meteor_shower` | `meteor_shower` |
+| Meteor Storm (space) | `meteor_shower_space` | `meteor_shower` |
+| Debris Crash | `debris_crash` | `debris_crash` |
+| Solar Storm | `solar_storm` | `solar_storm` |
+| Dust Storm, Cryo Blizzard, Ion Squall | `dust_storm`, `cryo_blizzard`, `ion_squall` | `planetary_storm` |
+| Pirate Raid | `pirate_raid` | `pirate_raid` |
+| Alien Invasion | `alien_invasion` | `alien_invasion` |
+| World Boss (Cinder Tyrant) | `cinder_tyrant` | `boss` |
+| Market Shock | `market_shock` | `market_shock` |
+| Faction War | `faction_war` | `faction_war` |
 
 ## Protection
 
