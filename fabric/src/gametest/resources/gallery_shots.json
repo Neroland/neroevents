@@ -1,6 +1,14 @@
 {
   "prefix": "neroevents",
-  "origin": { "pos": [0.5, 200.0, 0.5], "yaw": 180.0, "pitch": 0.0 },
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 180.0,
+    "pitch": 0.0
+  },
   "setup": [
     "gamerule advance_time false",
     "setworldspawn 0 100 160",
@@ -14,20 +22,136 @@
     "wait 20"
   ],
   "shots": [
-    { "slug": "overview", "commands": [], "camera": [-10.5, 212.0, 10.5], "yaw": -160.5, "pitch": 20.2 },
-    { "slug": "supply_pods", "commands": [], "camera": [-1.0, 204.0, -7.0], "yaw": 151.7, "pitch": 26.1 },
-    { "slug": "supply_drop_descending", "commands": ["/neroevents gallery cue supply_drop"],
-      "camera": [-8.5, 204.0, -24.5], "yaw": 144.5, "pitch": 9.0 },
-    { "slug": "meteor_strike", "commands": ["/neroevents gallery cue meteor_shower"],
-      "camera": [-5.5, 207.0, -22.5], "yaw": -146.3, "pitch": 16.1, "settleTicks": 102 },
-    { "slug": "debris_crash", "commands": ["/neroevents gallery cue debris_crash"],
-      "camera": [8.5, 206.0, -23.5], "yaw": -145.5, "pitch": 20.4, "settleTicks": 122 },
-    { "slug": "meteors_and_debris", "commands": [], "camera": [-3.5, 205.0, -11.0], "yaw": -154.8, "pitch": 12.7 },
-    { "slug": "wreck_yard", "commands": [], "camera": [0.5, 213.0, -24.5], "yaw": 180.0, "pitch": 32.6 },
-    { "slug": "crater_blocks", "commands": [], "camera": [-8.5, 202.0, -1.5], "yaw": 180.0, "pitch": 27.9 },
-    { "slug": "event_console_screen", "commands": ["/neroevents gallery cue hud_reward"],
-      "camera": [0.5, 201.0, -3.0], "yaw": 180.0, "pitch": 24.1, "open": [0, 201, -6] },
-    { "slug": "overview_night", "commands": ["time set midnight", "/neroevents gallery cue hud_hazard"],
-      "camera": [22.5, 213.0, -6.5], "yaw": 133.8, "pitch": 20.7, "settleTicks": 80 }
+    {
+      "slug": "overview",
+      "commands": [],
+      "camera": [
+        0.5,
+        213.0,
+        1.0
+      ],
+      "yaw": 180.0,
+      "pitch": 30.0
+    },
+    {
+      "slug": "supply_pods",
+      "commands": [],
+      "camera": [
+        -1.0,
+        204.0,
+        -7.0
+      ],
+      "yaw": 151.7,
+      "pitch": 26.1
+    },
+    {
+      "slug": "supply_drop_descending",
+      "commands": [
+        "/neroevents gallery cue supply_drop"
+      ],
+      "camera": [
+        -19.5,
+        204.0,
+        -21.5
+      ],
+      "yaw": -150.0,
+      "pitch": 2.0
+    },
+    {
+      "slug": "meteor_strike",
+      "commands": [
+        "/neroevents gallery cue meteor_shower"
+      ],
+      "camera": [
+        -5.5,
+        207.0,
+        -22.5
+      ],
+      "yaw": -146.3,
+      "pitch": 16.1,
+      "settleTicks": 102
+    },
+    {
+      "slug": "debris_crash",
+      "commands": [
+        "/neroevents gallery cue debris_crash"
+      ],
+      "camera": [
+        8.5,
+        206.0,
+        -23.5
+      ],
+      "yaw": -145.5,
+      "pitch": 20.4,
+      "settleTicks": 122
+    },
+    {
+      "slug": "faction_war",
+      "commands": [
+        "/neroevents gallery cue faction_war",
+        "wait 60"
+      ],
+      "camera": [
+        -14.5,
+        205.0,
+        -50.5
+      ],
+      "yaw": 180.0,
+      "pitch": 30.0
+    },
+    {
+      "slug": "wreck_yard",
+      "commands": [],
+      "camera": [
+        0.5,
+        213.0,
+        -24.5
+      ],
+      "yaw": 180.0,
+      "pitch": 32.6
+    },
+    {
+      "slug": "crater_blocks",
+      "commands": [],
+      "camera": [
+        -8.5,
+        202.0,
+        -1.5
+      ],
+      "yaw": 180.0,
+      "pitch": 27.9
+    },
+    {
+      "slug": "event_console_screen",
+      "commands": [
+        "/neroevents gallery cue hud_reward"
+      ],
+      "camera": [
+        0.5,
+        201.0,
+        -3.0
+      ],
+      "yaw": 180.0,
+      "pitch": 24.1,
+      "open": [
+        0,
+        201,
+        -6
+      ]
+    },
+    {
+      "slug": "solar_storm",
+      "commands": [
+        "/neroevents gallery storm solar",
+        "wait 80"
+      ],
+      "camera": [
+        -10.5,
+        205.0,
+        -58.5
+      ],
+      "yaw": 180.0,
+      "pitch": 22.0
+    }
   ]
 }
