@@ -7,12 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.16.1] - 2026-12-17
+## [0.16.2] - 2026-12-17
 
 ### Added
 
 - Gallery images in `art/gallery/`, taken by the new `captureGallery` Gradle task (a Fabric 26.4 client game test that
   builds the gallery scene and saves 1920x1080 screenshots; see `art/gallery/README.md`).
+
+## [0.16.1] - 2026-12-17
+
+### Fixed
+
+- Forge 1.21 and newer: the storm sky and fog did not show. Forge reads mixin configs only from the jar manifest, which did not name them, so these mixins never ran there. The jar now lists them (Neroland convention plugins 0.6.0).
 
 ## [0.16.0] - 2026-12-16
 
