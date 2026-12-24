@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.2] - 2026-12-24
+
+### Fixed
+
+- Forge 26.4 and 26.4.1: the game no longer crashes on launch with "missing corresponding provider registration" for
+  one of this mod's particles.
+
+### Changed
+
+- Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names. They carry
+  the same values as before.
+
 ## [0.17.1] - 2026-12-24
 
 ### Fixed
