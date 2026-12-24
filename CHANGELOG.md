@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-24
+
+### Fixed
+
+- Forge: opening the creative inventory on a server that does not run NeroEvents could crash the game with
+  "Registry Object not present: neroevents:meteor_slag". The NeroEvents tab now leaves out items the server does not
+  have.
+
+### Changed
+
+- Requires Neroland Core 1.37.1.
+- Dependencies: NeoForge 26.4.1.5-beta, Forge 1.20.6-50.2.17, 1.21.1-52.1.22, 1.21.11-61.2.6, 26.1.2-64.1.8,
+  26.2-65.1.10, 26.3-66.1.13 and 26.4.1-68.0.2, Fabric API 0.170.0 for 26.3 and 0.170.1 for 26.4.1, NeroEconomy 0.14.0,
+  Nerospace 2.21.0, NeroCreatures 0.13.0, NeroColonies 1.7.0, NeroAgriculture 0.17.0, NeroFactions 0.13.0.
+
 ## [0.17.0] - 2026-12-20
 
 ### Added
