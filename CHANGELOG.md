@@ -7,12 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-24
+
+### Added
+
+- A NeroEvents exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: a
+  debris crash, a meteor crater, the three supply pods, faction war beacons and the Event Console, each with a short
+  sign. Nothing there belongs to a running event, and events that need a place keep away from the exhibits.
+
+### Changed
+
+- Requires Neroland Core 1.37.3.
+- Builds against NeroEconomy 0.14.1, NeroColonies 1.7.1, NeroCreatures 0.13.1.
+- Updated the Neroland build plugins to 0.6.1.
+
 ## [0.17.2] - 2026-12-24
 
 ### Fixed
 
 - Forge 26.4 and 26.4.1: the game no longer crashes on launch with "missing corresponding provider registration" for
   one of this mod's particles.
+- The two sides of the gallery's war beacons have clearly different colours.
 
 ### Changed
 
