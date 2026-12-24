@@ -1,0 +1,18 @@
+{
+  "demo.neroevents.name": "NeroEvents",
+  "demo.neroevents.guide.1": "NeroEvents: the sky has plans",
+  "demo.neroevents.guide.2": "Supply drops, meteors, crashes and wars",
+  "demo.neroevents.guide.3": "Walk east: what each event leaves",
+  "demo.neroevents.guide.4": "Display pieces only: pods and crates are empty",
+  "demo.neroevents.guide.5": "Real events keep away from the exhibits",
+  "demo.neroevents.debris.title": "Debris crash",
+  "demo.neroevents.debris.try": "Real wrecks hold loot in the salvage crates",
+  "demo.neroevents.meteor.title": "Meteor shower",
+  "demo.neroevents.meteor.try": "Climb the rim and look for meteor ore",
+  "demo.neroevents.supply.title": "Supply drop",
+  "demo.neroevents.supply.try": "Right-click a pod to open its hatch",
+  "demo.neroevents.war.title": "Faction war beacons",
+  "demo.neroevents.war.try": "Held, fought over, held by the other side",
+  "demo.neroevents.console.title": "Event Console",
+  "demo.neroevents.console.try": "Open it: live, upcoming and past events"
+}

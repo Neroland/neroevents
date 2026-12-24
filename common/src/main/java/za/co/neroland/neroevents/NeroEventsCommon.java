@@ -131,6 +131,10 @@ public final class NeroEventsCommon {
 
         EventsMapLayers.register(); // 7d. Map layers through Core's map registry; no map mod is named.
 
+        // 7e. Nero Mods Demo: the exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.
+        //? if >=26.3
+        za.co.neroland.neroevents.demo.NeroEventsDemoModule.register();
+
         // 8. The NeroLink module goes LAST and swallows its own failures — a broken companion integration
         //    must never take the mod down with it.
         EventsLinkModule.init();

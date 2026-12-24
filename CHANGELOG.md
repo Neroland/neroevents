@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-24
+
+### Added
+
+- A NeroEvents exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: a
+  debris crash, a meteor crater, the three supply pods, faction war beacons and the Event Console, each with a short
+  sign. Nothing there belongs to a running event, and events that need a place keep away from the exhibits.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (mc_side and build), because Sentry reserves the old names.
+
 ## [0.17.1] - 2026-12-24
 
 ### Fixed

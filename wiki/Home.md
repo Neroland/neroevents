@@ -1,8 +1,8 @@
 # NeroEvents Wiki
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.4 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
-Minecraft 1.21.1 through 26.4 run on all three loaders.
-Use Neroland Core 1.30.0 or newer (below 2.0) for the same Minecraft version and loader.
+Minecraft 1.21.1 through 26.4.1 run on all three loaders.
+Use Neroland Core 1.37.2 or newer (below 2.0) for the same Minecraft version and loader.
 
 
 Player- and server-owner documentation for **NeroEvents**, part of the Neroland ecosystem. Built on
@@ -47,6 +47,7 @@ Player- and server-owner documentation for **NeroEvents**, part of the Neroland 
 - [Configuration](Configuration.md) — every key in `config/neroevents.properties`
 - [Writing your own events](Writing-Your-Own-Events.md) — event definitions in a data pack
 - [The gallery](Gallery.md) — every block, entity and event on show in a creative test world
+- [Demo World](Demo-World.md) — walk through a small exhibit of the events, ready-made
 
 ## Other mods
 
