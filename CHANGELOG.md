@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names. They carry
   the same values as before.
+- Rewritten store page description: shorter, current, with a first-hour guide.
 
 ## [0.17.1] - 2026-12-24
 
