@@ -322,12 +322,12 @@ public final class GalleryShowcase {
         }
     }
 
-    private static int colourA() {
-        return WarColours.of(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "gallery/side_a"));
+    static int colourA() {
+        return WarColours.of(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "gallery/attackers"));
     }
 
-    private static int colourB() {
-        return WarColours.of(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "gallery/side_b"));
+    static int colourB() {
+        return WarColours.of(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "gallery/defenders"));
     }
 
     /** Three beacons bound to no event: west held by A, east by B, the centre driven by the war script. */

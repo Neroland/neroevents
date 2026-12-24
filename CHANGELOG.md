@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Forge 26.4 and 26.4.1: the game no longer crashes on launch with "missing corresponding provider registration" for
   one of this mod's particles.
+- The two sides of the gallery's war beacons have clearly different colours.
 
 ### Changed
 
