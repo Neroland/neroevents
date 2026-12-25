@@ -52,7 +52,7 @@ public class DistressBeaconBlockEntity extends BlockEntity implements FieldRepai
         int percent = maxHealth <= 0 ? 0 : Math.max(0, Math.min(100, (int) Math.ceil(health * 100.0D / maxHealth)));
         BlockState state = getBlockState();
         BlockState wanted = state.setValue(DistressBeaconBlock.DAMAGE,
-                DistressBeaconBlock.damageFor(health, maxHealth));
+                BeaconSite.damageFor(health, maxHealth));
         if (percent == healthPercent && wanted == state) {
             return;
         }

@@ -51,12 +51,6 @@ public class DistressBeaconBlock extends BaseEntityBlock {
         registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false).setValue(DAMAGE, 0));
     }
 
-    /** The damage step for this much health: whole above three quarters, then one step per quarter. */
-    public static int damageFor(int health, int maxHealth) {
-        double fraction = maxHealth <= 0 ? 0.0D : (double) health / maxHealth;
-        return fraction > 0.75D ? 0 : fraction > 0.5D ? 1 : fraction > 0.25D ? 2 : MAX_DAMAGE;
-    }
-
     // No @Override: codec() is abstract up to 26.2 and no longer declared on the supertype in 26.3.
     protected MapCodec<DistressBeaconBlock> codec() {
         return CODEC;

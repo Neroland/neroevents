@@ -27,4 +27,10 @@ public interface BeaconSite {
 
     /** Takes the event's beacon away; {@code broken} when it fell rather than went quiet. */
     void remove(BlockPos pos, UUID instance, boolean broken);
+
+    /** The damage step for this much health: whole above three quarters, then one step per quarter. */
+    static int damageFor(int health, int maxHealth) {
+        double fraction = maxHealth <= 0 ? 0.0D : (double) health / maxHealth;
+        return fraction > 0.75D ? 0 : fraction > 0.5D ? 1 : fraction > 0.25D ? 2 : DistressBeaconBlock.MAX_DAMAGE;
+    }
 }

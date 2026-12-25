@@ -276,10 +276,10 @@ class HoldoutPayloadTest {
 
     @Test
     void cracksFollowTheHealth() {
-        assertEquals(0, DistressBeaconBlock.damageFor(200, 200));
-        assertEquals(1, DistressBeaconBlock.damageFor(150, 200));
-        assertEquals(2, DistressBeaconBlock.damageFor(100, 200));
-        assertEquals(3, DistressBeaconBlock.damageFor(50, 200));
-        assertEquals(3, DistressBeaconBlock.damageFor(0, 0));
+        assertEquals(0, BeaconSite.damageFor(200, 200));
+        assertEquals(1, BeaconSite.damageFor(150, 200));
+        assertEquals(2, BeaconSite.damageFor(100, 200));
+        assertEquals(3, BeaconSite.damageFor(50, 200));
+        assertEquals(3, BeaconSite.damageFor(0, 0));
     }
 }
