@@ -56,6 +56,7 @@ import za.co.neroland.neroevents.event.ValidationIssue;
 import za.co.neroland.neroevents.event.VoteTally;
 import za.co.neroland.neroevents.event.anchor.AnchorPicker;
 import za.co.neroland.neroevents.event.announce.DimensionNames;
+import za.co.neroland.neroevents.event.chain.ChainView;
 import za.co.neroland.neroevents.event.world.SinglePlayer;
 import za.co.neroland.neroevents.history.EventHistoryState;
 import za.co.neroland.neroevents.privacy.EventsPrivacy;
@@ -113,6 +114,12 @@ public final class EventCommands {
             "/neroevents zones add <name> <from> <to> <dimension>",
             "/neroevents zones remove <name>",
             "/neroevents zones exclusions",
+            "/neroevents chain list",
+            "/neroevents chain preview <chain>",
+            "/neroevents chain start <chain>",
+            "/neroevents chain start <chain> <dimension>",
+            "/neroevents chain start <chain> <dimension> <anchor>",
+            "/neroevents chain stop <chain>",
             "/neroevents budget",
             "/neroevents gallery",
             "/neroevents gallery exhibits",
@@ -127,7 +134,7 @@ public final class EventCommands {
 
     /** Every {@code <argument>} a row may use. */
     public static final Set<String> ARGUMENTS = Set.of("instance", "definition", "dimension", "anchor", "weight",
-            "name", "from", "to", "storm", "station");
+            "name", "from", "to", "storm", "station", "chain");
 
     private EventCommands() {
     }
@@ -167,6 +174,7 @@ public final class EventCommands {
         return switch (name) {
             case "instance" -> Commands.argument(name, InstanceArgument.type()).suggests(CommandArguments.suggest(InstanceArgument.SUGGEST));
             case "definition" -> Commands.argument(name, DefinitionArgument.type()).suggests(CommandArguments.suggest(DefinitionArgument.SUGGEST));
+            case "chain" -> Commands.argument(name, ChainArgument.type()).suggests(CommandArguments.suggest(ChainArgument.SUGGEST));
             case "dimension" -> Commands.argument(name, DimensionArgument.dimension());
             case "anchor" -> Commands.argument(name, BlockPosArgument.blockPos());
             case "weight" -> Commands.argument(name, CommandArguments.integer(0, 1000));
@@ -219,6 +227,12 @@ public final class EventCommands {
             case "zones add <name> <from> <to> <dimension>" -> zoneAdd(ctx, true);
             case "zones remove <name>" -> zoneRemove(ctx);
             case "zones exclusions" -> zoneList(ctx);
+            case "chain list" -> ChainCommands.list(ctx);
+            case "chain preview <chain>" -> ChainCommands.preview(ctx);
+            case "chain start <chain>" -> ChainCommands.start(ctx, false, false);
+            case "chain start <chain> <dimension>" -> ChainCommands.start(ctx, true, false);
+            case "chain start <chain> <dimension> <anchor>" -> ChainCommands.start(ctx, true, true);
+            case "chain stop <chain>" -> ChainCommands.stop(ctx);
             case "gallery" -> GalleryCommands.build(ctx.getSource(), GalleryCommands.Mode.ALL);
             case "gallery exhibits" -> GalleryCommands.build(ctx.getSource(), GalleryCommands.Mode.EXHIBITS);
             case "gallery events" -> GalleryCommands.build(ctx.getSource(), GalleryCommands.Mode.EVENTS);
@@ -307,6 +321,9 @@ public final class EventCommands {
                 reply(source, Component.translatable("command.neroevents.status.vote", instance.shortId(),
                         instance.votes().yes(), instance.votes().no()));
             }
+        }
+        for (ChainView story : engine.stories()) {
+            reply(source, ChainCommands.statusRow(story));
         }
         // Storms are weather: everyone may see them (dimension, variant, intensity; no position, no player).
         for (Map.Entry<Identifier, ActiveStorms.StormStatus> storm : new TreeMap<>(ActiveStorms.all()).entrySet()) {

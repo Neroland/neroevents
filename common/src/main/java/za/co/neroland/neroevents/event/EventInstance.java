@@ -67,6 +67,8 @@ public final class EventInstance {
     private long wallStartedAt;
     private RewardOutcome rewardOutcome = RewardOutcome.NONE;
 
+    private long rewardCeiling = Long.MAX_VALUE;
+
     private int progressDone;
     private int progressTotal;
     private boolean progressDirty;
@@ -241,6 +243,23 @@ public final class EventInstance {
 
     void rewardOutcome(RewardOutcome value) {
         this.rewardOutcome = value == null ? RewardOutcome.NONE : value;
+    }
+
+    /** The most reward value this instance may pay, below its definition's budget: what its story has left. */
+    public long rewardCeiling() {
+        return rewardCeiling;
+    }
+
+    void rewardCeiling(long value) {
+        this.rewardCeiling = Math.max(0L, value);
+    }
+
+    int progressDone() {
+        return progressDone;
+    }
+
+    int progressTotal() {
+        return progressTotal;
     }
 
     boolean cleanedUp() {

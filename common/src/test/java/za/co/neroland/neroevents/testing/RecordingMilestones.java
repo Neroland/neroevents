@@ -19,6 +19,8 @@ public final class RecordingMilestones implements Milestones {
     public final Set<UUID> raidRepelled = new LinkedHashSet<>();
     public final Set<UUID> bossContributor = new LinkedHashSet<>();
     public final List<Identifier> bossDefeated = new ArrayList<>();
+    public final List<UUID> chainFinished = new ArrayList<>();
+    public final List<Integer> endings = new ArrayList<>();
     public final List<long[]> resolvedValues = new ArrayList<>();
     public final List<Identifier> resolvedScopes = new ArrayList<>();
 
@@ -44,6 +46,16 @@ public final class RecordingMilestones implements Milestones {
     public boolean recordBossContributor(UUID player) {
         calls.add("boss_contributor");
         return bossContributor.add(player);
+    }
+
+    @Override
+    public boolean recordChainFinished(UUID player) {
+        return chainFinished.add(player);
+    }
+
+    @Override
+    public boolean fireChainResolved(Identifier chainId, int ending) {
+        return endings.add(ending);
     }
 
     @Override

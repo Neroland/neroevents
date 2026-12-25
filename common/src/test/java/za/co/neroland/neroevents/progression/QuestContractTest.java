@@ -26,6 +26,7 @@ class QuestContractTest {
         assertEquals("neroevents:supply_claimed", EventMilestones.SUPPLY_CLAIMED.toString());
         assertEquals("neroevents:raid_repelled", EventMilestones.RAID_REPELLED.toString());
         assertEquals("neroevents:boss_contributor", EventMilestones.BOSS_CONTRIBUTOR.toString());
+        assertEquals("neroevents:chain_finished", EventMilestones.CHAIN_FINISHED.toString());
     }
 
     @Test
@@ -37,6 +38,7 @@ class QuestContractTest {
     void worldChannelIdsAreStable() {
         assertEquals("neroevents:event_resolved", EventMilestones.EVENT_RESOLVED.toString());
         assertEquals("neroevents:boss_defeated", EventMilestones.BOSS_DEFEATED.toString());
+        assertEquals("neroevents:chain_resolved", EventMilestones.CHAIN_RESOLVED.toString());
     }
 
     @Test

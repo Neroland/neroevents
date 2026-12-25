@@ -66,7 +66,7 @@ class EventCommandsSyntaxTest {
             assertTrue(EventCommands.SYNTAX.contains(form), form);
         }
         assertEquals(Set.of("instance", "definition", "dimension", "anchor", "weight", "name", "from", "to", "storm",
-                "station"), EventCommands.ARGUMENTS);
+                "station", "chain"), EventCommands.ARGUMENTS);
         assertFalse(EventCommands.PLAYER_LITERALS.contains("gallery"), "the gallery is for operators");
         List<String> gallery = EventCommands.SYNTAX.stream().filter(r -> r.startsWith("/neroevents gallery")).toList();
         assertEquals(7, gallery.size());

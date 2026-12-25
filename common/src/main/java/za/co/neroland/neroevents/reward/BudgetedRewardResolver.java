@@ -187,7 +187,7 @@ public final class BudgetedRewardResolver implements RewardResolver {
         List<RewardLine> all = new ArrayList<>(main);
         all.addAll(bonus);
         long total = values.total(all);
-        long pool = Math.min(spec.budget(), Math.min(total, remaining));
+        long pool = Math.min(Math.min(spec.budget(), instance.rewardCeiling()), Math.min(total, remaining));
         if (remaining == 0L && total > 0L) {
             if (cfg.rewardBudgetPerDay > 0L) { // a cap of 0 pays nothing and says nothing
                 guard("history", () -> sinks.broadcast(instance.view(instance.phaseSince()),

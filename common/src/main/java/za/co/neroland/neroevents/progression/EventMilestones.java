@@ -48,10 +48,15 @@ public final class EventMilestones {
     /** The player fought on the winning side of a faction war. */
     public static final Identifier WAR_VICTOR = gate("war_victor");
 
+    /** The player was credited in the last chapter of a story. */
+    public static final Identifier CHAIN_FINISHED = gate("chain_finished");
+
     /** World channel: an event resolved. Scope = event type id, value = world resolved count. */
     public static final Identifier EVENT_RESOLVED = channel("event_resolved");
     /** World channel: a world boss was defeated. Scope = boss event type id, falling (pressure resolved). */
     public static final Identifier BOSS_DEFEATED = channel("boss_defeated");
+    /** World channel: a story reached an ending. Scope = chain id, value = which ending, from 1. */
+    public static final Identifier CHAIN_RESOLVED = channel("chain_resolved");
 
     /**
      * Rungs of the world resolved-event count, in ascending order. A resolve fires {@link #EVENT_RESOLVED}
@@ -103,6 +108,11 @@ public final class EventMilestones {
         return record(server, participant, WAR_VICTOR);
     }
 
+    /** Records {@link #CHAIN_FINISHED} for a credited participant of a story's last chapter. */
+    public static boolean recordChainFinished(MinecraftServer server, UUID participant) {
+        return record(server, participant, CHAIN_FINISHED);
+    }
+
     /**
      * Opens a record gate for a player, online or offline. Server thread only.
      *
@@ -141,6 +151,19 @@ public final class EventMilestones {
     public static boolean fireBossDefeated(Identifier bossEventId) {
         if (bossEventId == null) return false;
         fire(new ThresholdEvents.ThresholdCrossing(BOSS_DEFEATED, bossEventId.toString(), 0L, 1L, false));
+        return true;
+    }
+
+    /**
+     * Publishes one {@link #CHAIN_RESOLVED} crossing when a story reaches an ending.
+     *
+     * @param chainId the chain id (the scope); never a place or a participant
+     * @param ending  which ending it was, counted from 1 in the chain file's order
+     * @return {@code true} if a crossing was fired
+     */
+    public static boolean fireChainResolved(Identifier chainId, int ending) {
+        if (chainId == null || ending < 1) return false;
+        fire(new ThresholdEvents.ThresholdCrossing(CHAIN_RESOLVED, chainId.toString(), ending, 1L, true));
         return true;
     }
 

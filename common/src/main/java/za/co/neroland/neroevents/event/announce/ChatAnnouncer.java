@@ -9,6 +9,7 @@ import net.minecraft.world.level.storage.LevelData;
 
 import za.co.neroland.neroevents.event.EventDefinitions;
 import za.co.neroland.neroevents.event.EventView;
+import za.co.neroland.neroevents.event.chain.ChainView;
 
 /**
  * Broadcasts lifecycle lines to every online player as translatable chat. The location part is a
@@ -78,6 +79,26 @@ public final class ChatAnnouncer implements Announcer {
     @Override
     public void note(EventView view, String key, Object... args) {
         broadcast(Component.translatable(key, args));
+    }
+
+    @Override
+    public void storyStarted(ChainView view) {
+        broadcast(Component.translatable(view.destructive() ? "announce.neroevents.story.started_destructive"
+                : "announce.neroevents.story.started", Component.translatable(view.titleKey()),
+                Component.translatable(view.summaryKey())));
+    }
+
+    @Override
+    public void storyNext(ChainView view) {
+        if (!view.introKey().isEmpty()) {
+            broadcast(Component.translatable("announce.neroevents.story.next", Component.translatable(view.titleKey()),
+                    Component.translatable(view.introKey())));
+        }
+    }
+
+    @Override
+    public void storyEnded(ChainView view) {
+        broadcast(Component.translatable("announce.neroevents.story.over", Component.translatable(view.titleKey())));
     }
 
     /** The definition's own announce key is the line's body; the title is the generic prefix. */

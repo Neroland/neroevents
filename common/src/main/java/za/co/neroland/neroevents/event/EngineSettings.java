@@ -32,6 +32,8 @@ public final class EngineSettings {
     public int maxConcurrentBossEvents = 1;
     public int maxConcurrentInvasions = 1;
     public int maxConcurrentRaids = 1;
+    /** Stories running at once; 0 = none is ever scheduled. */
+    public int maxConcurrentChains = 1;
     public boolean singlePlayerPacing = true;
     public int singlePlayerFirstEventMinutes = 8;
     public int singlePlayerCalmWindowMinutes = 30;
@@ -108,6 +110,7 @@ public final class EngineSettings {
         s.maxConcurrentBossEvents = NeroEventsConfig.MAX_CONCURRENT_BOSS_EVENTS.get();
         s.maxConcurrentInvasions = NeroEventsConfig.MAX_CONCURRENT_INVASIONS.get();
         s.maxConcurrentRaids = NeroEventsConfig.MAX_CONCURRENT_RAIDS.get();
+        s.maxConcurrentChains = NeroEventsConfig.MAX_CONCURRENT_CHAINS.get();
         s.singlePlayerPacing = NeroEventsConfig.SINGLE_PLAYER_PACING.get();
         s.singlePlayerFirstEventMinutes = NeroEventsConfig.SINGLE_PLAYER_FIRST_EVENT_MINUTES.get();
         s.singlePlayerCalmWindowMinutes = NeroEventsConfig.SINGLE_PLAYER_CALM_WINDOW_MINUTES.get();

@@ -1,0 +1,23 @@
+{
+  "announce.neroevents.story.next": "%s: %s",
+  "announce.neroevents.story.over": "%s is over.",
+  "announce.neroevents.story.started": "%s: %s",
+  "announce.neroevents.story.started_destructive": "%s: %s This story can change the land.",
+  "command.neroevents.chain.list.empty": "No stories are loaded.",
+  "command.neroevents.chain.list.header": "%s stories:",
+  "command.neroevents.chain.list.row": "%s (%s): %s chapters, weight %s, %s",
+  "command.neroevents.chain.not_running": "%s is not running.",
+  "command.neroevents.chain.preview.blocked": "Not picked right now: %s",
+  "command.neroevents.chain.preview.branch": "  score %s to %s, outcome %s: go to %s",
+  "command.neroevents.chain.preview.destructive": "Can change the land. Pays up to %s in total.",
+  "command.neroevents.chain.preview.ending": "  ending %s",
+  "command.neroevents.chain.preview.harmless": "Never changes the land. Pays up to %s in total.",
+  "command.neroevents.chain.preview.header": "%s: %s",
+  "command.neroevents.chain.preview.step": "Chapter %s: %s [%s]",
+  "command.neroevents.chain.running": "Story %s: chapter %s, %s, is running.",
+  "command.neroevents.chain.started": "Started %s in %s.",
+  "command.neroevents.chain.stopped": "Stopped %s.",
+  "command.neroevents.chain.unknown": "No story is loaded with the id %s.",
+  "command.neroevents.chain.waiting": "Story %1$s: chapter %2$s, %3$s, in %4$s s.",
+  "story.neroevents.unknown_chapter": "Next Chapter"
+}
