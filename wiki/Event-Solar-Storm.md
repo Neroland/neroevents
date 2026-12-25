@@ -9,9 +9,6 @@ A storm of solar radiation sweeps over a whole space dimension.
 | Can damage | No blocks. Players in the open get status effects; batteries under open sky lose some charge |
 | Location | The whole dimension |
 
-> **This build:** the Nerospace integration is switched off, so solar storms do not appear yet. They
-> will in a later build.
-
 ## What to do
 
 Get under a solid roof or into a pressurised room, and roof over your batteries. Breathable air is no

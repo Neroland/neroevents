@@ -10,9 +10,6 @@ cryo blizzard on Glacira. A storm covers the whole planet.
 | Can damage | No blocks. Players in the open get status effects; on Cindara batteries under open sky lose some charge |
 | Location | The whole planet |
 
-> **This build:** the Nerospace integration is switched off, so planetary storms do not appear yet.
-> They will in a later build.
-
 ## What to do
 
 Get under a solid roof or into a pressurised room. Glass roofs do not count. Out in the open a line on

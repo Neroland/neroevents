@@ -15,12 +15,13 @@ Right-click it to open the console.
 
 ## 2. Read the console
 
-The console's title says it plainly: **What's happening on this server**. It has five tabs:
+The console's title says it plainly: **What's happening on this server**. It has six tabs:
 
 | Tab | What it shows |
 | --- | --- |
 | **Live** | Events running now, what to do, and how long is left |
 | **Soon** | Events coming up — and the **YES** / **NO** vote when the server asks |
+| **Stories** | [Stories](Stories.md) running now, chapter by chapter |
 | **Past** | The last events, in plain sentences |
 | **Mine** | What you earned, and the **CLAIM** button |
 | **Privacy** | What the server keeps about you, with Export / Opt out / Erase |
@@ -48,7 +49,13 @@ player to open it claims the drop, and everyone who opens it shares the rewards.
 
 Server operators can call one straight away to try it out: `/neroevents start neroevents:core/supply_drop`.
 
-## 5. Playing alone
+## 5. Your first story
+
+Sooner or later a wreck comes down and somebody else wants it too. That is **Wreckfall**, a
+[story](Stories.md): salvage the wreck, drive off the scavengers and keep the Distress Beacon standing until help comes.
+A strip on your screen shows the chapter you are in. Keep a **Field Repair Kit** ready for the beacon.
+
+## 6. Playing alone
 
 NeroEvents works in a single-player world too. Your first supply drop is rolled 8 minutes into a new world
 and lands 5 minutes later; after a 30-minute calm period meteor showers, wrecks and (with NeroCreatures)
@@ -65,7 +72,7 @@ must be on). The `singlePlayer*` keys in `config/neroevents.properties` tune all
   clock, so pausing for an hour can end it.
 - `rewardBudgetPerDay` applies here too: a long solo session can reach it.
 
-## 6. Collect your rewards
+## 7. Collect your rewards
 
 Taking part earns you a share of the event's rewards. Items and experience wait in your **reward
 crate**: open a console, go to **Mine** and press **CLAIM** (or type `/neroevents claim`). Credits go

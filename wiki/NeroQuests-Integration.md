@@ -10,15 +10,16 @@ them. Without NeroQuests nothing changes; the chapter is plain data inside the N
 | --- | --- | --- |
 | First Call | you | You took part in your first event and did your share |
 | Supply Run | you | You were the first to open a supply pod (after *First Call*) |
-| Raid Repelled | you | You helped beat back a pirate raid or an alien invasion (after *First Call*) |
+| Raid Repelled | you | You helped beat back a scavenger raid, a pirate raid or an alien invasion (after *First Call*) |
 | Boss Contributor | you | You did at least the contribution floor on a world boss that fell (after *Raid Repelled*) |
+| To the Last Page | you | You took part in a [story](Stories.md) that reached its ending (after *First Call*) |
 | World's First Event | the whole server | The first event on the world resolved |
 | Seasoned Server | the whole server | Twenty-five events resolved on the world |
 | Giant Slain | the whole server | A world boss fell |
+| Once Upon a World | the whole server | A story reached its ending |
 
-Personal quests are recorded per player; "whole server" quests complete once for everyone. In this build
-raids, invasions and the world boss are not switched on yet (see [How events work](Events.md#the-events)), so
-*Raid Repelled*, *Boss Contributor* and *Giant Slain* stay open until they are.
+Personal quests are recorded per player; "whole server" quests complete once for everyone.
+*Boss Contributor* and *Giant Slain* need NeroCreatures. *Raid Repelled* does not: a scavenger raid counts for it.
 
 ## The Supply Beacon
 

@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-25
+
+### Added
+
+- Stories: events that follow one another, where how one chapter ends decides the next. Six come with the mod:
+  Wreckfall, Salvage Run, Salvage Rush, Solar Wreck, Cinder Trail and Spoils of War. The last four need other
+  Nero mods.
+- Wreckfall, for one player or many: a wreck comes down, a scavenger crew follows it, and a beacon inside starts calling
+  for help. Hold the beacon and a rescue pod lands on the spot. Lose it and the crew strips the wreck.
+- Scavengers, a new enemy with three roles: the quick Scout, the Cutter with a torch and the slow, armoured Hauler.
+  They have their own model, sounds, loot and spawn eggs.
+- The Distress Beacon: scavengers keep coming to break it, a ring shows its health, and Neroland Core's Field Repair Kit
+  mends it.
+- A Stories tab on the Event Console, with every chapter and how well it went, and a story strip on the HUD that counts
+  down to the next chapter.
+- `/neroevents chain` commands to list, preview, start and stop stories.
+- `maxConcurrentChains` in the config: how many stories may run at once (0 turns stories off).
+- Two quests in the Event Log chapter for NeroQuests.
+- The NeroLink module shows the running stories.
+- Data packs can add their own stories, and two new event types: `neroevents:scavengers` and `neroevents:holdout`.
+- The gallery and the demo-world exhibit show the scavengers and the Distress Beacon.
+
+### Changed
+
+- Pirate raids, alien invasions and the world boss are in the released files again. They need NeroCreatures.
+- Storms, faction wars and colony protection now also work on Minecraft 1.21.3, 26.1 and 26.1.1, and on NeoForge 1.20.2
+  and 1.20.3.
+- Requires Neroland Core 1.38.0.
+- Builds against NeroEconomy 0.15.0, Nerospace 2.21.1, NeroCreatures 0.14.0, NeroColonies 1.8.0, NeroAgriculture 0.18.0
+  and NeroFactions 0.14.0.
+
 ## [0.18.0] - 2026-12-24
 
 ### Added

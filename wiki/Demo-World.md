@@ -18,11 +18,13 @@ make a new one whenever you want a fresh copy.
 ## What is in it
 
 | Stop | What you see | Try this |
-|------|--------------|----------|
+| --- | --- | --- |
 | Debris crash | A torn pod shell and a hull rib, with a fragment still in the air | Look inside the salvage crates; after a real crash they hold loot |
 | Meteor shower | A crater with crust, slag and meteor ore, and a meteor above it | Climb the rim and look for the ore |
 | Supply drop | The three sizes of supply pod | Right-click a pod to open its hatch |
 | Faction war beacons | A beacon held by one side, one being fought over and one held by the other side | Watch the middle ring change colour |
+| Scavengers | A Scout, a Cutter and a Hauler | See who does what: the Cutter carries the torch |
+| Distress Beacons | One beacon in full health and one close to falling | Compare the ring and the cracks |
 | Event Console | A working Event Console | Open it and look through the tabs |
 
 ![The meteor crater](https://raw.githubusercontent.com/Neroland/neroevents/main/art/demo/neroevents_demo_meteor.png)
@@ -30,5 +32,9 @@ make a new one whenever you want a fresh copy.
 ![The three supply pods](https://raw.githubusercontent.com/Neroland/neroevents/main/art/demo/neroevents_demo_supply.png)
 
 ![Three war beacons](https://raw.githubusercontent.com/Neroland/neroevents/main/art/demo/neroevents_demo_war.png)
+
+![The scavengers](https://raw.githubusercontent.com/Neroland/neroevents/main/art/demo/neroevents_demo_scavengers.png)
+
+![Two Distress Beacons](https://raw.githubusercontent.com/Neroland/neroevents/main/art/demo/neroevents_demo_beacon.png)
 
 To see every block and entity in one place, an operator can also build [the gallery](Gallery.md).

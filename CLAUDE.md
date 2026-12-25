@@ -7,24 +7,24 @@
 ## The mod
 
 - **NeroEvents** — server events for the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland
-  Core**. Current state: **0.12.0** (0.5.0-beta.1 and beta.2 released; 0.6.0 adds the Minecraft 1.21.x
-  builds and requires Core 1.17.0; 0.7.0 makes event messages freely movable; 0.8.0 makes the Event Console craftable and gives salvage uses; 0.12.0 adds the NeroLink module), feature-complete, pending runtime verification. In: the event engine
+  Core**. Current state: **0.19.0**, released through 0.18.0. In: the event engine
   (datapack definitions documented in `EVENT-DEFINITIONS.md`, payload registry, scheduler, lifecycle,
   resumable records, anchor picker, protection contract, `/neroevents` commands); participation, the
   budgeted reward split, reward crate, reward history and aggregate history, consent voting, the privacy
-  commands and the Supply Beacon; the Core-only payloads (supply drop, meteor shower, debris crash) and
+  commands and the Supply Beacon; stories (chains of events, `event/chain/` and `event/ChainRunner`); the Core-only payloads (supply drop,
+  meteor shower, debris crash, `scavenger/` crews and the `holdout/` Distress Beacon) and
   the sibling payloads behind `compat/` façades — storms (Nerospace, + NeroAgriculture growth modifier),
   pirate raid / alien invasion / boss (NeroCreatures), market shock (NeroEconomy), faction war with the
   `war_beacon` block (NeroFactions) — plus NeroColonies and Open Parties and Claims protection; the Event
   Console, the HUD and its settings screen, effects and sounds; the full wiki. Each sibling integration
-  is a build flag (`<x>_compat` in `gradle.properties`); Nerospace, NeroCreatures, NeroAgriculture and
-  NeroFactions default to off in this build. The NeroLink link module (`link/`, contract in
+  is a build flag (`<x>_compat` in `gradle.properties`); only NeroAgriculture is off in this build. The NeroLink link module (`link/`, schema 2, contract in
   `USING-NEROLINK.md`): world sections built from the console's public views, a `me` section scoped to the
   requester, the `vote` / `claim_rewards` / `remind` actions, id-and-count broadcasts and opt-in notifications;
   its in-memory reminders, request ids and rate-limit windows are erased by the `link` store eraser.
 - Mod id: **`neroevents`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroevents`. Author: **Neroland**.
-- Version: **0.18.0** (`mod_version` in `gradle.properties`; only bump it as part of a release). 0.18.0 adds
+- Version: **0.19.0** (`mod_version` in `gradle.properties`; only bump it as part of a release). 0.19.0 adds stories,
+  scavengers and the Distress Beacon. 0.18.0 added
   `demo/NeroEventsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; display entities and blocks
   bound to no event, plus one exclusion zone so real events keep away; never start an event there; check it with
   `:fabric:26.4.1:captureDemo`).
@@ -32,7 +32,7 @@
   1.20.5, which Forge has no release for), and Fabric** → **60 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
-- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.37.3). See
+- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.38.0). See
   `USING-CORE.md` for how it resolves and which Core APIs are used. NeroEconomy and NeroQuests are
   optional and never required.
 
@@ -152,12 +152,22 @@
   The ledger row (or session marker) is written before any sink runs. Logs and telemetry carry ids,
   counts and value totals per instance only — never a UUID, a name, a per-player amount, a share or a
   vote (`NoPersonalDataInLogsTest` guards INFO/WARN lines).
+- **Stories** (`event/chain/`, `event/ChainRunner`). `ChainMachine` is pure (scores, bands, branches, endings,
+  JVM-tested); `ChainRunner` is the only thing that starts, advances and ends a story, one engine event per chapter. A
+  chapter never votes (the story does, once), still obeys kill switches, caps and protection, and pays within both its
+  own event's budget and the story's `chain_budget`. Weight 0 means only a story or an operator starts it. Nothing
+  about a player crosses from one chapter to the next. `ChainRecord` is saved inside `neroevents:engine`: world data
+  only. The definition format is `EVENT-DEFINITIONS.md` "Stories (chains of events)".
+- **Scavengers and the Distress Beacon.** `ScavengerSquad` owns a crew for `ScavengersPayload` and `HoldoutPayload`; a
+  crew member of a finished event leaves by itself. `strip` removes only cells of a recorded wreck, protection-checked,
+  never a crate with loot. An active beacon belongs to one instance and is removed with it; one placed by hand is a
+  decoration. Repairs go through Core's `FieldRepairable`.
 - **Payload-author checklist.** Every `StartResult.skip(reason)` / cancel reason a payload introduces
   needs an `announce.neroevents.skipped.<reason>` lang key. A `kind: target` payload's `pickTarget` result
   is protection-checked by the engine; do not exempt it. Credit contributions only via `Contributions`;
   a supply pod's first open calls `Contributions.creditSupplyClaim`.
 - **Quest contract is public API.** Gate ids (`neroevents:first_participation`, `supply_claimed`,
-  `raid_repelled`, `boss_contributor`, `hook/supply_beacon`), channel ids (`neroevents:event_resolved`,
+  `raid_repelled`, `boss_contributor`, `chain_finished`, `hook/supply_beacon`), channel ids (`neroevents:event_resolved`, `chain_resolved`,
   `boss_defeated`, `market_shock_request`) and the `supply_beacon` hook listener are read by data packs
   and other mods; never rename them. `QuestContractTest` locks them.
 - **Sibling façades** (`compat/`): one `*Compat` per sibling, a bridge interface plus a `Nero*Bridge`
