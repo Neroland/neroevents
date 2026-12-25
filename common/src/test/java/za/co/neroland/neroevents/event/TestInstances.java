@@ -75,4 +75,9 @@ public final class TestInstances {
     public static void outcome(EventInstance instance, EventOutcome outcome) {
         instance.outcome(outcome);
     }
+
+    /** The progress the payload reported last, as a fraction; 0 before the first report. */
+    public static double progress(EventInstance instance) {
+        return instance.progressTotal() <= 0 ? 0.0D : (double) instance.progressDone() / instance.progressTotal();
+    }
 }

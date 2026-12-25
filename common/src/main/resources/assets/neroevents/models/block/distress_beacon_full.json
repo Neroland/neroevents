@@ -1,0 +1,769 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "neroevents:block/distress_beacon_base",
+    "base": "neroevents:block/distress_beacon_base",
+    "collar": "neroevents:block/distress_beacon_collar",
+    "side": "neroevents:block/distress_beacon_side",
+    "dish": "neroevents:block/distress_beacon_dish"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#base",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#base",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#base",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#base",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#base",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "body",
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#base",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#base",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        3,
+        11,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#collar",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#collar",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#collar",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#collar",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#collar",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#collar",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            0,
+            16,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            0,
+            16,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            0,
+            16,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            0,
+            16,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "strut_2_2",
+      "from": [
+        2,
+        3,
+        2
+      ],
+      "to": [
+        4,
+        11,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "strut_2_12",
+      "from": [
+        2,
+        3,
+        12
+      ],
+      "to": [
+        4,
+        11,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "strut_12_2",
+      "from": [
+        12,
+        3,
+        2
+      ],
+      "to": [
+        14,
+        11,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "strut_12_12",
+      "from": [
+        12,
+        3,
+        12
+      ],
+      "to": [
+        14,
+        11,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#collar",
+          "uv": [
+            0,
+            2,
+            2,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "yoke",
+      "from": [
+        6.5,
+        16,
+        6.5
+      ],
+      "to": [
+        9.5,
+        20,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#collar",
+          "uv": [
+            13,
+            10,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#collar",
+          "uv": [
+            13,
+            10,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#collar",
+          "uv": [
+            13,
+            10,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#collar",
+          "uv": [
+            13,
+            10,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#collar",
+          "uv": [
+            14,
+            4,
+            16,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish",
+      "from": [
+        2,
+        17,
+        8
+      ],
+      "to": [
+        14,
+        29,
+        8.5
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          23,
+          8
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        215,
+        0
+      ],
+      "translation": [
+        0,
+        -2.6,
+        0
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.22,
+        0.22,
+        0.22
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0,
+        -2.5,
+        0
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.34,
+        0.34,
+        0.34
+      ]
+    }
+  }
+}

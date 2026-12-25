@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Function;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -17,16 +18,21 @@ import za.co.neroland.neroevents.client.HistorySentences;
 import za.co.neroland.neroevents.console.ConsolePayloads;
 import za.co.neroland.neroevents.console.ConsoleRows;
 import za.co.neroland.neroevents.event.ConsentMode;
+import za.co.neroland.neroevents.event.EventInstance;
 import za.co.neroland.neroevents.event.EventPhase;
 import za.co.neroland.neroevents.event.EventView;
+import za.co.neroland.neroevents.event.chain.ChainMachine;
+import za.co.neroland.neroevents.event.chain.ChainView;
 import za.co.neroland.neroevents.history.HistoryEntry;
+import za.co.neroland.neroevents.holdout.HoldoutPayload;
 import za.co.neroland.neroevents.reward.CrateEntry;
 import za.co.neroland.neroevents.reward.RewardLedgerEntry;
+import za.co.neroland.neroevents.scavenger.ScavengersPayload;
 
 /**
  * The link sections as JSON, built from plain inputs so every privacy rule is tested without a server.
  *
- * <p>World sections ({@code schedule}, {@code events}, {@code active}, {@code upcoming}, {@code history}) are built
+ * <p>World sections ({@code schedule}, {@code events}, {@code active}, {@code upcoming}, {@code history}, {@code chains}) are built
  * from the engine's public {@link EventView} and the aggregate {@link HistoryEntry} only: counts, tallies as numbers,
  * and a location only where {@link ConsoleRows#locationAllowed} allows it (a raid or invasion target never). The
  * {@code me} section is built from the requester's own rows, which the caller has already selected by the
@@ -236,6 +242,82 @@ public final class EventsLinkJson {
         JsonObject root = base(clock);
         root.addProperty("limit", cap);
         root.add("events", rows);
+        return root;
+    }
+
+    /** What a running chapter's event adds to a story: -1 and 0 mean "not that kind of event". */
+    public record Stage(int beaconPercent, int wave, int waves, int scavengers) {
+
+        static final Stage NONE = new Stage(-1, 0, 0, 0);
+
+        static Stage of(EventInstance instance) {
+            if (instance.payloadState() instanceof HoldoutPayload.State beacon) {
+                return new Stage(ConsoleRows.percent(beacon.health(), beacon.maxHealth()), 0, 0,
+                        beacon.squad().alive().size());
+            }
+            if (instance.payloadState() instanceof ScavengersPayload.State raid) {
+                EventView view = instance.view(0L);
+                return new Stage(-1, Math.max(0, view.progressDone()), Math.max(0, view.progressTotal()),
+                        raid.squad().alive().size());
+            }
+            return NONE;
+        }
+    }
+
+    /** {@code chains}: the stories running now, with the chapter each one is at. No position and no player. */
+    public static JsonObject chains(List<ChainView> stories, Function<UUID, Stage> stages, Clock clock) {
+        JsonArray rows = new JsonArray();
+        for (ChainView story : stories) {
+            if (rows.size() >= MAX_ROWS) {
+                break;
+            }
+            JsonObject row = new JsonObject();
+            row.addProperty("storyId", story.id().toString());
+            row.addProperty("shortId", story.shortId());
+            row.addProperty("definition", story.chainId().toString());
+            row.addProperty("title", EventsLinkText.eventName(story.titleKey(), story.chainId()));
+            row.addProperty("summary", EventsLinkText.whatToDo(story.summaryKey()));
+            row.addProperty("dimension", story.dimension().toString());
+            row.addProperty("place", EventsLinkText.place(story.dimension()));
+            row.addProperty("destructive", story.destructive());
+            row.addProperty("state", story.instanceId() != null ? "RUNNING" : "PAUSED");
+            JsonObject chapter = new JsonObject();
+            chapter.addProperty("number", story.chapter());
+            chapter.addProperty("total", story.chapters());
+            chapter.addProperty("title", EventsLinkText.eventName(story.chapterKey(), story.chainId()));
+            chapter.addProperty("intro", EventsLinkText.whatToDo(story.introKey()));
+            chapter.addProperty("ending", story.ending());
+            row.add("chapter", chapter);
+            JsonArray finished = new JsonArray();
+            for (int score : story.scores()) {
+                JsonObject one = new JsonObject();
+                one.addProperty("score", score);
+                one.addProperty("band", ChainMachine.band(score).name());
+                finished.add(one);
+            }
+            row.add("finished", finished);
+            if (story.instanceId() == null) {
+                row.addProperty("nextAt", clock.toMs(story.nextAt()));
+            } else {
+                row.addProperty("instanceId", story.instanceId().toString());
+                Stage stage = stages.apply(story.instanceId());
+                if (stage.beaconPercent() >= 0) {
+                    JsonObject beacon = new JsonObject();
+                    beacon.addProperty("healthPercent", stage.beaconPercent());
+                    beacon.addProperty("scavengers", stage.scavengers());
+                    row.add("beacon", beacon);
+                } else if (stage.waves() > 0) {
+                    JsonObject raid = new JsonObject();
+                    raid.addProperty("wave", stage.wave());
+                    raid.addProperty("waves", stage.waves());
+                    raid.addProperty("scavengers", stage.scavengers());
+                    row.add("raid", raid);
+                }
+            }
+            rows.add(row);
+        }
+        JsonObject root = base(clock);
+        root.add("stories", rows);
         return root;
     }
 

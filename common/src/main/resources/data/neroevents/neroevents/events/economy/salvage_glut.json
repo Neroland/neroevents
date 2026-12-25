@@ -1,0 +1,47 @@
+{
+  "type": "neroevents:market_shock",
+  "category": "economy",
+  "severity": "INFO",
+  "display": {
+    "title": "event.neroevents.economy.salvage_glut.title",
+    "what_to_do": "event.neroevents.economy.salvage_glut.what_to_do",
+    "announce": "event.neroevents.economy.salvage_glut.announce"
+  },
+  "weight": 0,
+  "cooldown_ticks": 0,
+  "announce_ticks": 400,
+  "duration_ticks": 54000,
+  "location_public": false,
+  "conditions": {
+    "dimensions": [
+      "minecraft:overworld"
+    ],
+    "allow_empty_dimension": true,
+    "requires_mods": [
+      "neroeconomy"
+    ]
+  },
+  "bounds": {
+    "kind": "dimension"
+  },
+  "payload": {
+    "shocks": [
+      {
+        "key": "#c:ingots/copper",
+        "multiplier": 0.5,
+        "minutes": 45,
+        "narrative": "event.neroevents.market_shock.glut.copper"
+      },
+      {
+        "key": "nerolandcore:plasma_glass",
+        "multiplier": 0.6,
+        "minutes": 45,
+        "narrative": "event.neroevents.market_shock.glut.plasma_glass"
+      }
+    ]
+  },
+  "rewards": {
+    "budget": 0,
+    "lines": []
+  }
+}

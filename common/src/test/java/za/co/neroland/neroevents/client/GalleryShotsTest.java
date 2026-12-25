@@ -39,7 +39,7 @@ class GalleryShotsTest {
             }
         }
         assertEquals("hero", GalleryShots.SHOWCASE.get(0).name(), "the first shot carries the build");
-        assertEquals(9 + 26, GalleryShots.SHOWCASE.size());
+        assertEquals(9 + 30, GalleryShots.SHOWCASE.size());
     }
 
     @Test
@@ -78,7 +78,7 @@ class GalleryShotsTest {
                 tabs.add(shot.tab());
             }
         }
-        assertEquals(List.of(0, 1, 2, 3, 4), tabs);
+        assertEquals(List.of(0, 1, 2, 3, 4, 5), tabs);
         assertEquals("console_privacy", GalleryShots.lastConsoleShot(GalleryShots.SHOWCASE));
         assertEquals(List.of("hero", "stress_budget"), GalleryShots.STRESS.stream().map(Shot::name).toList());
     }
@@ -88,9 +88,8 @@ class GalleryShotsTest {
         Identifier dim = Identifier.fromNamespaceAndPath("minecraft", "overworld");
         BlockPos origin = new BlockPos(0, 64, 0);
         for (int scene = 0; scene < GalleryDemoData.SCENES; scene++) {
-            String a = ClientHudState.signature(GalleryDemoData.hud(scene, 0L, dim, origin).entries());
-            String b = ClientHudState.signature(GalleryDemoData.hud(GalleryDemoData.next(scene), 0L, dim, origin)
-                    .entries());
+            String a = ClientHudState.signature(GalleryDemoData.hud(scene, 0L, dim, origin));
+            String b = ClientHudState.signature(GalleryDemoData.hud(GalleryDemoData.next(scene), 0L, dim, origin));
             assertNotEquals(a, b, "scene " + scene + " to the next");
         }
     }

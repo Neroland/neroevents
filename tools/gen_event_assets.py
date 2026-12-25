@@ -314,6 +314,8 @@ def paint_box(img, u, v, w, h, d, painter, rng):
 # ---------------- material painters ----------------
 
 STEEL_MID = (108, 118, 130, 255)
+SOLAR_HOT = P["SOLAR"]
+SOLAR_DIM = (170, 104, 38, 255)
 STEEL_TONES = [STEEL, STEEL_MID, STEEL_DK, STEEL_LT]
 GRAPHITE_TONES = [GRAPHITE, GRAPHITE_2, GRAPHITE_4, G_DARK]
 SLAG_TONES = [SLAG, SLAG_LT, SLAG_DK, CRUST]
@@ -1180,6 +1182,239 @@ def tex_debris_glow(name):
     return img
 
 
+# ---------------- the scavenger (one 128x64 sheet per role: body on the left half, that role's gear on the right) ----
+
+SUIT = {
+    # role: (cloth tones, patch, trim, visor)
+    "scout": ([(74, 82, 74, 255), (66, 73, 66, 255), (56, 62, 57, 255), (88, 96, 84, 255)],
+              (122, 96, 62, 255), (150, 118, 72, 255), PLASMA),
+    "cutter": ([(84, 66, 54, 255), (74, 58, 48, 255), (60, 47, 40, 255), (98, 78, 62, 255)],
+               (54, 60, 66, 255), RUST, EMBER),
+    "hauler": ([(62, 66, 76, 255), (54, 58, 68, 255), (44, 47, 56, 255), (74, 79, 90, 255)],
+               (96, 70, 48, 255), HAZ_Y, HAZ_Y),
+}
+LEATHER = [(70, 52, 38, 255), (60, 44, 33, 255), (48, 36, 28, 255), (86, 65, 47, 255)]
+
+
+def scav_cloth(role):
+    tones, patch, trim, _ = SUIT[role]
+
+    def painter(img, face, x0, y0, x1, y1, rng):
+        w, h = x1 - x0, y1 - y0
+        noise(img, x0, y0, x1, y1, tones, rng, [10, 4, 2, 1])
+        for y in range(y0 + 3, y1, 4):  # quilting folds
+            for x in range(x0, x1):
+                if rng.random() < 0.7:
+                    img[x, y] = tones[2]
+        if h >= 8 and w >= 3:
+            px, py = x0 + rng.randrange(0, max(1, w - 2)), y0 + rng.randrange(2, h - 4)
+            rect(img, px, py, min(x1, px + 3), py + 3, patch)  # a sewn-on patch with its stitches
+            img[px, py] = trim
+            img[min(x1 - 1, px + 2), py + 2] = trim
+    return painter
+
+
+def scav_limb(role, boot):
+    """A sleeve with a glove, or a trouser leg with a boot and a scrap-metal guard."""
+    tones, _, trim, _ = SUIT[role]
+    cloth = scav_cloth(role)
+
+    def painter(img, face, x0, y0, x1, y1, rng):
+        if face in ("up", "down"):
+            noise(img, x0, y0, x1, y1, LEATHER if face == "down" else tones, rng)
+            return
+        cloth(img, face, x0, y0, x1, y1, rng)
+        cuff = y1 - (5 if boot else 4)
+        rect(img, x0, cuff, x1, y1, LEATHER[0])
+        noise(img, x0, cuff, x1, y1, LEATHER, rng)
+        for x in range(x0, x1):
+            img[x, cuff] = trim
+            if boot:
+                img[x, y1 - 1] = G_DARK
+        if face == "north":  # knee or forearm guard cut from hull plating
+            gy = y0 + (4 if boot else 5)
+            rect(img, x0, gy, x1, gy + 3, STEEL)
+            for x in range(x0, x1):
+                img[x, gy] = STEEL_LT
+                img[x, gy + 2] = STEEL_DK
+            img[x0, gy + 1] = RUST
+    return painter
+
+
+def scav_head(role):
+    def painter(img, face, x0, y0, x1, y1, rng):
+        tones = [STEEL_DK, (76, 84, 96, 255), GRAPHITE_4, STEEL]
+        noise(img, x0, y0, x1, y1, tones, rng, [9, 3, 2, 1])
+        bevel(img, x0, y0, x1, y1, STEEL, G_DARK)
+        if face == "north":
+            rect(img, x0 + 1, y0 + 2, x1 - 1, y0 + 5, GLASS)  # the visor slot; its light is the glow layer
+            for x in range(x0 + 1, x1 - 1):
+                img[x, y0 + 1] = STEEL_LT
+        elif face in ("east", "west"):
+            disc(img, (x0 + x1) / 2.0, y0 + 4.5, 1.8, RUST)  # ear cup
+            img[(x0 + x1) // 2, y0 + 4] = G_LIGHT
+        elif face == "south":
+            for y in (y0 + 2, y0 + 5):
+                for x in range(x0 + 1, x1 - 1):
+                    img[x, y] = LEATHER[1]
+        elif face == "up":
+            for y in range(y0, y1):
+                img[x0 + 3, y] = SUIT[role][2]
+                img[x0 + 4, y] = SUIT[role][2] if rng.random() < 0.7 else tones[0]
+    return painter
+
+
+def scav_filter(img, face, x0, y0, x1, y1, rng):
+    noise(img, x0, y0, x1, y1, GRAPHITE_TONES, rng)
+    if face == "north":
+        img[x0 + 1, y0 + 1] = G_LIGHT
+        img[x1 - 2, y0 + 1] = G_LIGHT
+
+
+def scav_leather(img, face, x0, y0, x1, y1, rng):
+    noise(img, x0, y0, x1, y1, LEATHER, rng, [8, 4, 2, 1])
+    if face in ("north", "south") and x1 - x0 >= 6:
+        cx = (x0 + x1) // 2
+        rect(img, cx - 1, y0, cx + 1, min(y1, y0 + 2), GOLD if face == "north" else TRIM)
+
+
+def scav_plate(stripe=False):
+    """Hull plating torn off a wreck: scorched along one edge, rusted along the other."""
+    def painter(img, face, x0, y0, x1, y1, rng):
+        noise(img, x0, y0, x1, y1, STEEL_TONES, rng, [10, 3, 2, 1])
+        w, h = x1 - x0, y1 - y0
+        for y in range(y0, y1):
+            if rng.random() < 0.6:
+                img[x0, y] = SCORCH
+            if rng.random() < 0.5:
+                img[x1 - 1, y] = RUST
+        if w >= 5 and h >= 3:
+            bevel(img, x0, y0, x1, y1, STEEL_LT, STEEL_DK)
+            rivet(img, x0 + 1, y0 + 1)
+            if h >= 5:
+                rivet(img, x1 - 3, y1 - 3)
+        if stripe and face in ("north", "south") and w >= 8 and h >= 6:
+            hazard(img, x0 + 1, y1 - 4, x1 - 1, y1 - 2)
+    return painter
+
+
+def scav_tones(tones, weights=None):
+    def painter(img, face, x0, y0, x1, y1, rng):
+        noise(img, x0, y0, x1, y1, tones, rng, weights)
+    return painter
+
+
+def scav_tank(img, face, x0, y0, x1, y1, rng):
+    rect(img, x0, y0, x1, y1, RUST)
+    if face in ("up", "down"):
+        img[(x0 + x1) // 2, (y0 + y1) // 2] = G_LIGHT
+        return
+    for y in range(y0, y1):
+        img[x0, y] = (168, 96, 58, 255)
+        img[x1 - 1, y] = (92, 50, 34, 255)
+    rect(img, x0, y0 + 2, x1, y0 + 3, STEEL_DK)
+    rect(img, x0, y1 - 3, x1, y1 - 2, STEEL_DK)
+
+
+def scav_crate(img, face, x0, y0, x1, y1, rng):
+    plating(img, face, x0, y0, x1, y1, rng)
+    if face in ("south", "east", "west"):
+        rect(img, x0, y0 + 4, x1, y0 + 6, LEATHER[0])
+        cx = (x0 + x1) // 2
+        rect(img, cx - 1, y0 + 4, cx + 1, y0 + 6, GOLD)
+
+
+SCAV_BLADE = [STEEL_LT, STEEL, G_LIGHT, STEEL_MID]
+
+
+def tex_scavenger(role):
+    def painter(name):
+        img, rng = Img(128, 64), rng_for(name)
+        paint_box(img, 0, 0, 8, 8, 8, scav_head(role), rng)
+        paint_box(img, 32, 0, 4, 3, 2, scav_filter, rng)
+        paint_box(img, 0, 16, 8, 11, 5, scav_cloth(role), rng)
+        for u in (26, 40):
+            paint_box(img, u, 16, 3, 12, 4, scav_limb(role, False), rng)
+        for u in (0, 16):
+            paint_box(img, u, 32, 4, 13, 4, scav_limb(role, True), rng)
+        paint_box(img, 32, 32, 10, 3, 6, scav_leather, rng)
+        if role == "scout":
+            hood = [(122, 96, 62, 255), (108, 84, 54, 255), (90, 70, 46, 255), (140, 112, 74, 255)]
+            paint_box(img, 64, 0, 9, 3, 9, scav_tones(hood, [8, 4, 2, 1]), rng)
+            paint_box(img, 80, 24, 1, 6, 1, scav_tones([TRIM, STEEL_DK]), rng)
+            paint_box(img, 64, 12, 6, 7, 3, scav_leather, rng)
+            paint_box(img, 64, 24, 1, 1, 8, scav_tones(LEATHER), rng)
+            paint_box(img, 82, 12, 1, 5, 2, scav_tones(SCAV_BLADE), rng)
+        elif role == "cutter":
+            paint_box(img, 100, 0, 9, 5, 1, scav_plate(), rng)
+            rect(img, 103, 2, 108, 4, GLASS)
+            paint_box(img, 64, 0, 3, 9, 3, scav_tank, rng)
+            paint_box(img, 76, 0, 3, 9, 3, scav_tank, rng)
+            paint_box(img, 64, 28, 5, 3, 6, scav_plate(), rng)
+            paint_box(img, 64, 14, 2, 3, 8, scav_tones([GRAPHITE_4, GRAPHITE_2, RUST, STEEL_DK], [6, 4, 2, 1]), rng)
+            paint_box(img, 88, 14, 1, 1, 3, scav_tones([STEEL, STEEL_DK]), rng)
+            for face, (x0, y0, x1, y1) in box_faces(98, 14, 2, 2, 4).items():
+                noise(img, x0, y0, x1, y1, [MAGMA_HOT, EMBER, MAGMA], rng, [3, 2, 1])
+        else:
+            paint_box(img, 64, 48, 10, 3, 10, scav_plate(), rng)
+            paint_box(img, 64, 0, 10, 9, 2, scav_plate(True), rng)
+            paint_box(img, 64, 12, 10, 11, 6, scav_crate, rng)
+            paint_box(img, 96, 0, 5, 4, 6, scav_plate(), rng)
+            paint_box(img, 96, 10, 5, 4, 6, scav_plate(), rng)
+            paint_box(img, 64, 30, 2, 2, 14, scav_tones([TRIM, STEEL_DK, RUST], [6, 3, 1]), rng)
+            paint_box(img, 98, 30, 4, 8, 4, scav_plate(), rng)
+        return img
+    return painter
+
+
+def tex_scavenger_glow(role):
+    def painter(name):
+        img, rng = Img(128, 64), rng_for(name)
+        visor = SUIT[role][3]
+        dim = lerp(visor, G_DARK, 0.45)
+        x0, y0, x1, _ = box_faces(0, 0, 8, 8, 8)["north"]
+        if role == "scout":  # three round lenses
+            for x in (x0 + 1, x0 + 3, x0 + 6):
+                img[x, y0 + 3] = visor
+                img[x, y0 + 4] = dim
+        elif role == "cutter":  # one slit, seen through the mask
+            rect(img, 103, 2, 108, 3, visor)
+            rect(img, 103, 3, 108, 4, dim)
+            for face, (fx0, fy0, fx1, fy1) in box_faces(98, 14, 2, 2, 4).items():
+                noise(img, fx0, fy0, fx1, fy1, [MAGMA_HOT, EMBER, MAGMA], rng, [3, 2, 1])
+        else:  # a wide lamp bar
+            rect(img, x0 + 1, y0 + 3, x1 - 1, y0 + 4, visor)
+            rect(img, x0 + 2, y0 + 4, x1 - 2, y0 + 5, dim)
+        if role == "scout":  # the antenna's tip
+            for face, (fx0, fy0, fx1, _) in box_faces(80, 24, 1, 6, 1).items():
+                rect(img, fx0, fy0, fx1, fy0 + 1, PLASMA)
+        return img
+    return painter
+
+
+def tex_scavenger_spawn_egg(name):
+    """A sealed scavenger helmet instead of an egg: visor, respirator, straps."""
+    img, rng = Img(16, 16), rng_for(name)
+    disc(img, 8, 7.5, 6.4, STEEL_DK)
+    for y in range(16):
+        for x in range(16):
+            if img[x, y][3]:
+                img[x, y] = rng.choices([STEEL_DK, (76, 84, 96, 255), GRAPHITE_4], [6, 3, 1])[0]
+    line(img, 4, 3, 7, 2, STEEL_LT)
+    line(img, 3, 4, 3, 6, STEEL)
+    rect(img, 3, 6, 13, 9, GLASS)
+    for x in (4, 7, 11):
+        rect(img, x, 7, x + 1, 9, PLASMA)
+    rect(img, 6, 10, 10, 14, GRAPHITE_2)
+    rect(img, 7, 11, 9, 13, G_LIGHT)
+    img[2, 9] = RUST
+    img[13, 9] = RUST
+    img[12, 4] = RUST
+    rect(img, 7, 1, 9, 4, SUIT["scout"][2])
+    outline_alpha(img)
+    return img
+
+
 # ---------------- particles ----------------
 
 def tex_meteor_smoke(frame):
@@ -1325,6 +1560,114 @@ def tex_solar_flare(name):
 # 10x4x10 emitter head (both drawn by the block-entity renderer), a tintable faction band on the
 # collar and a rotating 8-segment emitter ring. UV windows the models sample are noted per texture
 # so the painting and the JSON stay in step (see tools/entity-geometry.md, "war_beacon BER").
+
+def tex_distress_beacon_base(name):
+    """Plinth and body caps. Windows: top (2,2)-(14,14), plinth sides (2,13)-(14,16), caps (4,4)-(12,12)."""
+    img, rng = Img(16, 16), rng_for(name)
+    noise(img, 0, 0, 16, 16, GRAPHITE_TONES, rng, [10, 4, 2, 1])
+    border(img, 2, 2, 14, 13, G_DARK)
+    bevel(img, 3, 3, 13, 12, GRAPHITE_4, G_DARK)
+    for x, y in ((3, 3), (11, 3), (3, 10), (11, 10)):
+        rivet(img, x, y)
+    hazard(img, 2, 13, 14, 15)
+    rect(img, 2, 15, 14, 16, G_DARK)
+    return img
+
+
+def tex_distress_beacon_collar(cracked):
+    """Collar, struts and mast. Windows: collar sides (3,0)-(13,2), collar top (3,3)-(13,13), struts (0,2)-(2,10),
+    mast (14,0)-(16,3) and its cap (14,4)-(16,6), yoke (13,10)-(16,16)."""
+    def build(name):
+        img, rng = Img(16, 16), rng_for("block/distress_beacon_collar.png")
+        noise(img, 0, 0, 16, 16, STEEL_TONES, rng, [12, 3, 1, 1])
+        for x in range(3, 13):
+            img[x, 0] = STEEL_LT
+            img[x, 1] = STEEL_DK if x % 3 else NERO_ALLOY
+        border(img, 3, 3, 13, 13, G_DARK)
+        bevel(img, 4, 4, 12, 12, STEEL_LT, STEEL_DK)
+        disc(img, 8, 8, 2.6, GRAPHITE)
+        disc(img, 8, 8, 1.6, GRAPHITE_2)
+        for y in range(2, 10):
+            img[0, y] = STEEL_LT
+            img[1, y] = STEEL_DK
+        for y in (2, 9):
+            img[0, y] = img[1, y] = G_DARK
+        for y in range(10, 16):
+            img[13, y], img[14, y], img[15, y] = STEEL_LT, STEEL, STEEL_DK
+        rect(img, 14, 0, 16, 6, GRAPHITE_4)
+        img[15, 1] = img[15, 2] = GRAPHITE
+        if cracked:
+            for x0, y0, x1, y1 in ((3, 0, 5, 1), (9, 1, 11, 0), (4, 5, 7, 7), (11, 4, 9, 7), (5, 11, 7, 9)):
+                line(img, x0, y0, x1, y1, SCORCH)
+            for x, y in ((4, 1), (10, 0), (0, 5), (1, 6), (10, 10), (11, 11)):
+                img[x, y] = RUST
+        return img
+    return build
+
+
+def tex_distress_beacon_side(step):
+    """Body panel (the whole sheet on the 8 x 8 body face): a dark screen with a call sign, a mast sending waves to
+    both sides. step None = asleep, 0 = lit, 1..3 = lit with ever more cracks and dead pixels."""
+    def build(name):
+        img, rng = Img(16, 16), rng_for("block/distress_beacon_side.png")
+        noise(img, 0, 0, 16, 16, GRAPHITE_TONES, rng, [10, 4, 2, 1])
+        block_full_border(img)
+        bevel(img, 1, 1, 15, 15, GRAPHITE_4, G_DARK)
+        border(img, 2, 2, 14, 12, TRIM)
+        rect(img, 3, 3, 13, 11, (14, 18, 26, 255))
+        ink = GRAPHITE_4 if step is None else SOLAR_HOT
+        dim = GRAPHITE_2 if step is None else SOLAR_DIM
+        rect(img, 7, 4, 9, 6, ink)                      # the lamp
+        for y in range(6, 10):                          # the mast
+            img[7, y] = img[8, y] = ink if y < 8 else dim
+        rect(img, 6, 9, 10, 10, ink)                    # its foot
+        for y in range(3, 7):                           # two waves a side
+            img[5, y] = img[10, y] = ink if y in (4, 5) else dim
+        for y in range(3, 8):
+            img[3, y] = img[12, y] = dim
+        for x in (3, 6, 9, 12):                         # vents below the screen
+            img[x, 13] = NERO_ALLOY if x in (3, 12) else TRIM
+        if step is not None and step >= 1:
+            for x0, y0, x1, y1 in ((2, 4, 5, 7), (5, 7, 4, 11)):
+                line(img, x0, y0, x1, y1, SCORCH)
+        if step is not None and step >= 2:
+            for x0, y0, x1, y1 in ((13, 2, 10, 6), (10, 6, 12, 10), (12, 10, 11, 14), (3, 14, 5, 11)):
+                line(img, x0, y0, x1, y1, SCORCH)
+            for x, y in ((11, 9), (4, 9)):
+                img[x, y] = EMBER
+        if step == 3:
+            for x0, y0, x1, y1 in ((6, 1, 8, 5), (8, 5, 6, 8), (6, 8, 9, 14)):
+                line(img, x0, y0, x1, y1, SCORCH)
+            for x, y in ((9, 7), (4, 5), (11, 4), (7, 10)):
+                img[x, y] = EMBER
+            for x, y in ((2, 8), (13, 7), (9, 12), (5, 12)):
+                img[x, y] = RUST
+        return img
+    return build
+
+
+def tex_distress_beacon_dish(name):
+    """The dish: a round steel reflector with ribs, an alloy rim and a warm hub that is also the feed horn."""
+    img = Img(16, 16)
+    disc(img, 8, 8, 8, NERO_ALLOY)
+    disc(img, 8, 8, 7, STEEL_LT)
+    disc(img, 8, 8, 5.2, STEEL)
+    disc(img, 8, 8, 3.2, STEEL_MID)
+    for x0, y0, x1, y1 in ((3, 3, 12, 12), (12, 3, 3, 12)):
+        line(img, x0, y0, x1, y1, STEEL_DK)
+    disc(img, 8, 8, 1.6, SOLAR_HOT)
+    return img
+
+
+def tex_distress_beacon_gauge(name):
+    """White mask for one segment of the health ring (tinted): bright core, softer edges."""
+    img = Img(16, 16)
+    for y in range(16):
+        c = WHITE if 3 <= y < 12 else GREY_LT if 1 <= y < 14 else GREY_MD
+        for x in range(16):
+            img[x, y] = c
+    return img
+
 
 def tex_war_beacon_base(name):
     """Plinth plate. Windows: sides (2,2)-(14,14), top (2,2)-(14,14), chamfer (3,0)-(13,2),
@@ -1532,6 +1875,10 @@ add("entity/meteor_glow.png", tex_meteor_glow, (64, 64))
 add("entity/meteor_heat.png", tex_meteor_heat, (16, 64))
 add("entity/debris.png", tex_debris, (64, 64))
 add("entity/debris_glow.png", tex_debris_glow, (64, 64))
+for r in ("scout", "cutter", "hauler"):
+    add("entity/scavenger_%s.png" % r, tex_scavenger(r), (128, 64))
+    add("entity/scavenger_%s_glow.png" % r, tex_scavenger_glow(r), (128, 64))
+add("item/scavenger_spawn_egg.png", tex_scavenger_spawn_egg, (16, 16))
 # particles (one file per frame: that is what particles/<id>.json lists)
 for f in range(4):
     add("particle/meteor_smoke_%d.png" % f, tex_meteor_smoke(f), (8, 8))
@@ -1550,6 +1897,15 @@ for f in range(4):
 add("particle/solar_flare.png", tex_solar_flare, (8, 8))
 # war objective beacon (0.5.0): block-atlas textures; the BER samples the column, head and ring
 # sprites from the block atlas (they are stitched because the models below reference them)
+add("block/distress_beacon_base.png", tex_distress_beacon_base, (16, 16))
+add("block/distress_beacon_collar.png", tex_distress_beacon_collar(False), (16, 16))
+add("block/distress_beacon_collar_cracked.png", tex_distress_beacon_collar(True), (16, 16))
+add("block/distress_beacon_side.png", tex_distress_beacon_side(None), (16, 16))
+add("block/distress_beacon_side_active.png", tex_distress_beacon_side(0), (16, 16))
+for _step in (1, 2, 3):
+    add("block/distress_beacon_side_active_%d.png" % _step, tex_distress_beacon_side(_step), (16, 16))
+add("block/distress_beacon_dish.png", tex_distress_beacon_dish, (16, 16))
+add("block/distress_beacon_gauge.png", tex_distress_beacon_gauge, (16, 16))
 add("block/war_beacon_base.png", tex_war_beacon_base, (16, 16))
 add("block/war_beacon_column.png", tex_war_beacon_column, (16, 16))
 add("block/war_beacon_head.png", tex_war_beacon_head, (16, 16))

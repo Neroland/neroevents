@@ -42,6 +42,8 @@ import za.co.neroland.neroevents.storm.StormVariant;
 import za.co.neroland.neroevents.storm.client.StormClient;
 import za.co.neroland.neroevents.storm.client.StormParticle;
 import za.co.neroland.neroevents.war.WarBlocks;
+import za.co.neroland.neroevents.holdout.client.DistressBeaconRenderer;
+import za.co.neroland.neroevents.payload.registry.CorePayloadBlockEntities;
 import za.co.neroland.neroevents.war.client.WarBeaconRenderer;
 
 /** Fabric client entry point for NeroEvents. */
@@ -70,6 +72,8 @@ public final class NeroEventsFabricClient implements ClientModInitializer {
         });
         //? if >=26.4 {
         blockEntityRenderer(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
+        blockEntityRenderer(CorePayloadBlockEntities.DISTRESS_BEACON.get(),
+                ctx -> new DistressBeaconRenderer());
         menuScreen(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new);
         blockEntityRenderer(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(), ctx -> new EventConsoleRenderer());
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(NeroEventsCommon.MOD_ID, "event_hud"),
@@ -77,6 +81,8 @@ public final class NeroEventsFabricClient implements ClientModInitializer {
         //?} else {
         /*// The war beacon's pylon, emitter ring and ground capture ring.
         BlockEntityRendererRegistry.register(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
+        BlockEntityRendererRegistry.register(CorePayloadBlockEntities.DISTRESS_BEACON.get(),
+                ctx -> new DistressBeaconRenderer());
         // The Event Console: its screen, the severity glyph on its face and the event HUD + its dismiss key.
         MenuScreens.register(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new);
         BlockEntityRendererRegistry.register(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(),

@@ -310,5 +310,85 @@
         "pitch": 0.4
       }
     ]
+  },
+  "entity.scavenger.ambient": {
+    "subtitle": "subtitles.neroevents.scavenger.ambient",
+    "sounds": [
+      {
+        "name": "entity.pillager.ambient",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.scavenger.hurt": {
+    "subtitle": "subtitles.neroevents.scavenger.hurt",
+    "sounds": [
+      {
+        "name": "entity.armor_stand.hit",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.scavenger.death": {
+    "subtitle": "subtitles.neroevents.scavenger.death",
+    "sounds": [
+      {
+        "name": "entity.pillager.death",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.scavenger.work": {
+    "subtitle": "subtitles.neroevents.scavenger.work",
+    "sounds": [
+      {
+        "name": "block.anvil.hit",
+        "type": "event",
+        "pitch": 1.3
+      }
+    ]
+  },
+  "entity.scavenger.torch": {
+    "subtitle": "subtitles.neroevents.scavenger.torch",
+    "sounds": [
+      {
+        "name": "block.fire.extinguish",
+        "type": "event",
+        "pitch": 1.5
+      }
+    ]
+  },
+  "block.distress_beacon.wake": {
+    "subtitle": "subtitles.neroevents.distress_beacon.wake",
+    "sounds": [
+      {
+        "name": "block.beacon.activate",
+        "type": "event",
+        "pitch": 1.3
+      }
+    ]
+  },
+  "block.distress_beacon.hit": {
+    "subtitle": "subtitles.neroevents.distress_beacon.hit",
+    "sounds": [
+      {
+        "name": "block.anvil.place",
+        "type": "event",
+        "pitch": 1.7
+      }
+    ]
+  },
+  "block.distress_beacon.fall": {
+    "subtitle": "subtitles.neroevents.distress_beacon.fall",
+    "sounds": [
+      {
+        "name": "block.beacon.deactivate",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
   }
 }

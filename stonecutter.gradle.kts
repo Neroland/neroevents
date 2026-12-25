@@ -162,6 +162,12 @@ neroland {
     // 1.21.2 renames: item/block Properties carry their registry id (setId) and a block item's description prefix is
     // an explicit opt-in, entity types are built from their key, level heights became getMinY/getMaxY (max is
     // inclusive now).
+    rename("1.21.2", """\bEntitySpawnReason\.SPAWN_ITEM_USE\b""", "MobSpawnType.SPAWN_EGG")
+    rename("1.21.2", """\bEntitySpawnReason\b""", "MobSpawnType")
+    rename("1.20.5", """public SpawnGroupData finalizeSpawn\(([^)]*SpawnGroupData \w+)\)""", "public SpawnGroupData finalizeSpawn(\$1, net.minecraft.nbt.CompoundTag spawnData)")
+    rename("1.20.5", """super\.finalizeSpawn\(([^)]*), groupData\);""", "super.finalizeSpawn(\$1, groupData, spawnData);")
+    rename("1.20.5", """super\.defineSynchedData\(builder\)""", "super.defineSynchedData()")
+    rename("1.20.5", """\.igniteForSeconds\(""", ".setSecondsOnFire(")
     rename("1.21.2", """\.setId\((key|k)\)""", "")
     rename("1.21.2", """\.useBlockDescriptionPrefix\(\)""", "")
     rename("1.21.2", """\.build\(key\)\)""", ".build(key.location().toString()))")

@@ -1,0 +1,37 @@
+{
+  "type": "neroevents:holdout",
+  "category": "hazard",
+  "severity": "COMBAT",
+  "display": {
+    "title": "event.neroevents.core.distress_beacon.title",
+    "what_to_do": "event.neroevents.core.distress_beacon.what_to_do",
+    "announce": "event.neroevents.core.distress_beacon.announce"
+  },
+  "weight": 0,
+  "cooldown_ticks": 0,
+  "announce_ticks": 400,
+  "duration_ticks": 12000,
+  "location_public": true,
+  "bounds": {
+    "kind": "radius",
+    "radius": 48
+  },
+  "payload": {
+    "beacon_health": 200,
+    "repair_health": 40,
+    "hold_ticks": 6000
+  },
+  "rewards": {
+    "budget": 350,
+    "lines": [
+      {
+        "kind": "currency",
+        "amount": 200
+      },
+      {
+        "kind": "xp",
+        "amount": 150
+      }
+    ]
+  }
+}

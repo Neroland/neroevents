@@ -49,7 +49,7 @@ class RecipeDataTest {
 
     @Test
     void shippedRecipesAreTheAuditedSet() throws IOException {
-        assertEquals(Set.of("event_console", "starsteel_nugget_from_smelting_salvage_plating",
+        assertEquals(Set.of("event_console", "distress_beacon", "starsteel_nugget_from_smelting_salvage_plating",
                 "starsteel_nugget_from_blasting_salvage_plating"), recipes().keySet(),
                 "a recipe was added or removed: update this list and the wiki's Getting-the-items notes");
     }

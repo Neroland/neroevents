@@ -1,0 +1,38 @@
+{
+  "type": "neroevents:supply_drop",
+  "category": "reward",
+  "severity": "REWARD",
+  "display": {
+    "title": "event.neroevents.core.salvage_drop.title",
+    "what_to_do": "event.neroevents.core.salvage_drop.what_to_do",
+    "announce": "event.neroevents.core.salvage_drop.announce"
+  },
+  "weight": 0,
+  "cooldown_ticks": 0,
+  "announce_ticks": 400,
+  "duration_ticks": 12000,
+  "location_public": true,
+  "bounds": {
+    "kind": "radius",
+    "radius": 48
+  },
+  "payload": {
+    "tier": 2,
+    "pod_drop_height": 80,
+    "loot_rolls": 3,
+    "pod_loot_budget": 250
+  },
+  "rewards": {
+    "budget": 200,
+    "lines": [
+      {
+        "kind": "currency",
+        "amount": 100
+      },
+      {
+        "kind": "xp",
+        "amount": 100
+      }
+    ]
+  }
+}

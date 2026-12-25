@@ -84,6 +84,11 @@ public final class WreckDecay {
     private WreckDecay() {
     }
 
+    /** The running server's wreck cells, for other payloads that work on a wreck. */
+    public static DecayWorld worldOf(MinecraftServer server) {
+        return new ServerDecayWorld(server);
+    }
+
     /** The scheduler-pass hook (registered by the integration step). Never throws. */
     public static void tick(MinecraftServer server) {
         try {

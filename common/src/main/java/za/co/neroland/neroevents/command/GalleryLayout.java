@@ -10,7 +10,8 @@ import java.util.List;
  *
  * <pre>
  *   dz
- *   -70   ############################ border ############################
+ *   -82   ############################ border ############################
+ *   -75   SCAVENGERS (the three jobs at a wreck)   DISTRESS BEACON (losing health, then repaired)
  *   -66   STORM POSTS  solar dust ion cryo           MARKET BOARD  six frames + console
  *   -58   WAR  A [contested] B      RAID squad | INVASION squad      BOSS arena
  *   -45   strut field   cargo spill   hull rib   pod shell (decay 1)   pod shell (decay 2)
@@ -34,7 +35,7 @@ public final class GalleryLayout {
 
     public static final int MIN_DX = -20;
     public static final int MAX_DX = 20;
-    public static final int MIN_DZ = -70;
+    public static final int MIN_DZ = -82;
     public static final int MAX_DZ = -2;
     /** Height the descending pod starts at. */
     public static final int DESCENDING_POD_DY = 14;

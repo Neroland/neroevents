@@ -65,13 +65,19 @@ public final class GalleryStations {
     public static final Station MARKET_SHOCK = station("market_shock", List.of("market_shock"), "neroeconomy",
             new Offset(10, 1, -66), 6, -69, 14, -63, "Market Shock — prices move at NeroEconomy shops");
 
+    public static final Station SCAVENGERS = station("scavengers", List.of("scavengers"), null,
+            new Offset(-9, 1, -75), -17, -80, -2, -71, "Scavengers — Scout, Cutter and Hauler at a fresh wreck");
+    public static final Station DISTRESS_BEACON = station("distress_beacon", List.of("holdout"), null,
+            new Offset(9, 1, -75), 4, -80, 14, -71, "Distress Beacon — it loses health until somebody repairs it");
+
     /** Every station, south-west to north-east. */
     public static final List<Station> ALL = List.of(SUPPLY_DROP, METEOR_SHOWER, DEBRIS_CRASH, WRECK_YARD,
-            FACTION_WAR, CREATURES, BOSS, STORMS, MARKET_SHOCK);
+            FACTION_WAR, CREATURES, BOSS, STORMS, MARKET_SHOCK, SCAVENGERS, DISTRESS_BEACON);
 
-    /** {@code gallery cue <station>} ids: the four loop stations, the five HUD scenes and the console. */
+    /** {@code gallery cue <station>} ids: the five loop stations, the six HUD scenes and the console. */
     public static final List<String> CUE_IDS = List.of("supply_drop", "meteor_shower", "debris_crash", "faction_war",
-            "hud_info", "hud_reward", "hud_hazard", "hud_combat", "hud_war", "console");
+            "distress_beacon", "hud_info", "hud_reward", "hud_hazard", "hud_combat", "hud_war", "hud_story",
+            "console");
 
     /** {@code gallery storm <storm>} values. */
     public static final List<String> STORM_IDS = List.of("solar", "dust", "ion", "cryo", "off");
@@ -95,6 +101,17 @@ public final class GalleryStations {
                     "Wreck — pod shell, decay stage 1 (after wreckLingerDays)"),
             new YardWreck("wreck_pod_shell", new Offset(17, 1, -45), new Offset(15, 1, -47), 2,
                     "Wreck — pod shell, decay stage 2 (rubble)"));
+
+    // --- the scavengers and the distress beacon ---------------------------------------------------------
+
+    /** The wreck the scavengers stand at. */
+    public static final YardWreck SCAVENGER_WRECK = new YardWreck("wreck_pod_shell", new Offset(-9, 1, -77),
+            new Offset(-11, 1, -79), 0, "");
+    /** One figure per job, south of the wreck, in {@code ScavengerRole} order. */
+    public static final List<Offset> SCAVENGER_SPOTS = List.of(new Offset(-13, 1, -73), new Offset(-9, 1, -73),
+            new Offset(-5, 1, -73));
+    public static final List<String> SCAVENGER_LABELS = List.of("Scout — fast, goes for players",
+            "Cutter — burns, works the objective", "Hauler — slow and armoured");
 
     // --- the war, storm and market stations -------------------------------------------------------------
 

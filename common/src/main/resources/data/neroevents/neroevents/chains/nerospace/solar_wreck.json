@@ -1,0 +1,54 @@
+{
+  "display": {
+    "title": "story.neroevents.nerospace.solar_wreck.title",
+    "summary": "story.neroevents.nerospace.solar_wreck.summary"
+  },
+  "weight": 3,
+  "cooldown_ticks": 216000,
+  "chain_budget": 1000,
+  "conditions": {
+    "min_online": 1,
+    "dimension_tag": "neroland:space/dimensions",
+    "requires_mods": [
+      "nerospace"
+    ]
+  },
+  "steps": [
+    {
+      "id": "storm",
+      "events": [
+        "neroevents:nerospace/solar_storm"
+      ],
+      "title": "story.neroevents.nerospace.solar_wreck.storm.title",
+      "branches": [
+        {
+          "next": "satellite"
+        }
+      ]
+    },
+    {
+      "id": "satellite",
+      "events": [
+        "neroevents:core/debris_crash"
+      ],
+      "title": "story.neroevents.nerospace.solar_wreck.satellite.title",
+      "intro": "story.neroevents.nerospace.solar_wreck.satellite.intro",
+      "interlude_ticks": 1200,
+      "branches": [
+        {
+          "min_score": 20,
+          "next": "resupply"
+        }
+      ]
+    },
+    {
+      "id": "resupply",
+      "events": [
+        "neroevents:core/salvage_drop"
+      ],
+      "title": "story.neroevents.nerospace.solar_wreck.resupply.title",
+      "intro": "story.neroevents.nerospace.solar_wreck.resupply.intro",
+      "interlude_ticks": 1200
+    }
+  ]
+}

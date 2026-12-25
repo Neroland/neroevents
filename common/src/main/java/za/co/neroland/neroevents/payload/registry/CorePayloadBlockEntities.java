@@ -8,6 +8,7 @@ import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 
 import za.co.neroland.neroevents.NeroEventsCommon;
+import za.co.neroland.neroevents.holdout.DistressBeaconBlockEntity;
 import za.co.neroland.neroevents.payload.debris.SalvageCrateBlockEntity;
 import za.co.neroland.neroevents.payload.meteor.CraterPocketBlockEntity;
 
@@ -31,6 +32,11 @@ public final class CorePayloadBlockEntities {
             BLOCK_ENTITIES.register("salvage_crate",
                     key -> BlockEntityTypeCompat.create(SalvageCrateBlockEntity::new,
                             CorePayloadBlocks.SALVAGE_CRATE.get()));
+
+    public static final RegistryEntry<BlockEntityType<DistressBeaconBlockEntity>> DISTRESS_BEACON =
+            BLOCK_ENTITIES.register("distress_beacon",
+                    key -> BlockEntityTypeCompat.create(DistressBeaconBlockEntity::new,
+                            CorePayloadBlocks.DISTRESS_BEACON.get()));
 
     private CorePayloadBlockEntities() {
     }

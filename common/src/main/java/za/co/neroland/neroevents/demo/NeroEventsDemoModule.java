@@ -23,6 +23,8 @@ import za.co.neroland.neroevents.NeroEventsCommon;
 import za.co.neroland.neroevents.console.ConsoleBlocks;
 import za.co.neroland.neroevents.console.EventConsoleBlock;
 import za.co.neroland.neroevents.event.persist.EventEngineState;
+import za.co.neroland.neroevents.holdout.DistressBeaconBlock;
+import za.co.neroland.neroevents.holdout.DistressBeaconBlockEntity;
 import za.co.neroland.neroevents.payload.registry.CorePayloadBlocks;
 import za.co.neroland.neroevents.payload.debris.DebrisEntity;
 import za.co.neroland.neroevents.payload.debris.WreckLayout;
@@ -33,6 +35,8 @@ import za.co.neroland.neroevents.payload.meteor.CraterPocketBlockEntity;
 import za.co.neroland.neroevents.payload.meteor.MeteorEntity;
 import za.co.neroland.neroevents.payload.supply.SupplyPodEntity;
 import za.co.neroland.neroevents.protect.ExclusionZones.ExclusionZone;
+import za.co.neroland.neroevents.scavenger.ScavengerEntity;
+import za.co.neroland.neroevents.scavenger.ScavengerRole;
 import za.co.neroland.neroevents.war.WarBeaconBlockEntity;
 import za.co.neroland.neroevents.war.WarBlocks;
 
@@ -42,8 +46,8 @@ import za.co.neroland.neroevents.war.WarBlocks;
 // may start later never lands on an exhibit.
 public final class NeroEventsDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(38, 27);
-    private static final int GUIDE_LINES = 5;
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(38, 40);
+    private static final int GUIDE_LINES = 6;
     private static final String ZONE = "nero_mods_demo";
     // The two made-up sides of the war stop, as 0xRRGGBB.
     private static final int SIDE_A_COLOUR = 0x2FD6C3;
@@ -97,6 +101,8 @@ public final class NeroEventsDemoModule implements DemoModule {
         supply(ctx);
         war(ctx);
         console(ctx);
+        scavengers(ctx);
+        beacon(ctx);
     }
 
     private static void keepEventsOff(DemoBuildContext ctx) {
@@ -211,6 +217,34 @@ public final class NeroEventsDemoModule implements DemoModule {
         ctx.set(ctx.at(34, 1, 21), ConsoleBlocks.EVENT_CONSOLE.get().defaultBlockState()
                 .setValue(EventConsoleBlock.FACING, Direction.NORTH));
         sign(ctx, "console", 34, 5, 21);
+    }
+
+    // The three jobs of a scavenger crew in front of an emptied wreck. None of them has a mind of its own.
+    private static void scavengers(DemoBuildContext ctx) {
+        floor(ctx, 2, 28, 18, 38, Blocks.COBBLED_DEEPSLATE.defaultBlockState(),
+                CorePayloadBlocks.SCORCHED_PANEL.get().defaultBlockState());
+        wreck(ctx, "wreck_pod_shell", ctx.at(8, 1, 32));
+        ScavengerRole[] roles = ScavengerRole.values();
+        for (int i = 0; i < roles.length; i++) {
+            spawn(ctx, ScavengerEntity.display(ctx.level(), roles[i], at(ctx, 6 + 4 * i), ctx.origin().getY() + 1,
+                    atZ(ctx, 30), 180.0F));
+        }
+        sign(ctx, "scavengers", 10, 6, 31);
+    }
+
+    // Two lit distress beacons that belong to no event: a whole one and one that is close to falling.
+    private static void beacon(DemoBuildContext ctx) {
+        floor(ctx, 21, 28, 35, 38, Blocks.DEEPSLATE_TILES.defaultBlockState(),
+                CorePayloadBlocks.HULL_PLATING.get().defaultBlockState());
+        for (int i = 0; i < 2; i++) {
+            BlockPos pos = ctx.at(25 + 6 * i, 1, 33);
+            ctx.set(pos, CorePayloadBlocks.DISTRESS_BEACON.get().defaultBlockState()
+                    .setValue(DistressBeaconBlock.ACTIVE, true));
+            if (ctx.level().getBlockEntity(pos) instanceof DistressBeaconBlockEntity shown) {
+                shown.show(i == 0 ? 100 : 20, 100);
+            }
+        }
+        sign(ctx, "beacon", 28, 5, 33);
     }
 
     private static void floor(DemoBuildContext ctx, int x0, int z0, int x1, int z1, BlockState inside,

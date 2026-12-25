@@ -26,7 +26,7 @@ import za.co.neroland.neroevents.reward.RewardEvents;
  *
  * <ul>
  *   <li><b>Sections</b> ({@link EventsLinkSnapshots}): {@code schedule}, {@code events}, {@code active},
- *       {@code upcoming}, {@code history}, {@code me}, {@code wiki}. Everything but {@code me} is the same for every
+ *       {@code upcoming}, {@code history}, {@code chains}, {@code me}, {@code wiki}. Everything but {@code me} is the same for every
  *       player; {@code me} holds the requester's own data only.</li>
  *   <li><b>Actions</b> ({@link EventsLinkActions}): {@code vote}, {@code claim_rewards}, {@code remind}. Each has
  *       its own switch, rate limit and duplicate protection; none moves the world.</li>
@@ -45,17 +45,18 @@ import za.co.neroland.neroevents.reward.RewardEvents;
 public final class EventsLinkModule {
 
     public static final String MODULE_ID = NeroEventsCommon.MOD_ID;
-    public static final int SCHEMA_VERSION = 1;
+    public static final int SCHEMA_VERSION = 2;
 
     public static final String SECTION_SCHEDULE = "schedule";
     public static final String SECTION_EVENTS = "events";
     public static final String SECTION_ACTIVE = "active";
     public static final String SECTION_UPCOMING = "upcoming";
     public static final String SECTION_HISTORY = "history";
+    public static final String SECTION_CHAINS = "chains";
     public static final String SECTION_ME = "me";
     public static final String SECTION_WIKI = "wiki";
     public static final List<String> SECTIONS = List.of(SECTION_SCHEDULE, SECTION_EVENTS, SECTION_ACTIVE,
-            SECTION_UPCOMING, SECTION_HISTORY, SECTION_ME, SECTION_WIKI);
+            SECTION_UPCOMING, SECTION_HISTORY, SECTION_CHAINS, SECTION_ME, SECTION_WIKI);
 
     public static final String ACTION_VOTE = "vote";
     public static final String ACTION_CLAIM = "claim_rewards";

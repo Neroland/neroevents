@@ -128,7 +128,7 @@ class GalleryDemoDataTest {
                 }
                 for (HudEntry e : hud.entries()) {
                     assertTrue(keys.contains(e.titleKey()), e.titleKey());
-                    assertTrue(e.key() >= GalleryDemoData.K_MARKET && e.key() <= GalleryDemoData.K_WAR);
+                    assertTrue(e.key() >= GalleryDemoData.K_MARKET && e.key() <= GalleryDemoData.K_BEACON);
                 }
                 List<EventRow> rows = new ArrayList<>(console.live());
                 rows.addAll(console.soon());
@@ -138,7 +138,8 @@ class GalleryDemoDataTest {
                             || keys.contains(r.whatToDoKey()), r.titleKey() + " has no what-to-do line");
                     assertTrue(keys.contains(r.whatToDoKey()), r.whatToDoKey());
                     if (r.located()) {
-                        assertEquals(GalleryStations.BOSS.centre().at(ORIGIN), r.location());
+                        assertEquals((r.key() == GalleryDemoData.K_BEACON ? GalleryStations.DISTRESS_BEACON
+                                : GalleryStations.BOSS).centre().at(ORIGIN), r.location());
                     }
                 }
                 for (HistoryRow h : console.past()) {
@@ -146,6 +147,14 @@ class GalleryDemoDataTest {
                 }
                 for (LedgerRow l : console.ledger()) {
                     assertTrue(keys.contains(l.titleKey()), l.titleKey());
+                }
+                assertTrue(hud.stories().size() <= 1, "a server runs one story at a time");
+                for (ConsolePayloads.StoryRow story : console.stories()) {
+                    for (String key : List.of(story.titleKey(), story.chapterKey(), story.introKey(),
+                            story.summaryKey())) {
+                        assertTrue(keys.contains(key), key);
+                    }
+                    assertEquals(story.chapter() - 1, story.scores().size(), "one score per finished chapter");
                 }
                 assertTrue(keys.contains(console.messageKey()), console.messageKey());
             }

@@ -14,6 +14,7 @@ import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 
 import za.co.neroland.neroevents.NeroEventsCommon;
+import za.co.neroland.neroevents.holdout.DistressBeaconBlock;
 import za.co.neroland.neroevents.payload.debris.SalvageCrateBlock;
 import za.co.neroland.neroevents.payload.debris.WreckPaletteBlocks;
 import za.co.neroland.neroevents.payload.meteor.CraterPocketBlock;
@@ -97,6 +98,16 @@ public final class CorePayloadBlocks {
                     .strength(2.5F, 6.0F).noOcclusion().noLootTable().sound(BlockSoundSets.METAL)));
                     //?} else {
                     /*.strength(2.5F, 6.0F).noOcclusion().noLootTable().sound(SoundType.METAL)));
+                    *///?}
+
+    /** The beacon of a holdout; as an item it is a decoration. */
+    public static final RegistryEntry<Block> DISTRESS_BEACON = BLOCKS.register("distress_beacon",
+            key -> new DistressBeaconBlock(BlockBehaviour.Properties.of().setId(key).mapColor(MapColor.METAL)
+                    .lightLevel(state -> state.getValue(DistressBeaconBlock.ACTIVE) ? 9 : 0)
+                    //? if >=26.4 {
+                    .strength(3.0F, 1200.0F).noOcclusion().sound(BlockSoundSets.METAL)));
+                    //?} else {
+                    /*.strength(3.0F, 1200.0F).noOcclusion().sound(SoundType.METAL)));
                     *///?}
 
     private CorePayloadBlocks() {

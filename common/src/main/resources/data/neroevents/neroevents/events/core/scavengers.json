@@ -1,0 +1,39 @@
+{
+  "type": "neroevents:scavengers",
+  "category": "raid",
+  "severity": "COMBAT",
+  "display": {
+    "title": "event.neroevents.core.scavengers.title",
+    "what_to_do": "event.neroevents.core.scavengers.what_to_do",
+    "announce": "event.neroevents.core.scavengers.announce"
+  },
+  "weight": 0,
+  "cooldown_ticks": 0,
+  "announce_ticks": 400,
+  "duration_ticks": 12000,
+  "location_public": true,
+  "bounds": {
+    "kind": "radius",
+    "radius": 48
+  },
+  "payload": {
+    "mode": "raid",
+    "waves": 3,
+    "base_count": 4,
+    "per_player": 2,
+    "max_alive": 24
+  },
+  "rewards": {
+    "budget": 300,
+    "lines": [
+      {
+        "kind": "currency",
+        "amount": 150
+      },
+      {
+        "kind": "xp",
+        "amount": 150
+      }
+    ]
+  }
+}

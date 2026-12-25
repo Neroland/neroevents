@@ -25,6 +25,7 @@ import za.co.neroland.neroevents.client.HistorySentences;
 import za.co.neroland.neroevents.client.widget.ConfirmPanel;
 import za.co.neroland.neroevents.client.widget.EventButton;
 import za.co.neroland.neroevents.client.widget.Hull;
+import za.co.neroland.neroevents.client.widget.StoryDots;
 import za.co.neroland.neroevents.client.widget.TabBar;
 import za.co.neroland.neroevents.client.widget.WidgetText;
 import za.co.neroland.neroevents.console.ConsoleIntents;
@@ -36,13 +37,15 @@ import za.co.neroland.neroevents.console.ConsolePayloads.ConsoleVote;
 import za.co.neroland.neroevents.console.ConsolePayloads.EventRow;
 import za.co.neroland.neroevents.console.ConsolePayloads.HistoryRow;
 import za.co.neroland.neroevents.console.ConsolePayloads.LedgerRow;
+import za.co.neroland.neroevents.console.ConsolePayloads.StoryRow;
 import za.co.neroland.neroevents.console.EventConsoleMenu;
 import za.co.neroland.neroevents.event.ConsentMode;
 import za.co.neroland.neroevents.event.Severity;
+import za.co.neroland.neroevents.event.chain.ChainMachine;
 
 /**
- * The Event Console: "What's happening on this server", with five tabs — Live (running now and what to do),
- * Soon (coming up, with big YES / NO buttons while a vote is open), Past (plain sentences), Mine (what you earned
+ * The Event Console: "What's happening on this server", with six tabs — Live (running now and what to do),
+ * Soon (coming up, with big YES / NO buttons while a vote is open), Stories (events that lead to one another), Past (plain sentences), Mine (what you earned
  * and the CLAIM button) and Privacy (what is kept about you, with Export / Opt out / Erase). Everything comes
  * from the server's snapshot; every disabled control says why; nothing shows an id, a UUID, a player name or a
  * coordinate of a non-public event. CLIENT-ONLY.
@@ -51,10 +54,11 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
 
     public static final int LIVE = 0;
     public static final int SOON = 1;
-    public static final int PAST = 2;
-    public static final int MINE = 3;
-    public static final int PRIVACY = 4;
-    private static final String[] TAB_NAMES = {"live", "soon", "past", "mine", "privacy"};
+    public static final int STORIES = 2;
+    public static final int PAST = 3;
+    public static final int MINE = 4;
+    public static final int PRIVACY = 5;
+    private static final String[] TAB_NAMES = {"live", "soon", "stories", "past", "mine", "privacy"};
     private static final int VOTE_SLOTS = 3;
     private static final int ROW_SLOTS = 5;
 
@@ -481,6 +485,10 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
                 size = snap.soon().size();
                 visible = 1;
             }
+            case STORIES -> {
+                size = snap.stories().size();
+                visible = ConsoleLayout.STORY_ROWS;
+            }
             case PAST -> {
                 size = snap.past().size();
                 visible = ConsoleLayout.SENTENCE_ROWS;
@@ -511,6 +519,7 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
         switch (tab) {
             case LIVE -> drawRows(g, snap, true);
             case SOON -> drawRows(g, snap, false);
+            case STORIES -> drawStories(g, snap);
             case PAST -> drawPast(g, snap);
             case MINE -> drawMine(g, snap);
             default -> drawPrivacy(g, snap);
@@ -606,6 +615,75 @@ public class EventConsoleScreen extends EventScreen<EventConsoleMenu> {
         int dx = row.location().getX() - player.blockPosition().getX();
         int dz = row.location().getZ() - player.blockPosition().getZ();
         return ConsoleText.bearing(dx, dz);
+    }
+
+    private void drawStories(GuiGraphicsExtractor g, ConsoleSnapshot snap) {
+        List<StoryRow> rows = snap.stories();
+        if (rows.isEmpty()) {
+            centred(g, Component.translatable("console.neroevents.stories.empty"));
+            return;
+        }
+        int first = Math.max(0, Math.min(scroll[STORIES], Math.max(0, rows.size() - ConsoleLayout.STORY_ROWS)));
+        for (int i = 0; i < ConsoleLayout.STORY_ROWS && first + i < rows.size(); i++) {
+            drawStory(g, rows.get(first + i), top() + ConsoleLayout.story(i).y0());
+        }
+    }
+
+    private void drawStory(GuiGraphicsExtractor g, StoryRow story, int y) {
+        int x = left();
+        int tx = x + ConsoleLayout.TEXT_X;
+        int h = ConsoleLayout.STORY_H;
+        g.fill(x + PAD, y + h - 1, x + ConsoleLayout.PANEL_W - PAD, y + h, EventColours.EDGE);
+        g.fill(x + ConsoleLayout.BAND_X0, y + 1, x + ConsoleLayout.BAND_X1, y + h - 2,
+                EventColours.opaque(EventColours.EVENT_MAGENTA));
+        Hull.glyph(g, x + ConsoleLayout.GLYPH_X, y + ConsoleLayout.GLYPH_DY,
+                story.running() ? EventColours.GLYPH_INFO : EventColours.GLYPH_CLOCK, EventColours.EVENT_MAGENTA_BRIGHT);
+
+        Component title = ConsoleText.titleLine(story.titleKey(), story.dimension());
+        WidgetText.drawFitted(g, font, title, tx, y + ConsoleLayout.LINE1_DY, ConsoleLayout.TITLE_W,
+                EventColours.TITLE);
+        explain(g, tx, y + ConsoleLayout.LINE1_DY, ConsoleLayout.TITLE_W, 9, Component.translatable(story.summaryKey()));
+        Component clock = story.running() ? Component.translatable("console.neroevents.stories.running")
+                : Component.translatable("console.neroevents.clock.in",
+                        ConsoleText.clock(Math.max(0L, (long) story.ticksLeft() - snapshotAge)));
+        WidgetText.drawRight(g, font, clock, x + ConsoleLayout.RIGHT_X1, y + ConsoleLayout.LINE1_DY,
+                ConsoleLayout.RIGHT_X1 - ConsoleLayout.RIGHT_X0, EventColours.SUBTLE);
+
+        Component name = Component.translatable(story.chapterKey());
+        Component chapter;
+        if (story.ending()) {
+            chapter = Component.translatable("console.neroevents.stories.ending", name);
+        } else if (story.running()) {
+            chapter = Component.translatable("console.neroevents.stories.chapter", story.chapter(), name);
+        } else {
+            chapter = Component.translatable("console.neroevents.stories.next", name);
+        }
+        WidgetText.drawFitted(g, font, chapter, tx, y + ConsoleLayout.LINE2_DY, ConsoleLayout.TEXT2_W,
+                EventColours.TITLE);
+        Component intro = Component.translatable(story.introKey().isEmpty() ? story.summaryKey() : story.introKey());
+        int need = WidgetText.drawWrapped(g, font, intro, tx, y + ConsoleLayout.STORY_INTRO_DY, ConsoleLayout.TEXT2_W,
+                ConsoleLayout.TEXT_LINE, 2, EventColours.SUBTLE);
+        if (need > 2) {
+            explain(g, tx, y + ConsoleLayout.STORY_INTRO_DY, ConsoleLayout.TEXT2_W, 2 * ConsoleLayout.TEXT_LINE, intro);
+        }
+
+        int dotsY = y + ConsoleLayout.STORY_DOTS_DY;
+        StoryDots.draw(g, story, tx, dotsY);
+        int after = tx + StoryDots.width(story) + 8;
+        int right = x + ConsoleLayout.RIGHT_X1;
+        if (story.destructive()) {
+            Component land = Component.translatable("console.neroevents.stories.destructive");
+            int w = Math.min(font.width(land), (right - after) / 2);
+            WidgetText.drawRight(g, font, land, right, dotsY, w, EventColours.opaque(EventColours.SEV_HAZARD));
+            right -= w + 6;
+        }
+        if (!story.scores().isEmpty()) {
+            ChainMachine.Band band = ChainMachine.band(story.scores().get(story.scores().size() - 1));
+            Component score = Component.translatable("console.neroevents.stories.score", Component.translatable(
+                    "console.neroevents.stories.score." + band.name().toLowerCase(java.util.Locale.ROOT)));
+            WidgetText.drawFitted(g, font, score, after, dotsY, right - after,
+                    EventColours.opaque(EventColours.band(band)));
+        }
     }
 
     private void drawPast(GuiGraphicsExtractor g, ConsoleSnapshot snap) {

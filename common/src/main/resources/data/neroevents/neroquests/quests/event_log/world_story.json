@@ -1,0 +1,21 @@
+{
+  "title": "quest.neroevents.event_log.world_story.title",
+  "description": "quest.neroevents.event_log.world_story.desc",
+  "icon": "minecraft:writable_book",
+  "prerequisites": [],
+  "objectives": [
+    {
+      "type": "neroquests:custom_event",
+      "channel": "neroevents:chain_resolved",
+      "direction": "rising",
+      "audience": "world"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 200
+    }
+  ],
+  "scope": "server"
+}

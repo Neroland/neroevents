@@ -30,6 +30,9 @@ public final class ConsolePayloads {
     public static final int MAX_ROWS = 16;
     public static final int MAX_HISTORY = 20;
     public static final int MAX_LEDGER = 20;
+    /** Stories sent per console snapshot or HUD state, and finished chapters per story. */
+    public static final int MAX_STORIES = 4;
+    public static final int MAX_CHAPTERS = 16;
     /** Most HUD entries in one state packet. */
     public static final int MAX_HUD = 3;
     /** Longest translation key or short text accepted on the wire. */
@@ -199,7 +202,7 @@ public final class ConsolePayloads {
      */
     public record HudEntry(int key, byte severity, String titleKey, String definitionTodoKey, String todoKey,
             Identifier dimension, byte phase, int ticksLeft, int phaseAge, boolean votingOpen, int yes, int no,
-            int progressDone, int progressTotal, int remaining, String objective, boolean marker,
+            int progressDone, int progressTotal, int remaining, int beaconPercent, String objective, boolean marker,
             BlockPos markerPos) {
 
         static void write(FriendlyByteBuf buf, HudEntry e) {
@@ -218,6 +221,7 @@ public final class ConsolePayloads {
             buf.writeVarInt(Math.max(0, e.progressDone));
             buf.writeVarInt(Math.max(0, e.progressTotal));
             buf.writeVarInt(Math.max(-1, e.remaining) + 1);
+            buf.writeVarInt(Math.max(-1, e.beaconPercent) + 1);
             writeText(buf, e.objective);
             buf.writeBoolean(e.marker);
             if (e.marker) {
@@ -241,11 +245,72 @@ public final class ConsolePayloads {
             int done = buf.readVarInt();
             int total = buf.readVarInt();
             int remaining = buf.readVarInt() - 1;
+            int beaconPercent = buf.readVarInt() - 1;
             String objective = buf.readUtf(MAX_STRING);
             boolean marker = buf.readBoolean();
             BlockPos pos = marker ? buf.readBlockPos() : BlockPos.ZERO;
             return new HudEntry(key, severity, title, definitionTodo, todo, dimension, phase, ticksLeft, phaseAge,
-                    votingOpen, yes, no, done, total, remaining, objective, marker, pos);
+                    votingOpen, yes, no, done, total, remaining, beaconPercent, objective, marker, pos);
+        }
+    }
+
+    /**
+     * One running story, for the console's Stories tab and the HUD's story strip: world data only.
+     *
+     * @param key        an opaque key for this run
+     * @param titleKey   the story's title translation key
+     * @param chapterKey the chapter running now, or the next one during a pause
+     * @param introKey   the line that leads into that chapter, "" for none
+     * @param summaryKey what the story is about
+     * @param dimension  where it plays
+     * @param chapter    the chapter's number, from 1
+     * @param chapters   how many chapters there can still be in all
+     * @param scores     the finished chapters' scores, 0..100, in order
+     * @param ending     this chapter is an ending
+     * @param destructive a chapter of this story can change the land
+     * @param running    the chapter's event is announced or running; false during a pause
+     * @param ticksLeft  during a pause, until the next chapter is announced
+     */
+    public record StoryRow(int key, String titleKey, String chapterKey, String introKey, String summaryKey,
+            Identifier dimension, int chapter, int chapters, List<Integer> scores, boolean ending,
+            boolean destructive, boolean running, int ticksLeft) {
+
+        public StoryRow {
+            scores = List.copyOf(scores);
+        }
+
+        static void write(FriendlyByteBuf buf, StoryRow row) {
+            buf.writeInt(row.key);
+            writeText(buf, row.titleKey);
+            writeText(buf, row.chapterKey);
+            writeText(buf, row.introKey);
+            writeText(buf, row.summaryKey);
+            buf.writeIdentifier(row.dimension);
+            buf.writeVarInt(Math.max(0, row.chapter));
+            buf.writeVarInt(Math.max(0, row.chapters));
+            writeList(buf, row.scores, MAX_CHAPTERS, (b, score) -> b.writeByte(Math.max(0, Math.min(100, score))));
+            buf.writeBoolean(row.ending);
+            buf.writeBoolean(row.destructive);
+            buf.writeBoolean(row.running);
+            buf.writeVarInt(Math.max(0, row.ticksLeft));
+        }
+
+        static StoryRow read(FriendlyByteBuf buf) {
+            int key = buf.readInt();
+            String title = buf.readUtf(MAX_STRING);
+            String chapterKey = buf.readUtf(MAX_STRING);
+            String intro = buf.readUtf(MAX_STRING);
+            String summary = buf.readUtf(MAX_STRING);
+            Identifier dimension = buf.readIdentifier();
+            int chapter = buf.readVarInt();
+            int chapters = buf.readVarInt();
+            List<Integer> scores = readList(buf, MAX_CHAPTERS, b -> (int) b.readByte());
+            boolean ending = buf.readBoolean();
+            boolean destructive = buf.readBoolean();
+            boolean running = buf.readBoolean();
+            int ticksLeft = buf.readVarInt();
+            return new StoryRow(key, title, chapterKey, intro, summary, dimension, chapter, chapters, scores, ending,
+                    destructive, running, ticksLeft);
         }
     }
 
@@ -254,6 +319,7 @@ public final class ConsolePayloads {
     /**
      * Everything the console shows for one viewer, plus the answer to their last request.
      *
+     * @param stories         the stories running now
      * @param operator        the viewer may use the operator controls (display only; the server re-checks)
      * @param consent         {@code ConsentMode} ordinal in force
      * @param singlePlayer    an integrated world with one player (no vote strip)
@@ -269,8 +335,8 @@ public final class ConsolePayloads {
      * @param messageKey      footer message key, "" for none
      * @param messageArg      the message's one argument, "" for none (a number or a duration)
      */
-    public record ConsoleSnapshot(List<EventRow> live, List<EventRow> soon, List<HistoryRow> past,
-            boolean operator, byte consent, boolean singlePlayer, int waitingItems, long waitingXp,
+    public record ConsoleSnapshot(List<EventRow> live, List<EventRow> soon, List<StoryRow> stories,
+            List<HistoryRow> past, boolean operator, byte consent, boolean singlePlayer, int waitingItems, long waitingXp,
             boolean roomInInventory, boolean alreadyClaimed, boolean ledgerEnabled, boolean optedOut,
             int ledgerDays, int crateDays, List<LedgerRow> ledger, boolean ok, String messageKey,
             String messageArg) implements CustomPacketPayload {
@@ -283,6 +349,7 @@ public final class ConsolePayloads {
         public ConsoleSnapshot {
             live = List.copyOf(live);
             soon = List.copyOf(soon);
+            stories = List.copyOf(stories);
             past = List.copyOf(past);
             ledger = List.copyOf(ledger);
         }
@@ -290,6 +357,7 @@ public final class ConsolePayloads {
         private static void write(FriendlyByteBuf buf, ConsoleSnapshot s) {
             writeList(buf, s.live, MAX_ROWS, EventRow::write);
             writeList(buf, s.soon, MAX_ROWS, EventRow::write);
+            writeList(buf, s.stories, MAX_STORIES, StoryRow::write);
             writeList(buf, s.past, MAX_HISTORY, HistoryRow::write);
             buf.writeBoolean(s.operator);
             buf.writeByte(s.consent);
@@ -311,6 +379,7 @@ public final class ConsolePayloads {
         private static ConsoleSnapshot read(FriendlyByteBuf buf) {
             List<EventRow> live = readList(buf, MAX_ROWS, EventRow::read);
             List<EventRow> soon = readList(buf, MAX_ROWS, EventRow::read);
+            List<StoryRow> stories = readList(buf, MAX_STORIES, StoryRow::read);
             List<HistoryRow> past = readList(buf, MAX_HISTORY, HistoryRow::read);
             boolean operator = buf.readBoolean();
             byte consent = buf.readByte();
@@ -327,8 +396,8 @@ public final class ConsolePayloads {
             boolean ok = buf.readBoolean();
             String key = buf.readUtf(MAX_STRING);
             String arg = buf.readUtf(MAX_STRING);
-            return new ConsoleSnapshot(live, soon, past, operator, consent, singlePlayer, waitingItems, waitingXp,
-                    room, claimed, ledgerEnabled, optedOut, ledgerDays, crateDays, ledger, ok, key, arg);
+            return new ConsoleSnapshot(live, soon, stories, past, operator, consent, singlePlayer, waitingItems,
+                    waitingXp, room, claimed, ledgerEnabled, optedOut, ledgerDays, crateDays, ledger, ok, key, arg);
         }
 
         @Override
@@ -337,19 +406,24 @@ public final class ConsolePayloads {
         }
     }
 
-    /** What the HUD draws, re-sent every second while anything is announced or running. */
-    public record HudState(List<HudEntry> entries) implements CustomPacketPayload {
+    /** What the HUD draws, re-sent every second while anything is announced or running, or a story is. */
+    public record HudState(List<HudEntry> entries, List<StoryRow> stories) implements CustomPacketPayload {
 
         public static final CustomPacketPayload.Type<HudState> TYPE = typeOf("hud_state");
 
         public static final StreamCodec<FriendlyByteBuf, HudState> STREAM_CODEC = StreamCodec.of(
-                (buf, s) -> writeList(buf, s.entries, MAX_HUD, HudEntry::write),
-                buf -> new HudState(readList(buf, MAX_HUD, HudEntry::read)));
+                (buf, s) -> {
+                    writeList(buf, s.entries, MAX_HUD, HudEntry::write);
+                    writeList(buf, s.stories, MAX_STORIES, StoryRow::write);
+                },
+                buf -> new HudState(readList(buf, MAX_HUD, HudEntry::read),
+                        readList(buf, MAX_STORIES, StoryRow::read)));
 
-        public static final HudState EMPTY = new HudState(List.of());
+        public static final HudState EMPTY = new HudState(List.of(), List.of());
 
         public HudState {
             entries = List.copyOf(entries);
+            stories = List.copyOf(stories);
         }
 
         @Override

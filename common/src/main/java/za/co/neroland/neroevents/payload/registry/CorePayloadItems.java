@@ -10,6 +10,7 @@ import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 
 import za.co.neroland.neroevents.NeroEventsCommon;
 import za.co.neroland.neroevents.registry.ModCreativeTab;
+import za.co.neroland.neroevents.scavenger.ScavengerSpawnEggItem;
 
 /**
  * The Core-only payloads' items: the three salvage items and a tooltip-carrying {@link BlockItem} for every
@@ -37,6 +38,12 @@ public final class CorePayloadItems {
     public static final RegistryEntry<BlockItem> BENT_STRUT = blockItem("bent_strut", CorePayloadBlocks.BENT_STRUT);
     public static final RegistryEntry<BlockItem> SALVAGE_CRATE = blockItem("salvage_crate", CorePayloadBlocks.SALVAGE_CRATE);
 
+    public static final RegistryEntry<BlockItem> DISTRESS_BEACON =
+            blockItem("distress_beacon", CorePayloadBlocks.DISTRESS_BEACON);
+
+    public static final RegistryEntry<Item> SCAVENGER_SPAWN_EGG = ITEMS.register("scavenger_spawn_egg",
+            key -> new ScavengerSpawnEggItem(new Item.Properties().setId(key), CorePayloadEntities.SCAVENGER));
+
     private static RegistryEntry<Item> item(String name) {
         return ITEMS.register(name, key -> new TooltipItems.TooltipItem(new Item.Properties().setId(key),
                 "item." + NeroEventsCommon.MOD_ID + "." + name + ".tooltip"));
@@ -61,8 +68,10 @@ public final class CorePayloadItems {
         ModCreativeTab.add(SCORCHED_PANEL::get);
         ModCreativeTab.add(BENT_STRUT::get);
         ModCreativeTab.add(SALVAGE_CRATE::get);
+        ModCreativeTab.add(DISTRESS_BEACON::get);
         ModCreativeTab.add(SALVAGE_PLATING::get);
         ModCreativeTab.add(SALVAGE_CONDUIT::get);
         ModCreativeTab.add(SALVAGE_CORE_FRAGMENT::get);
+        ModCreativeTab.add(SCAVENGER_SPAWN_EGG::get);
     }
 }

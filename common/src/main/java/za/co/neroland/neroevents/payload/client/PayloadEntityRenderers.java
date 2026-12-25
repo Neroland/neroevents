@@ -25,5 +25,6 @@ public final class PayloadEntityRenderers {
         sink.register(CorePayloadEntities.SUPPLY_POD.get(), SupplyPodRenderer::new);
         sink.register(CorePayloadEntities.METEOR.get(), MeteorRenderer::new);
         sink.register(CorePayloadEntities.DEBRIS.get(), DebrisRenderer::new);
+        sink.register(CorePayloadEntities.SCAVENGER.get(), ScavengerRenderer::new);
     }
 }

@@ -47,7 +47,12 @@ public final class RecordingPayloadType implements PayloadType<RecordingPayloadT
     public Optional<BlockPos> target = Optional.empty();
 
     public RecordingPayloadType(String path) {
-        this.id = Identifier.fromNamespaceAndPath("neroevents_test", path);
+        this(Identifier.fromNamespaceAndPath("neroevents_test", path));
+    }
+
+    /** Stands in for a real payload type whose own config is not under test. */
+    public RecordingPayloadType(Identifier id) {
+        this.id = id;
     }
 
     @Override

@@ -1,0 +1,98 @@
+{
+  "display": {
+    "title": "story.neroevents.core.wreckfall.title",
+    "summary": "story.neroevents.core.wreckfall.summary"
+  },
+  "weight": 3,
+  "cooldown_ticks": 216000,
+  "chain_budget": 1650,
+  "conditions": {
+    "min_online": 1
+  },
+  "steps": [
+    {
+      "id": "crash",
+      "events": [
+        "neroevents:core/debris_crash"
+      ],
+      "title": "story.neroevents.core.wreckfall.crash.title",
+      "branches": [
+        {
+          "min_score": 20,
+          "next": "scavengers"
+        },
+        {
+          "next": "stripped"
+        }
+      ]
+    },
+    {
+      "id": "scavengers",
+      "events": [
+        "neroevents:creatures/pirate_raid",
+        "neroevents:core/scavengers"
+      ],
+      "title": "story.neroevents.core.wreckfall.scavengers.title",
+      "intro": "story.neroevents.core.wreckfall.scavengers.intro",
+      "interlude_ticks": 2400,
+      "branches": [
+        {
+          "min_score": 50,
+          "next": "beacon"
+        },
+        {
+          "next": "stripped"
+        }
+      ]
+    },
+    {
+      "id": "beacon",
+      "events": [
+        "neroevents:core/distress_beacon"
+      ],
+      "title": "story.neroevents.core.wreckfall.beacon.title",
+      "intro": "story.neroevents.core.wreckfall.beacon.intro",
+      "interlude_ticks": 1800,
+      "branches": [
+        {
+          "min_score": 80,
+          "next": "rescue"
+        },
+        {
+          "min_score": 50,
+          "next": "salvage"
+        },
+        {
+          "next": "stripped"
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "events": [
+        "neroevents:core/rescue_drop"
+      ],
+      "title": "story.neroevents.core.wreckfall.rescue.title",
+      "intro": "story.neroevents.core.wreckfall.rescue.intro",
+      "interlude_ticks": 1200
+    },
+    {
+      "id": "salvage",
+      "events": [
+        "neroevents:core/salvage_drop"
+      ],
+      "title": "story.neroevents.core.wreckfall.salvage.title",
+      "intro": "story.neroevents.core.wreckfall.salvage.intro",
+      "interlude_ticks": 1200
+    },
+    {
+      "id": "stripped",
+      "events": [
+        "neroevents:core/wreck_stripped"
+      ],
+      "title": "story.neroevents.core.wreckfall.stripped.title",
+      "intro": "story.neroevents.core.wreckfall.stripped.intro",
+      "interlude_ticks": 1200
+    }
+  ]
+}

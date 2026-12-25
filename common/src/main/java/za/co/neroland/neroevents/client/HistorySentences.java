@@ -44,7 +44,8 @@ public final class HistorySentences {
 
     /** Event types (payload type paths) that ship their own templates. */
     public static final Set<String> TYPES = Set.of("supply_drop", "meteor_shower", "debris_crash", "pirate_raid",
-            "alien_invasion", "boss", "faction_war", "market_shock", "solar_storm", "planetary_storm");
+            "alien_invasion", "boss", "faction_war", "market_shock", "solar_storm", "planetary_storm",
+            "scavengers", "holdout");
 
     private HistorySentences() {
     }

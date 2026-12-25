@@ -33,6 +33,7 @@ import za.co.neroland.neroevents.event.EventOutcome;
 import za.co.neroland.neroevents.event.EventPhase;
 import za.co.neroland.neroevents.event.EventSignal;
 import za.co.neroland.neroevents.event.EventView;
+import za.co.neroland.neroevents.event.chain.ChainView;
 import za.co.neroland.neroevents.history.HistoryEntry;
 import za.co.neroland.neroevents.reward.CrateEntry;
 import za.co.neroland.neroevents.reward.RewardEvents;
@@ -106,7 +107,7 @@ class EventsLinkTest {
 
         JsonObject events = EventsLinkJson.events(all, ConsentMode.VOTE, CLOCK);
         assertNoPlayer(events.toString());
-        assertEquals(1, events.get("schema_version").getAsInt());
+        assertEquals(2, events.get("schema_version").getAsInt());
         assertEquals(2, events.getAsJsonArray("active").size());
         assertEquals(1, events.getAsJsonArray("upcoming").size());
 
@@ -127,6 +128,46 @@ class EventsLinkTest {
         assertNoPlayer(history.toString());
         assertEquals(EventsLinkJson.HISTORY_MAX, history.get("limit").getAsInt());
         assertFalse(history.toString().contains("\"x\""), "history never carries a location");
+    }
+
+    @Test
+    void chainsShowTheChapterAndNeverAPlaceOrAPlayer() {
+        UUID running = UUID.randomUUID();
+        UUID raid = UUID.randomUUID();
+        List<ChainView> stories = List.of(
+                story(3, 4, List.of(88, 30), running, 0L),
+                story(2, 4, List.of(55), raid, 0L),
+                story(2, 3, List.of(55), null, 1000L));
+        JsonObject json = EventsLinkJson.chains(stories, id -> id.equals(running)
+                ? new EventsLinkJson.Stage(64, 0, 0, 5) : new EventsLinkJson.Stage(-1, 1, 3, 4), CLOCK);
+        assertNoPlayer(json.toString());
+        assertFalse(json.toString().contains("\"x\"") || json.toString().contains("location"), "no position");
+        assertEquals(3, json.getAsJsonArray("stories").size());
+
+        JsonObject first = json.getAsJsonArray("stories").get(0).getAsJsonObject();
+        assertEquals("RUNNING", first.get("state").getAsString());
+        assertEquals(3, first.getAsJsonObject("chapter").get("number").getAsInt());
+        assertEquals(64, first.getAsJsonObject("beacon").get("healthPercent").getAsInt());
+        assertEquals("GOOD", first.getAsJsonArray("finished").get(0).getAsJsonObject().get("band").getAsString());
+        assertEquals("POOR", first.getAsJsonArray("finished").get(1).getAsJsonObject().get("band").getAsString());
+        assertFalse(first.has("nextAt"));
+
+        JsonObject second = json.getAsJsonArray("stories").get(1).getAsJsonObject();
+        assertEquals(3, second.getAsJsonObject("raid").get("waves").getAsInt());
+        assertFalse(second.has("beacon"));
+
+        JsonObject paused = json.getAsJsonArray("stories").get(2).getAsJsonObject();
+        assertEquals("PAUSED", paused.get("state").getAsString());
+        assertEquals(CLOCK.toMs(1000L), paused.get("nextAt").getAsLong());
+        assertFalse(paused.has("instanceId"));
+    }
+
+    private static ChainView story(int chapter, int chapters, List<Integer> scores, UUID instance, long nextAt) {
+        UUID id = UUID.randomUUID();
+        return new ChainView(id, id.toString().substring(0, 8), DEF, "story.neroevents.core.wreckfall.title",
+                "story.neroevents.core.wreckfall.summary", "story.neroevents.core.wreckfall.beacon.title",
+                "story.neroevents.core.wreckfall.beacon.intro", chapter, chapters, scores, false, true, OVERWORLD,
+                instance, nextAt, 400L);
     }
 
     // --- me ---------------------------------------------------------------------------------------------

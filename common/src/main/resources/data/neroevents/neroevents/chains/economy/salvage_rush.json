@@ -1,0 +1,54 @@
+{
+  "display": {
+    "title": "story.neroevents.economy.salvage_rush.title",
+    "summary": "story.neroevents.economy.salvage_rush.summary"
+  },
+  "weight": 3,
+  "cooldown_ticks": 216000,
+  "chain_budget": 600,
+  "conditions": {
+    "dimensions": [
+      "minecraft:overworld"
+    ],
+    "allow_empty_dimension": true,
+    "requires_mods": [
+      "neroeconomy"
+    ]
+  },
+  "steps": [
+    {
+      "id": "crash",
+      "events": [
+        "neroevents:core/debris_crash"
+      ],
+      "title": "story.neroevents.economy.salvage_rush.crash.title",
+      "branches": [
+        {
+          "min_score": 20,
+          "next": "glut"
+        },
+        {
+          "next": "shortage"
+        }
+      ]
+    },
+    {
+      "id": "glut",
+      "events": [
+        "neroevents:economy/salvage_glut"
+      ],
+      "title": "story.neroevents.economy.salvage_rush.glut.title",
+      "intro": "story.neroevents.economy.salvage_rush.glut.intro",
+      "interlude_ticks": 2400
+    },
+    {
+      "id": "shortage",
+      "events": [
+        "neroevents:economy/salvage_shortage"
+      ],
+      "title": "story.neroevents.economy.salvage_rush.shortage.title",
+      "intro": "story.neroevents.economy.salvage_rush.shortage.intro",
+      "interlude_ticks": 2400
+    }
+  ]
+}

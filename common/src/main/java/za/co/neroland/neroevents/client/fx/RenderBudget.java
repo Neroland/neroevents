@@ -15,7 +15,7 @@ import java.util.Locale;
  */
 public final class RenderBudget {
 
-    /** What was drawn. */
+    /** What was drawn ({@code WAR_BEACON} counts Distress Beacons too). */
     public enum Kind {
         METEOR, POD, DEBRIS, WAR_BEACON
     }

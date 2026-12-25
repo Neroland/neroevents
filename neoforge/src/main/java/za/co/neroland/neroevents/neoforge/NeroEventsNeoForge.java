@@ -13,6 +13,7 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 //?}
 
+import za.co.neroland.nerolandcore.entity.EntityRegistrationSupport;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 
 import za.co.neroland.neroevents.NeroEventsCommon;
@@ -34,6 +35,7 @@ public final class NeroEventsNeoForge {
         // Common init created NeroEvents' deferred registers through Core's registration seam; this
         // attaches them to our mod event bus.
         RegistrationProvider.attach(modEventBus);
+        EntityRegistrationSupport.attach(modEventBus);
         NeoForgeEventNetwork.register(modEventBus);
         //? if >=1.20.5 {
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> tick(event.getServer()));

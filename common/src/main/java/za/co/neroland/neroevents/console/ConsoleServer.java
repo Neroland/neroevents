@@ -31,6 +31,7 @@ import za.co.neroland.neroevents.console.ConsolePayloads.HistoryRow;
 import za.co.neroland.neroevents.console.ConsolePayloads.HudEntry;
 import za.co.neroland.neroevents.console.ConsolePayloads.HudState;
 import za.co.neroland.neroevents.console.ConsolePayloads.LedgerRow;
+import za.co.neroland.neroevents.console.ConsolePayloads.StoryRow;
 import za.co.neroland.neroevents.creatures.WavePayloadBase;
 import za.co.neroland.neroevents.event.ConsentMode;
 import za.co.neroland.neroevents.event.EventBounds;
@@ -43,6 +44,7 @@ import za.co.neroland.neroevents.event.VoteTally;
 import za.co.neroland.neroevents.event.world.SinglePlayer;
 import za.co.neroland.neroevents.history.EventHistoryState;
 import za.co.neroland.neroevents.history.HistoryEntry;
+import za.co.neroland.neroevents.holdout.HoldoutPayload;
 import za.co.neroland.neroevents.network.EventNetwork;
 import za.co.neroland.neroevents.platform.Services;
 import za.co.neroland.neroevents.privacy.EventsPrivacyActions;
@@ -53,6 +55,7 @@ import za.co.neroland.neroevents.reward.RewardCrateState;
 import za.co.neroland.neroevents.reward.RewardCrates;
 import za.co.neroland.neroevents.reward.RewardLedgerEntry;
 import za.co.neroland.neroevents.reward.RewardLedgerState;
+import za.co.neroland.neroevents.scavenger.ScavengersPayload;
 import za.co.neroland.neroevents.telemetry.NeroEventsTelemetry;
 import za.co.neroland.neroevents.war.FactionWarPayload;
 
@@ -110,14 +113,15 @@ public final class ConsoleServer {
                 return;
             }
             List<EventInstance> shown = shownInstances(engine);
-            boolean idle = shown.isEmpty();
+            List<StoryRow> stories = ConsoleRows.stories(engine.stories());
+            boolean idle = shown.isEmpty() && stories.isEmpty();
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 // The creative gallery's demo HUD, for its owner only, and only while nothing real is shown.
                 Optional<HudState> demo = idle ? GalleryDemo.hudFor(player) : Optional.empty();
                 if (demo.isPresent()) {
                     Services.NETWORK.sendToPlayer(player, demo.get());
                 } else if (!idle || tick % IDLE_PUSH_TICKS == 0) {
-                    Services.NETWORK.sendToPlayer(player, hudFor(engine, shown, player, server));
+                    Services.NETWORK.sendToPlayer(player, hudFor(engine, shown, stories, player));
                 }
                 if (idle) {
                     GalleryDemo.noteIdle(player);
@@ -169,9 +173,9 @@ public final class ConsoleServer {
         return out;
     }
 
-    private static HudState hudFor(EventEngine engine, List<EventInstance> shown, ServerPlayer player,
-            MinecraftServer server) {
-        if (shown.isEmpty()) {
+    private static HudState hudFor(EventEngine engine, List<EventInstance> shown, List<StoryRow> stories,
+            ServerPlayer player) {
+        if (shown.isEmpty() && stories.isEmpty()) {
             return HudState.EMPTY;
         }
         long now = engine.now();
@@ -188,14 +192,24 @@ public final class ConsoleServer {
             EventBounds bounds = instance.definition().bounds();
             int radius = bounds.kind() == EventBounds.Kind.DIMENSION ? 0 : bounds.radius();
             entries.add(ConsoleRows.hud(view, Math.max(0L, now - instance.phaseSince()), remaining(instance),
-                    FactionWarPayload.objectiveText(instance.id()).orElse(""), pos, dimension, radius));
+                    beaconPercent(instance), FactionWarPayload.objectiveText(instance.id()).orElse(""), pos, dimension,
+                    radius));
         }
-        return new HudState(entries);
+        return new HudState(entries, stories);
     }
 
     /** Hostiles left in the current wave, or -1 for anything that is not a wave event. */
     private static int remaining(EventInstance instance) {
-        return instance.payloadState() instanceof WavePayloadBase.State waves ? waves.alive().size() : -1;
+        if (instance.payloadState() instanceof WavePayloadBase.State waves) {
+            return waves.alive().size();
+        }
+        return instance.payloadState() instanceof ScavengersPayload.State raid ? raid.squad().alive().size() : -1;
+    }
+
+    /** How much of its health a distress beacon has left, in percent, or -1 for an event without one. */
+    private static int beaconPercent(EventInstance instance) {
+        return instance.payloadState() instanceof HoldoutPayload.State beacon
+                ? ConsoleRows.percent(beacon.health(), beacon.maxHealth()) : -1;
     }
 
     private static int needed(EventEngine engine, MinecraftServer server) {
@@ -276,8 +290,8 @@ public final class ConsoleServer {
         }
 
         boolean single = SinglePlayer.is(server);
-        return new ConsoleSnapshot(liveRows, soonRows, past, isOperator(player), (byte) consent.ordinal(), single,
-                items, xp, player.getInventory().getFreeSlot() >= 0, menu.claimedHere(), cfg.rewardLedgerEnabled,
+        return new ConsoleSnapshot(liveRows, soonRows, ConsoleRows.stories(engine.stories()), past, isOperator(player),
+                (byte) consent.ordinal(), single, items, xp, player.getInventory().getFreeSlot() >= 0, menu.claimedHere(), cfg.rewardLedgerEnabled,
                 optedOut, cfg.ledgerDays(), cfg.crateDays(), ledger, ok, key, arg);
     }
 

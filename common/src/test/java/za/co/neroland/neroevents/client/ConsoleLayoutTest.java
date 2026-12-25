@@ -24,14 +24,14 @@ class ConsoleLayoutTest {
 
     @Test
     void tabsFitTheTopRowAndDoNotOverlap() {
-        Box last = ConsoleLayout.tab(4);
+        Box last = ConsoleLayout.tab(5);
         assertTrue(last.x1() <= ConsoleLayout.PANEL_W - 2, "the Privacy tab stays inside the panel");
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
             assertFalse(ConsoleLayout.tab(i).overlaps(ConsoleLayout.tab(i + 1)));
             assertEquals(ConsoleLayout.tab(i).x1(), ConsoleLayout.tab(i + 1).x0());
         }
         assertTrue(ConsoleLayout.tab(0).y1() <= ConsoleLayout.TITLE_Y, "tabs sit above the title row");
-        assertEquals(40, ConsoleLayout.TAB_W[4], "Privacy needs 40 px");
+        assertEquals(40, ConsoleLayout.TAB_W[5], "Privacy needs 40 px");
     }
 
     @Test
@@ -57,6 +57,10 @@ class ConsoleLayoutTest {
         for (int i = 0; i < ConsoleLayout.SENTENCE_ROWS; i++) {
             assertTrue(ConsoleLayout.sentence(i).within(FOOTERLESS), "sentence " + i);
         }
+        for (int i = 0; i < ConsoleLayout.STORY_ROWS; i++) {
+            assertTrue(ConsoleLayout.story(i).within(FOOTERLESS), "story " + i);
+        }
+        assertTrue(ConsoleLayout.STORY_DOTS_DY + 9 <= ConsoleLayout.STORY_H);
         assertTrue(ConsoleLayout.CLAIM.within(ConsoleLayout.WAITING), "CLAIM inside its box");
         assertTrue(ConsoleLayout.WAITING.within(FOOTERLESS));
         assertTrue(ConsoleLayout.LEDGER.within(FOOTERLESS));
