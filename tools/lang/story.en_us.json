@@ -63,7 +63,7 @@
   "event.neroevents.economy.salvage_shortage.announce": "Metal is about to run short on the market in about %2$s min. %3$s",
   "event.neroevents.economy.salvage_shortage.title": "Salvage Shortage",
   "event.neroevents.economy.salvage_shortage.what_to_do": "The wreck was lost and metal is scarce. Sell yours while the price is high.",
-  "event.neroevents.holdout.todo": "Defend the beacon and repair it — %s",
+  "event.neroevents.holdout.todo": "Defend and repair it — %s",
   "event.neroevents.scavengers.todo": "Drive off the scavengers — %s",
   "history.neroevents.holdout.cancelled": "A distress beacon on %1$s was shut down %2$s",
   "history.neroevents.holdout.failure": "A distress beacon on %1$s fell %2$s",

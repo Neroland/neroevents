@@ -89,12 +89,12 @@ public class DistressBeaconBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean isRandomlyTicking(BlockState state) {
+    public boolean isRandomlyTicking(BlockState state) {
         return state.getValue(ACTIVE);
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         // The engine restores its events when it is created, so without one nothing can be called over yet.
         if (state.getValue(ACTIVE) && EventEngine.current() != null
                 && level.getBlockEntity(pos) instanceof DistressBeaconBlockEntity beacon

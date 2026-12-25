@@ -155,7 +155,10 @@
     },
     {
       "slug": "scavengers",
-      "commands": [],
+      "commands": [
+        "/neroevents gallery storm off",
+        "wait 60"
+      ],
       "camera": [
         -8.5,
         203.2,
@@ -193,6 +196,12 @@
         0,
         201,
         -6
+      ],
+      "invoke": [
+        [
+          "selectTabForCapture",
+          2
+        ]
       ]
     }
   ]

@@ -3,6 +3,8 @@ package za.co.neroland.neroevents.holdout;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
+//? if <26.4
+/*import net.minecraft.core.HolderLookup;*/
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -96,7 +98,7 @@ public class DistressBeaconBlockEntity extends BlockEntity implements FieldRepai
     //? if >=26.4 {
     public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
     //?} else {
-    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    /*public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
     *///?}
         CompoundTag tag = new CompoundTag();
         tag.putInt(KEY_PERCENT, healthPercent);

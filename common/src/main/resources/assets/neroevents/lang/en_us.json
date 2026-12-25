@@ -426,7 +426,7 @@
   "event.neroevents.faction_war.title": "Faction War",
   "event.neroevents.faction_war.todo": "Hold the beacons for your faction — %s",
   "event.neroevents.faction_war.what_to_do": "Stand at a beacon with your faction to capture it and hold it.",
-  "event.neroevents.holdout.todo": "Defend the beacon and repair it — %s",
+  "event.neroevents.holdout.todo": "Defend and repair it — %s",
   "event.neroevents.ion_squall.announce": "An ion squall reaches %1$s in about %2$s min. Exposed machines will lose power.",
   "event.neroevents.ion_squall.title": "Ion Squall",
   "event.neroevents.ion_squall.what_to_do": "Get under a solid roof or into a pressurised room, and roof over your batteries. Glass roofs do not count.",
