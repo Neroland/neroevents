@@ -120,9 +120,9 @@ public final class HudSettings {
         }
     }
 
-    /** The six on/off switches, in screen order. */
+    /** The seven on/off switches, in screen order. */
     public enum Toggle {
-        COUNTDOWN, BANNER, OBJECTIVES, MARKER, IMPACT_FLASH, STORM_VIGNETTE;
+        COUNTDOWN, BANNER, OBJECTIVES, MARKER, IMPACT_FLASH, STORM_VIGNETTE, STORY;
 
         public String nameKey() {
             return "hud.neroevents.toggle." + name().toLowerCase(Locale.ROOT);

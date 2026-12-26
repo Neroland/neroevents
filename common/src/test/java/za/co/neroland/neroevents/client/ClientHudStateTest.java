@@ -27,8 +27,8 @@ class ClientHudStateTest {
 
     private static HudState state() {
         HudEntry entry = new HudEntry(1, (byte) 0, "t", "d", "o", Identifier.withDefaultNamespace("overworld"),
-                (byte) 2, 1200, 0, false, 0, 0, 0, 0, -1, "", false, BlockPos.ZERO);
-        return new HudState(List.of(entry));
+                (byte) 2, 1200, 0, false, 0, 0, 0, 0, -1, -1, "", false, BlockPos.ZERO);
+        return new HudState(List.of(entry), List.of());
     }
 
     private static void ticks(int n, boolean paused) {

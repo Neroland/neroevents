@@ -35,6 +35,12 @@ works. It is a random id and says nothing about any player.
 | `/neroevents zones add <name> <from> <to> <dimension>` | Operators | The same, in that dimension. |
 | `/neroevents zones remove <name>` | Operators | Removes a zone added by command (zones from the config file are edited there). |
 | `/neroevents zones exclusions` | Operators | Lists every exclusion zone; zones from the config file are marked *(config)*. |
+| `/neroevents chain list` | Operators | Lists every loaded [story](Stories.md) and whether the scheduler would pick it now, then the running ones. |
+| `/neroevents chain preview <chain>` | Operators | Shows a story's chapters, the events each may use, its branches and endings, and what stops it from being picked now. |
+| `/neroevents chain start <chain>` | Operators | Starts a story in your dimension. Not voted on; protection and the kill switches still apply. |
+| `/neroevents chain start <chain> <dimension>` | Operators | The same, in that dimension. |
+| `/neroevents chain start <chain> <dimension> <anchor>` | Operators | The same, at that position. |
+| `/neroevents chain stop <chain>` | Operators | Ends a running story and the chapter it is in. |
 | `/neroevents budget` | Operators | Today's (UTC) event reward budget: the daily allowance, what has been spent, what is left and how many events have paid out today. |
 | `/neroevents gallery` | Operators | Creative mode only, **in a test world**: builds the whole showcase north of you — every block and entity exhibit plus one station per event type showing it in action (a pod landing, a meteor striking a crater, debris crashing onto a wreck, a war beacon being captured, display-only raiders and a boss arena, four storm posts with a storm preview, a market board) and a demo HUD/console that cycles through every severity, for you only. Replaces the blocks in its footprint; removes loose dropped items within 64 blocks. Nothing it shows is a real event: nothing is paid, recorded or sent to another mod. The whole footprint is checked against the protection rules first; inside the spawn-protection radius or a claim it is refused and says which rule refused it, which is intended. See [the gallery](Gallery.md). |
 | `/neroevents gallery exhibits` | Operators | Only the static exhibit rows (blocks, pods, war beacon, hanging meteors and debris). |

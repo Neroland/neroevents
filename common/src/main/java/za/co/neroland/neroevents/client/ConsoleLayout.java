@@ -5,12 +5,12 @@ package za.co.neroland.neroevents.client;
  * layout is checked by a unit test (boxes inside the panel, rows that fit their region, buttons that do not
  * overlap) instead of by eye.
  *
- * <p>The console's header has one extra 14-px row: the 162-px title and the five tabs (the Privacy tab alone
+ * <p>The console's header has one extra 14-px row: the 162-px title and the six tabs (the Privacy tab alone
  * needs 40 px) cannot share one 300-px line, so the tabs sit on the top row and the title and subtitle move
  * down by {@link #HEADER_SHIFT}; every body rectangle keeps its position relative to the body.
  *
  * <pre>
- *  y   4  [Live][Soon][Past][Mine][Privacy]            tabs at x 150
+ *  y   4  [Live][Soon][Stories][Past][Mine][Privacy]   tabs at x 112
  *     20  What's happening on this server  (gear)     title
  *     31  subtitle
  *     44  body … (tab content)
@@ -63,11 +63,11 @@ public final class ConsoleLayout {
     public static final int BODY_Y = 30 + HEADER_SHIFT;
     public static final Box BODY = new Box(0, BODY_Y, PANEL_W, PANEL_H - FOOTER_H);
 
-    public static final int TABS_X = 150;
+    public static final int TABS_X = 112;
     public static final int TABS_Y = 4;
     public static final int TAB_H = 14;
-    /** Live, Soon, Past, Mine, Privacy: each wide enough for its word. */
-    public static final int[] TAB_W = {26, 28, 26, 26, 40};
+    /** Live, Soon, Stories, Past, Mine, Privacy: each wide enough for its word. */
+    public static final int[] TAB_W = {26, 28, 38, 26, 26, 40};
     public static final int GEAR_SIZE = 11;
     /** Gear sits right after the title; this is its y. */
     public static final int GEAR_Y = TITLE_Y - 2;
@@ -104,6 +104,15 @@ public final class ConsoleLayout {
     public static final Box YES = new Box(14, 0, 134, 14);
     public static final Box NO = new Box(166, 0, 286, 14);
     public static final int TALLY_DY = 15;
+
+    // --- Stories --------------------------------------------------------------------------------------------
+
+    public static final int STORY_H = 60;
+    public static final int STORY_ROWS = 3;
+    /** The two lines that lead into the chapter. */
+    public static final int STORY_INTRO_DY = 26;
+    /** The dots, one per chapter, and the last chapter's score beside them. */
+    public static final int STORY_DOTS_DY = 47;
 
     // --- Past -----------------------------------------------------------------------------------------------
 
@@ -153,7 +162,7 @@ public final class ConsoleLayout {
     public static final Box TOGGLES = new Box(144, 30, 292, 190);
     public static final int TOGGLE_H = 14;
     public static final int TOGGLE_GAP = 2;
-    public static final int TOGGLE_COUNT = 6;
+    public static final int TOGGLE_COUNT = 7;
     public static final int SCALE_Y = 30 + TOGGLE_COUNT * (TOGGLE_H + TOGGLE_GAP) + 4;
     public static final int SCALE_BUTTON_W = 48;
     public static final int RESET_Y = SCALE_Y + TOGGLE_H + 6;
@@ -178,6 +187,12 @@ public final class ConsoleLayout {
     public static Box row(int index) {
         int y = BODY_Y + index * ROW_H;
         return new Box(PAD, y, PANEL_W - PAD, y + ROW_H);
+    }
+
+    /** The {@code index}-th story. */
+    public static Box story(int index) {
+        int y = BODY_Y + index * STORY_H;
+        return new Box(PAD, y, PANEL_W - PAD, y + STORY_H);
     }
 
     /** The {@code index}-th Past sentence row. */

@@ -1,6 +1,7 @@
 package za.co.neroland.neroevents.client;
 
 import za.co.neroland.neroevents.event.Severity;
+import za.co.neroland.neroevents.event.chain.ChainMachine;
 
 /**
  * The NeroEvents palette in one place: the family metals and glass, the NeroEvents world colours, the five
@@ -107,6 +108,15 @@ public final class EventColours {
     public static final int HUD_BODY = (HUD_ALPHA << 24) | (INK & 0xFFFFFF);
 
     private EventColours() {
+    }
+
+    /** A finished chapter's colour: how well it went. */
+    public static int band(ChainMachine.Band band) {
+        return switch (band) {
+            case POOR -> SEV_COMBAT;
+            case FAIR -> SEV_REWARD;
+            case GOOD -> OK_TEXT & 0xFFFFFF;
+        };
     }
 
     /** The severity's colour, {@code 0xRRGGBB}; {@code null} is the neutral DONE grey. */

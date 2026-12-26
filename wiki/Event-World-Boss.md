@@ -9,9 +9,6 @@ A world boss lands in a space dimension. Team up and bring it down.
 | Can damage | Players in the fight. NeroEvents changes no blocks for it; the boss's own behaviour is NeroCreatures' |
 | Location | Public — the announcement, the console and the HUD say roughly where it is |
 
-> **This build:** the NeroCreatures integration is switched off, so the world boss does not appear
-> yet. It will in a later build.
-
 Needs at least two players online; it is never rolled in a single-player world.
 
 ## What to do

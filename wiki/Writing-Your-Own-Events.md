@@ -92,6 +92,44 @@ A file with a mistake never stops the server: the log names the file and the key
 field, an unknown type or a payload value outside its range skips the file; an out-of-range optional
 field falls back to its default with a warning.
 
+## Tell a story
+
+A **story** is a file in `data/<namespace>/neroevents/chains/<path>.json` that puts events in order. Each step names one
+or more events (the first that can run is used), and its branches say which step comes next, by how well the step went.
+
+```json
+{
+  "display": {
+    "title": "story.my_events.night_shift.title",
+    "summary": "story.my_events.night_shift.summary"
+  },
+  "weight": 3,
+  "cooldown_ticks": 144000,
+  "chain_budget": 700,
+  "steps": [
+    {
+      "id": "crash",
+      "events": ["neroevents:core/debris_crash"],
+      "title": "story.my_events.night_shift.crash.title",
+      "branches": [{ "min_score": 20, "next": "drop" }]
+    },
+    {
+      "id": "drop",
+      "events": ["my_events:night_drop"],
+      "title": "story.my_events.night_shift.drop.title",
+      "intro": "story.my_events.night_shift.drop.intro",
+      "interlude_ticks": 2400
+    }
+  ]
+}
+```
+
+A step scores 0 to 100: a success scores at least 60, a failure at most 20. Here a wreck nobody touched ends the story,
+and a salvaged one brings the drop two minutes later. Check it with `/neroevents chain preview my_events:night_shift` and
+run it with `/neroevents chain start my_events:night_shift`. An event with `"weight": 0` never comes up by itself, which
+is what you want for one that only makes sense inside a story. The full list of fields is in
+[EVENT-DEFINITIONS.md](https://github.com/Neroland/neroevents/blob/main/EVENT-DEFINITIONS.md#stories-chains-of-events).
+
 ## Limits that always apply
 
 Your events follow every rule the shipped ones do: the kill switches, the protection rules, the calm

@@ -1,0 +1,25 @@
+{
+  "title": "quest.neroevents.event_log.story_told.title",
+  "description": "quest.neroevents.event_log.story_told.desc",
+  "icon": "neroevents:distress_beacon",
+  "prerequisites": [
+    "neroevents:event_log/first_call"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neroevents:chain_finished"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 200
+    }
+  ],
+  "scope": "player"
+}

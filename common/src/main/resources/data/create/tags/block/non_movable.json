@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "neroevents:war_beacon",
-    "neroevents:salvage_crate"
+    "neroevents:salvage_crate",
+    "neroevents:distress_beacon"
   ]
 }

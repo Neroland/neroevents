@@ -19,12 +19,13 @@ import za.co.neroland.nerolandcore.data.SavedDataCompat;
 import za.co.neroland.nerolandcore.data.SavedDataRecovery;
 
 import za.co.neroland.neroevents.NeroEventsCommon;
+import za.co.neroland.neroevents.event.chain.ChainRecord;
 import za.co.neroland.neroevents.protect.ExclusionZones.ExclusionZone;
 
 /**
  * The event engine's saved data, {@code neroevents:engine} in the overworld: live instance records,
- * per-definition cooldowns, operator reweights, resolved counts, the scheduler clock and command-added
- * exclusion zones.
+ * per-definition cooldowns, operator reweights, resolved counts, the scheduler clock, command-added
+ * exclusion zones and the running stories.
  *
  * <p><b>World data only</b> — no player UUID anywhere (instance ids are random engine-minted UUIDs;
  * entity UUIDs sit inside payload state). It is therefore not a player-keyed store and has no store
@@ -48,8 +49,12 @@ public final class EventEngineState extends SavedData {
             Codec.LONG.optionalFieldOf("total_resolved", 0L).forGetter(s -> s.totalResolved),
             Codec.LONG.optionalFieldOf("last_fired_at", Long.MIN_VALUE).forGetter(s -> s.lastFiredAt),
             Codec.LONG.optionalFieldOf("next_roll_at", 0L).forGetter(s -> s.nextRollAt),
-            ExclusionZone.CODEC.listOf().optionalFieldOf("zones", List.of()).forGetter(s -> s.zones)
-    ).apply(inst, (schema, instances, cooldowns, reweights, resolved, total, lastFired, nextRoll, zones) -> {
+            ExclusionZone.CODEC.listOf().optionalFieldOf("zones", List.of()).forGetter(s -> s.zones),
+            ChainRecord.CODEC.listOf().optionalFieldOf("chains", List.of()).forGetter(s -> s.chains),
+            Codec.unboundedMap(Identifier.CODEC, Codec.LONG).optionalFieldOf("chain_cooldown_until", Map.of())
+                    .forGetter(s -> s.chainCooldownUntil)
+    ).apply(inst, (schema, instances, cooldowns, reweights, resolved, total, lastFired, nextRoll, zones, chains,
+            chainCooldowns) -> {
         EventEngineState state = new EventEngineState();
         state.instances.addAll(instances);
         state.cooldownUntil.putAll(cooldowns);
@@ -59,6 +64,8 @@ public final class EventEngineState extends SavedData {
         state.lastFiredAt = lastFired;
         state.nextRollAt = nextRoll;
         state.zones.addAll(zones);
+        state.chains.addAll(chains);
+        state.chainCooldownUntil.putAll(chainCooldowns);
         return state;
     }));
 
@@ -73,6 +80,8 @@ public final class EventEngineState extends SavedData {
     private long lastFiredAt = Long.MIN_VALUE;
     private long nextRollAt;
     private final List<ExclusionZone> zones = new ArrayList<>();
+    private final List<ChainRecord> chains = new ArrayList<>();
+    private final Map<Identifier, Long> chainCooldownUntil = new HashMap<>();
 
     public EventEngineState() {
     }
@@ -91,6 +100,29 @@ public final class EventEngineState extends SavedData {
     public void setInstances(List<InstanceRecord> records) {
         instances.clear();
         instances.addAll(records);
+        setDirty();
+    }
+
+    // --- stories --------------------------------------------------------------------------------
+
+    /** The running stories, oldest first. */
+    public List<ChainRecord> chains() {
+        return List.copyOf(chains);
+    }
+
+    public void setChains(List<ChainRecord> records) {
+        chains.clear();
+        chains.addAll(records);
+        setDirty();
+    }
+
+    /** Chain ids may equal event ids, so stories keep their own cooldowns. */
+    public long chainCooldownUntil(Identifier chain) {
+        return chainCooldownUntil.getOrDefault(chain, Long.MIN_VALUE);
+    }
+
+    public void setChainCooldownUntil(Identifier chain, long until) {
+        chainCooldownUntil.put(chain, until);
         setDirty();
     }
 

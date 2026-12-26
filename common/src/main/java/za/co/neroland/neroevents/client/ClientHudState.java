@@ -4,6 +4,7 @@ import java.util.List;
 
 import za.co.neroland.neroevents.console.ConsolePayloads.HudEntry;
 import za.co.neroland.neroevents.console.ConsolePayloads.HudState;
+import za.co.neroland.neroevents.console.ConsolePayloads.StoryRow;
 
 /**
  * The client's mirror of the last {@link HudState}: what the HUD draws, plus the local countdown between two
@@ -16,6 +17,7 @@ public final class ClientHudState {
     public static final int STALE_TICKS = 200;
 
     private static List<HudEntry> entries = List.of();
+    private static List<StoryRow> stories = List.of();
     private static long clientTicks;
     private static long receivedAt;
     private static String phaseSignature = "";
@@ -27,19 +29,23 @@ public final class ClientHudState {
     /** The packet handler (client thread). */
     public static synchronized void onState(HudState state) {
         entries = state.entries();
+        stories = state.stories();
         receivedAt = clientTicks;
-        String signature = signature(entries);
+        String signature = signature(state);
         if (!signature.equals(phaseSignature)) {
             phaseSignature = signature;
             dismissed = false; // the dismiss key hides the HUD only until the next phase change
         }
     }
 
-    /** Which events are shown in which phase: a change of it is "the next phase change". */
-    static String signature(List<HudEntry> list) {
+    /** Which events are shown in which phase, and which chapter each story is at: a change of it is "the next phase change". */
+    static String signature(HudState state) {
         StringBuilder out = new StringBuilder();
-        for (HudEntry entry : list) {
+        for (HudEntry entry : state.entries()) {
             out.append(entry.key()).append(':').append(entry.phase()).append(';');
+        }
+        for (StoryRow story : state.stories()) {
+            out.append('s').append(story.key()).append(':').append(story.chapter()).append(story.running()).append(';');
         }
         return out.toString();
     }
@@ -59,14 +65,20 @@ public final class ClientHudState {
             return;
         }
         clientTicks++;
-        if (!entries.isEmpty() && clientTicks - receivedAt > STALE_TICKS) {
+        if (clientTicks - receivedAt > STALE_TICKS) {
             entries = List.of();
+            stories = List.of();
         }
     }
 
     /** The entries to draw, most urgent first (empty while dismissed). */
     public static synchronized List<HudEntry> visible() {
         return dismissed ? List.of() : entries;
+    }
+
+    /** The stories to draw (empty while dismissed). */
+    public static synchronized List<StoryRow> visibleStories() {
+        return dismissed ? List.of() : stories;
     }
 
     /** Every entry regardless of the dismiss flag. */
@@ -81,7 +93,7 @@ public final class ClientHudState {
 
     /** The dismiss key: hide until the next phase change. */
     public static synchronized void dismiss() {
-        if (!entries.isEmpty()) {
+        if (!entries.isEmpty() || !stories.isEmpty()) {
             dismissed = true;
         }
     }
@@ -93,6 +105,7 @@ public final class ClientHudState {
     /** Forgets everything (disconnect). */
     public static synchronized void clear() {
         entries = List.of();
+        stories = List.of();
         phaseSignature = "";
         dismissed = false;
         receivedAt = clientTicks;

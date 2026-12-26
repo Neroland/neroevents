@@ -9,9 +9,6 @@ Space pirates and rogue machines land near where players are and attack in waves
 | Can damage | Players in the fight. **NeroEvents never breaks blocks for a raid**; raiders follow the server's normal mob rules (`mobGriefing`, claim mob protection) |
 | Location | Never shown — a raid target is never named, marked or sent to anyone's screen |
 
-> **This build:** the NeroCreatures integration is switched off, so pirate raids do not appear yet.
-> They will in a later build.
-
 ## What to do
 
 Fight off the raiders. Each wave is announced on your screen ("Wave 2 of 3 · 7 left"). Damage you deal

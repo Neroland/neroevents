@@ -226,12 +226,16 @@ public final class EventScheduler {
      */
     public static SchedulerSnapshot snapshot(WorldView world, long now, EngineSettings s, BandTable bands,
             Collection<EventDefinition> definitions, Collection<EventInstance> live, EventEngineState state) {
-        return snapshot(world, now, s, bands, definitions, live, state, Long.MAX_VALUE);
+        return snapshot(world, now, s, bands, definitions.stream().map(EventDefinition::conditions).toList(), live, 0,
+                state, Long.MAX_VALUE);
     }
 
-    /** As above, with today's remaining reward budget (value units) for the boss pre-check. */
+    /**
+     * As above, from the conditions of every event and story, with today's remaining reward budget (value units)
+     * for the boss pre-check. {@code heldSlots} is how many stories are between two chapters: each keeps one slot.
+     */
     public static SchedulerSnapshot snapshot(WorldView world, long now, EngineSettings s, BandTable bands,
-            Collection<EventDefinition> definitions, Collection<EventInstance> live, EventEngineState state,
+            List<EventConditions> referenced, Collection<EventInstance> live, int heldSlots, EventEngineState state,
             long remainingDailyBudget) {
         int online = world.onlinePlayers();
         PopulationBand band = bands.bandFor(online);
@@ -247,10 +251,10 @@ public final class EventScheduler {
         Set<Identifier> gates = new LinkedHashSet<>();
         Set<Identifier> tags = new LinkedHashSet<>();
         Set<String> mods = new LinkedHashSet<>();
-        for (EventDefinition def : definitions) {
-            def.conditions().requiresGate().ifPresent(gates::add);
-            def.conditions().dimensionTag().ifPresent(tags::add);
-            mods.addAll(def.conditions().requiresMods());
+        for (EventConditions conditions : referenced) {
+            conditions.requiresGate().ifPresent(gates::add);
+            conditions.dimensionTag().ifPresent(tags::add);
+            mods.addAll(conditions.requiresMods());
         }
         Map<Identifier, Integer> holders = new HashMap<>();
         for (Identifier gate : gates) {
@@ -274,7 +278,7 @@ public final class EventScheduler {
         }
         Map<EventCategory, Integer> byCategory = new EnumMap<>(EventCategory.class);
         Map<Identifier, Integer> bossPerDimension = new HashMap<>();
-        int active = 0;
+        int active = heldSlots;
         for (EventInstance instance : live) {
             if (!instance.phase().live()) {
                 continue;

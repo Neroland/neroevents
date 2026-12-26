@@ -1,6 +1,7 @@
 package za.co.neroland.neroevents.console;
 
 import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -11,10 +12,12 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.neroevents.console.ConsolePayloads.EventRow;
 import za.co.neroland.neroevents.console.ConsolePayloads.HudEntry;
+import za.co.neroland.neroevents.console.ConsolePayloads.StoryRow;
 import za.co.neroland.neroevents.event.EventCategory;
 import za.co.neroland.neroevents.event.EventPhase;
 import za.co.neroland.neroevents.event.EventView;
 import za.co.neroland.neroevents.event.Severity;
+import za.co.neroland.neroevents.event.chain.ChainView;
 
 /**
  * Turns the engine's public {@link EventView} into the console rows and HUD entries the client draws, and
@@ -137,11 +140,12 @@ public final class ConsoleRows {
      *
      * @param phaseAge     ticks since the view's current phase began
      * @param remaining    hostiles left in the current wave, -1 when not a wave event
+     * @param beaconPercent a distress beacon's health in percent, -1 when the event has none
      * @param objective    a ready objective line, "" for none
      * @param boundsRadius the definition's bounds radius (the marker shows only inside it)
      */
-    public static HudEntry hud(EventView view, long phaseAge, int remaining, String objective,
-            @Nullable BlockPos playerPos, @Nullable Identifier playerDimension, int boundsRadius) {
+    public static HudEntry hud(EventView view, long phaseAge, int remaining, int beaconPercent,
+            String objective, @Nullable BlockPos playerPos, @Nullable Identifier playerDimension, int boundsRadius) {
         BlockPos anchor = view.publicAnchor();
         boolean marker = view.phase() == EventPhase.ACTIVE && locationAllowed(view) && anchor != null
                 && view.dimension().equals(playerDimension) && withinBounds(anchor, playerPos, boundsRadius);
@@ -152,7 +156,24 @@ public final class ConsoleRows {
                 (byte) view.phase().ordinal(), clampInt(ticksLeft(view)), clampInt(phaseAge), view.votingOpen(),
                 view.yes(), view.no(),
                 Math.max(0, view.progressDone()), Math.max(0, view.progressTotal()), remaining,
-                objective == null ? "" : truncate(objective), marker, markerPos);
+                beaconPercent, objective == null ? "" : truncate(objective), marker, markerPos);
+    }
+
+    /** Health in percent, rounded up so a beacon that still stands never shows 0; -1 before it has any. */
+    public static int percent(int health, int maxHealth) {
+        return maxHealth <= 0 ? -1 : Math.max(0, Math.min(100, (health * 100 + maxHealth - 1) / maxHealth));
+    }
+
+    /** The row for one running story. */
+    public static StoryRow story(ChainView view) {
+        return new StoryRow(keyOf(view.id()), safe(view.titleKey()), safe(view.chapterKey()), safe(view.introKey()),
+                safe(view.summaryKey()), view.dimension(), view.chapter(), view.chapters(), view.scores(),
+                view.ending(), view.destructive(), view.instanceId() != null, clampInt(view.ticksToNext()));
+    }
+
+    /** Every running story, as many as a packet carries. */
+    public static List<StoryRow> stories(List<ChainView> views) {
+        return views.stream().limit(ConsolePayloads.MAX_STORIES).map(ConsoleRows::story).toList();
     }
 
     /** Whether a phase is one the console and HUD show (announced, voting or running). */

@@ -1,0 +1,47 @@
+{
+  "type": "neroevents:market_shock",
+  "category": "economy",
+  "severity": "INFO",
+  "display": {
+    "title": "event.neroevents.economy.salvage_shortage.title",
+    "what_to_do": "event.neroevents.economy.salvage_shortage.what_to_do",
+    "announce": "event.neroevents.economy.salvage_shortage.announce"
+  },
+  "weight": 0,
+  "cooldown_ticks": 0,
+  "announce_ticks": 400,
+  "duration_ticks": 54000,
+  "location_public": false,
+  "conditions": {
+    "dimensions": [
+      "minecraft:overworld"
+    ],
+    "allow_empty_dimension": true,
+    "requires_mods": [
+      "neroeconomy"
+    ]
+  },
+  "bounds": {
+    "kind": "dimension"
+  },
+  "payload": {
+    "shocks": [
+      {
+        "key": "#c:ingots/iron",
+        "multiplier": 1.8,
+        "minutes": 45,
+        "narrative": "event.neroevents.market_shock.shortage.iron"
+      },
+      {
+        "key": "nerolandcore:nero_alloy_ingot",
+        "multiplier": 2.0,
+        "minutes": 45,
+        "narrative": "event.neroevents.market_shock.shortage.nero_alloy"
+      }
+    ]
+  },
+  "rewards": {
+    "budget": 0,
+    "lines": []
+  }
+}

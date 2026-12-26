@@ -1,0 +1,52 @@
+{
+  "display": {
+    "title": "story.neroevents.creatures.cinder_trail.title",
+    "summary": "story.neroevents.creatures.cinder_trail.summary"
+  },
+  "weight": 3,
+  "cooldown_ticks": 216000,
+  "chain_budget": 1800,
+  "conditions": {
+    "min_online": 2,
+    "dimension_tag": "neroland:space/dimensions",
+    "requires_mods": [
+      "nerocreatures"
+    ]
+  },
+  "steps": [
+    {
+      "id": "raid",
+      "events": [
+        "neroevents:creatures/pirate_raid"
+      ],
+      "title": "story.neroevents.creatures.cinder_trail.raid.title",
+      "branches": [
+        {
+          "min_score": 60,
+          "next": "tyrant"
+        },
+        {
+          "next": "relief"
+        }
+      ]
+    },
+    {
+      "id": "tyrant",
+      "events": [
+        "neroevents:creatures/cinder_tyrant"
+      ],
+      "title": "story.neroevents.creatures.cinder_trail.tyrant.title",
+      "intro": "story.neroevents.creatures.cinder_trail.tyrant.intro",
+      "interlude_ticks": 3600
+    },
+    {
+      "id": "relief",
+      "events": [
+        "neroevents:core/salvage_drop"
+      ],
+      "title": "story.neroevents.creatures.cinder_trail.relief.title",
+      "intro": "story.neroevents.creatures.cinder_trail.relief.intro",
+      "interlude_ticks": 2400
+    }
+  ]
+}

@@ -44,6 +44,8 @@ import za.co.neroland.neroevents.storm.StormVariant;
 import za.co.neroland.neroevents.storm.client.StormClient;
 import za.co.neroland.neroevents.storm.client.StormParticle;
 import za.co.neroland.neroevents.war.WarBlocks;
+import za.co.neroland.neroevents.holdout.client.DistressBeaconRenderer;
+import za.co.neroland.neroevents.payload.registry.CorePayloadBlockEntities;
 import za.co.neroland.neroevents.war.client.WarBeaconRenderer;
 
 /**
@@ -211,6 +213,8 @@ public final class ForgeClientSetup {
             }
         });
         blockEntityRenderer(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
+        blockEntityRenderer(CorePayloadBlockEntities.DISTRESS_BEACON.get(),
+                ctx -> new DistressBeaconRenderer());
         blockEntityRenderer(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(), ctx -> new EventConsoleRenderer());
         screen(ConsoleBlocks.EVENT_CONSOLE_MENU.get(), EventConsoleScreen::new);
     }
@@ -295,6 +299,8 @@ public final class ForgeClientSetup {
             }
         });
         event.registerBlockEntityRenderer(WarBlocks.WAR_BEACON_BLOCK_ENTITY.get(), ctx -> new WarBeaconRenderer());
+        event.registerBlockEntityRenderer(CorePayloadBlockEntities.DISTRESS_BEACON.get(),
+                ctx -> new DistressBeaconRenderer());
         event.registerBlockEntityRenderer(ConsoleBlocks.EVENT_CONSOLE_BLOCK_ENTITY.get(),
                 ctx -> new EventConsoleRenderer());
     }

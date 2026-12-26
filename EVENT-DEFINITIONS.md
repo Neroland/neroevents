@@ -1,4 +1,4 @@
-# Event definitions
+# Event and story definitions
 
 Every NeroEvents event is a JSON file in a data pack. You can change the shipped events, switch them
 off or add your own without writing code. This page is the full reference: every field, its default,
@@ -282,6 +282,95 @@ A piece of wreckage crashes and leaves a small wreck with salvage crates. Mark i
       { "kind": "currency", "amount": 150 },
       { "kind": "xp", "amount": 100 },
       { "kind": "item", "item": "neroevents:salvage_core_fragment", "count": 2 }
+    ]
+  }
+}
+```
+
+### `neroevents:scavengers` (Neroland Core only)
+
+A crew of scavengers attacks in waves, or takes a wreck apart. The first crew must fit, or the event is skipped
+(`no_room`, or `peaceful` on Peaceful). A raid succeeds when enough of all who came were beaten; that share is also what a
+story scores. `strip` only ever removes blocks a debris crash recorded as its own wreck, never a crate that still holds
+loot.
+
+| Key | Range | Default | What it does |
+| --- | --- | --- | --- |
+| `mode` | `raid`, `strip` | `raid` | `raid` fights in waves; `strip` sends one crew to dismantle wrecks within 40 blocks. |
+| `waves` | 1..8 | `3` | How many waves (`strip` always has one). |
+| `base_count` | 1..24 | `4` | Scavengers per wave before players are counted. |
+| `per_player` | 0..8 | `2` | More per wave for each player in the event's area. |
+| `max_alive` | 1..48 | `24` | The most alive at once. |
+| `spawn_per_tick` | 1..8 | `2` | How many appear per tick. |
+| `wave_timeout_ticks` | 200..12000 | `1800` | A wave is over after this long even if some are left. |
+| `wave_delay_ticks` | 0..2400 | `200` | Pause between waves. |
+| `spawn_radius_min`, `spawn_radius_max` | 8..64 | `16`, `28` | The ring they appear in, around the anchor (swapped if the wrong way round, with a warning). |
+| `success_kill_fraction` | 0..1 | `0.5` | The share that must be beaten. |
+
+```json
+{
+  "type": "neroevents:scavengers",
+  "category": "raid",
+  "severity": "COMBAT",
+  "display": {
+    "title": "event.neroevents.core.scavengers.title",
+    "what_to_do": "event.neroevents.core.scavengers.what_to_do",
+    "announce": "event.neroevents.core.scavengers.announce"
+  },
+  "weight": 0,
+  "duration_ticks": 12000,
+  "location_public": true,
+  "bounds": { "kind": "radius", "radius": 48 },
+  "payload": { "mode": "raid", "waves": 3, "base_count": 4, "per_player": 2 },
+  "rewards": {
+    "budget": 300,
+    "lines": [
+      { "kind": "currency", "amount": 150 },
+      { "kind": "xp", "amount": 150 }
+    ]
+  }
+}
+```
+
+### `neroevents:holdout` (Neroland Core only)
+
+A Distress Beacon wakes within 10 blocks of the anchor, in a free cell the protection rules allow, and scavengers keep
+coming to break it. The event succeeds when the beacon was held for `hold_ticks`, which only count while a player is in
+the event's area. It fails when the beacon falls or `duration_ticks` run out, so leave room between the two. A story
+scores the health that is left. The beacon is removed at the end.
+
+| Key | Range | Default | What it does |
+| --- | --- | --- | --- |
+| `beacon_health` | 20..2000 | `200` | Blows the beacon takes. |
+| `repair_health` | 1..2000 | `40` | Health one Field Repair Kit gives back. |
+| `hold_ticks` | 600..24000 | `6000` | How long it must be held. |
+| `wave_interval_ticks` | 200..6000 | `900` | Time between crews. None comes in the last 400 ticks. |
+| `base_count` | 1..24 | `3` | Scavengers per crew before players are counted. |
+| `per_player` | 0..8 | `1` | More per crew for each player in the event's area. |
+| `max_alive` | 1..48 | `16` | The most alive at once. |
+| `spawn_per_tick` | 1..8 | `2` | How many appear per tick. |
+| `spawn_radius_min`, `spawn_radius_max` | 8..64 | `16`, `28` | The ring they appear in. |
+
+```json
+{
+  "type": "neroevents:holdout",
+  "category": "hazard",
+  "severity": "COMBAT",
+  "display": {
+    "title": "event.neroevents.core.distress_beacon.title",
+    "what_to_do": "event.neroevents.core.distress_beacon.what_to_do",
+    "announce": "event.neroevents.core.distress_beacon.announce"
+  },
+  "weight": 0,
+  "duration_ticks": 12000,
+  "location_public": true,
+  "bounds": { "kind": "radius", "radius": 48 },
+  "payload": { "beacon_health": 200, "repair_health": 40, "hold_ticks": 6000 },
+  "rewards": {
+    "budget": 350,
+    "lines": [
+      { "kind": "currency", "amount": 200 },
+      { "kind": "xp", "amount": 150 }
     ]
   }
 }
@@ -630,6 +719,89 @@ the end. The shipped one is disabled for automatic use; start it with
   "payload": { "ticks_to_resolve": 400 }
 }
 ```
+
+## Stories (chains of events)
+
+A story runs events one after another, and how one ends decides the next. It is a JSON file of its own:
+
+```text
+data/<namespace>/neroevents/chains/<path>.json
+```
+
+Its id is `<namespace>:<path>`; the shipped Wreckfall is `neroevents:core/wreckfall`. The scheduler picks a story in the
+same roll as events, by `weight`. The server's vote, if any, is held once, for the whole story. At most 64 stories load.
+
+| Field | Range | Default | What it does |
+| --- | --- | --- | --- |
+| `display.title`, `display.summary` | translation key | required | The story's name and its one-line summary. |
+| `weight` | 0..1000 | `3` | How often it is picked; `0` = operators only. |
+| `cooldown_ticks` | 0 or more | `216000` | Ticks before the same story may come again. |
+| `chain_budget` | 0..100000 | `1500` | The most all chapters together may pay, in value units. Each chapter also keeps its event's own `rewards.budget`, and `rewardBudgetPerDay` still applies. |
+| `interlude_ticks` | 200..12000 | `2400` | The pause before a chapter, unless the step sets its own. |
+| `enabled` | boolean | `true` | `false` stops it being picked. |
+| `consent_exempt` | boolean | `false` | Start without a vote. Ignored (warned) when any chapter can change blocks. |
+| `calm_exempt` | boolean | `false` | May come during the calm window. |
+| `conditions` | object | none | The same [conditions](#conditions) an event has. |
+| `steps` | 1..6 steps | required | The chapters. The first one starts the story. |
+
+A step:
+
+| Field | Range | Default | What it does |
+| --- | --- | --- | --- |
+| `id` | `a-z`, `0-9`, `_`, up to 32 | required | Its name inside this file. |
+| `events` | list of event ids | required | The events it may use, in order of preference. The first one that is loaded, not switched off and can be placed runs. |
+| `title`, `intro` | translation key | empty | The chapter's name, and the line shown during the pause before it. |
+| `interlude_ticks` | 200..12000 | the story's | The pause before this chapter. |
+| `branches` | up to 4 | none | Where to go next. A step without branches is an ending. |
+
+A branch leads to `next`, a **later** step, when the outcome is one of `outcomes` (any outcome when left out) and the
+score lies in `min_score`..`max_score` (0..100 by default). The first branch that matches is taken; with none the story
+ends there, without an ending.
+
+How a chapter scores:
+
+| It ended | Score |
+| --- | --- |
+| `success`, or on time | 60, plus up to 40 by its progress; 100 when the event has no progress |
+| `expired` | up to 40, by its progress |
+| `failure`, `escaped` | up to 20, by its progress |
+| ended early by an operator, or cut short | 50 |
+
+Below 40 a chapter counts as poor, below 70 as fair, and as good from there (the colours of its dot).
+
+Later chapters start at the story's place and are never voted on, but they still obey the kill switches, `eventsDisabled`,
+the caps per category and the protection rules. If none of a chapter's events can run, the story ends. A story is
+dropped at load when a mod in `conditions.requires_mods` is missing, a step has no loaded event, or a branch does not
+lead to a later step.
+
+```json
+{
+  "display": {
+    "title": "story.neroevents.core.salvage_run.title",
+    "summary": "story.neroevents.core.salvage_run.summary"
+  },
+  "weight": 4,
+  "cooldown_ticks": 144000,
+  "chain_budget": 800,
+  "conditions": { "min_online": 1 },
+  "steps": [
+    {
+      "id": "crash",
+      "events": ["neroevents:core/debris_crash"],
+      "title": "story.neroevents.core.salvage_run.crash.title",
+      "branches": [{ "min_score": 20, "next": "resupply" }]
+    },
+    {
+      "id": "resupply",
+      "events": ["neroevents:core/salvage_drop"],
+      "title": "story.neroevents.core.salvage_run.resupply.title",
+      "intro": "story.neroevents.core.salvage_run.resupply.intro"
+    }
+  ]
+}
+```
+
+Check a story with `/neroevents chain preview <chain>` and run it with `/neroevents chain start <chain>`.
 
 ## Checking your work
 

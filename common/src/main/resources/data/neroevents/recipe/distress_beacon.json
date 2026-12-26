@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "neroevents:salvage_plating",
+    "C": "neroevents:salvage_conduit",
+    "K": "neroevents:salvage_core_fragment",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "PIP",
+    " C ",
+    "PKP"
+  ],
+  "result": {
+    "id": "neroevents:distress_beacon",
+    "count": 1
+  }
+}

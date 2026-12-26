@@ -9,9 +9,6 @@ The two factions with the most members online fight over a ring of war beacons.
 | Can damage | Players in the fight. The war beacons are placed only in empty air outside protected areas, cannot be broken, and are removed when the war ends |
 | Location | Public — the announcement, the console and the HUD say roughly where it is |
 
-> **This build:** faction wars are switched off until NeroFactions is published, so they do not
-> appear yet. The war beacon block is already registered, so worlds keep it either way.
-
 ## What to do
 
 Stand at a beacon with your faction, and no enemy, to capture it; the ring on the ground fills as you

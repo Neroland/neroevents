@@ -19,8 +19,8 @@ public record EventRequest(Identifier definitionId, Identifier dimension, EventO
         @Nullable BlockPos requestedAnchor) {
 
     public EventRequest {
-        if (origin == EventOrigin.SCHEDULER) {
-            throw new IllegalArgumentException("The scheduler does not use requests");
+        if (origin == EventOrigin.SCHEDULER || origin == EventOrigin.CHAIN) {
+            throw new IllegalArgumentException("Only operators and gameplay use requests");
         }
     }
 }

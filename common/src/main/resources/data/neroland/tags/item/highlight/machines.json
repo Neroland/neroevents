@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "neroevents:event_console"
+    "neroevents:event_console",
+    "neroevents:distress_beacon"
   ]
 }

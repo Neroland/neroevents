@@ -25,6 +25,7 @@ Times are in ticks: 20 ticks = 1 second, 1200 = 1 minute, 72000 = 1 hour.
 | `maxConcurrentBossEvents` | `1` | World-boss events at once. There is never more than one boss per dimension. |
 | `maxConcurrentInvasions` | `1` | Invasion events at once. |
 | `maxConcurrentRaids` | `1` | Raid events at once. |
+| `maxConcurrentChains` | `1` | [Stories](Stories.md) at once (0 to 4; `0` turns stories off). A story keeps one `maxConcurrentEvents` place until it ends. |
 
 ## Single-player
 

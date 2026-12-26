@@ -11,11 +11,11 @@ fails for any reason, one warning is logged and events work as before.
 | | |
 | --- | --- |
 | Module id | `neroevents` |
-| Schema version | `1` |
+| Schema version | `2` (`2` added the `chains` section in 0.19.0; nothing else changed) |
 | Live topic | `neroevents.events` |
 | Deep link | `nerolink://server/{server}/events/<instanceId>` |
 
-Every section object carries `"schema_version": 1` and `"asOf"` (epoch milliseconds). All times are
+Every section object carries `"schema_version": 2` and `"asOf"` (epoch milliseconds). All times are
 epoch milliseconds; enum fields are names (`"HAZARD"`, `"ACTIVE"`), never numbers.
 
 ## Sections
@@ -28,6 +28,7 @@ World state is the same for everyone who asks. Only `me` is personal, and only t
 | `events` | everyone | The live board: the server's effective consent mode, the running events (`active`) and the announced or voting ones (`upcoming`, soonest first). This is also the live topic's snapshot. |
 | `active` | everyone | The running events. |
 | `upcoming` | everyone | The announced and voting events. |
+| `chains` | everyone | The stories running now, each with its chapter (since schema 2). Never a location, never a participant. |
 | `history?limit=1..200` | everyone | The last events, newest first, as counts and totals and one plain sentence each (default 50). Never a location, never a participant. |
 | `me` | the requester only | Your own reward rows (newest first, up to 50), your reward crate as counts (entries, stacks, items, XP — never item ids), your opt-out flag and retention days, your own vote on any open vote, the events you asked to be reminded about, and the running events you are taking part in (membership only, no share or rank). |
 | `wiki` | everyone | This mod's wiki pages for in-app reading (`?page=<slug>` for one page). |
@@ -39,6 +40,56 @@ part (a number), whether it is destructive, progress (`done` / `total`) when the
 vote as numbers (`yes`, `no`, quorum, closing time) while it is open, and the outcome when it is over.
 A **location** (`x`, `y`, `z`) appears only for events whose definition makes their location public and
 that have a public anchor; a raid or invasion target never has one, and the key is then absent.
+
+### `chains`
+
+`stories` is a list, at most as long as the live board. Texts are plain English sentences.
+
+```json
+{
+  "schema_version": 2,
+  "asOf": 1767225600000,
+  "stories": [
+    {
+      "storyId": "0b0c7a52-3a0e-4a55-9a5c-0f5d1f1f8a11",
+      "shortId": "0b0c7a52",
+      "definition": "neroevents:core/wreckfall",
+      "title": "Wreckfall",
+      "summary": "A wreck comes down, and you are not the only ones who want it.",
+      "dimension": "minecraft:overworld",
+      "place": "the Overworld",
+      "destructive": true,
+      "state": "RUNNING",
+      "chapter": {
+        "number": 3,
+        "total": 4,
+        "title": "The Beacon",
+        "intro": "Something in the wreck is still sending. Its beacon calls for help, and scavengers hear it too.",
+        "ending": false
+      },
+      "finished": [
+        { "score": 84, "band": "GOOD" },
+        { "score": 62, "band": "FAIR" }
+      ],
+      "instanceId": "5f0c3c64-8f1b-4a54-8a43-0a1a7f9f3b52",
+      "beacon": { "healthPercent": 64, "scavengers": 5 }
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `state` | `RUNNING` while a chapter's event is live, `PAUSED` between two chapters |
+| `chapter.total` | How many chapters this telling will have if it takes its longest way |
+| `chapter.ending` | Whether this chapter is an ending |
+| `finished` | The chapters behind, oldest first: `score` 0 to 100 and `band` `POOR`, `FAIR` or `GOOD` |
+| `instanceId` | Only while `RUNNING`: the event's row in `active` |
+| `nextAt` | Only while `PAUSED`: when the next chapter starts |
+| `beacon` | Only during a holdout: `healthPercent` 0 to 100 and `scavengers`, how many are left |
+| `raid` | Only during a scavenger raid: `wave`, `waves` and `scavengers` |
+
+There is no message of its own for a story: refresh `chains` when a broadcast of an event arrives, and at `nextAt`.
 
 ## Actions
 

@@ -9,6 +9,8 @@
     { "quest": "neroevents:event_log/boss_contributor", "x": 4, "y": -1 },
     { "quest": "neroevents:event_log/world_first_event", "x": 0, "y": 3 },
     { "quest": "neroevents:event_log/seasoned_server", "x": 2, "y": 3 },
-    { "quest": "neroevents:event_log/giant_slain", "x": 4, "y": 3 }
+    { "quest": "neroevents:event_log/giant_slain", "x": 4, "y": 3 },
+    { "quest": "neroevents:event_log/story_told", "x": 4, "y": 1 },
+    { "quest": "neroevents:event_log/world_story", "x": 6, "y": 3 }
   ]
 }

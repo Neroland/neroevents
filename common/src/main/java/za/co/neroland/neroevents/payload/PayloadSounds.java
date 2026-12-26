@@ -9,7 +9,7 @@ import za.co.neroland.neroevents.NeroEventsCommon;
 
 /**
  * The world sounds the server plays itself: pod landing and opening, meteor whoosh and impact, debris impact,
- * the war beacon's capture tick and capture. They are {@code sounds.json} entries re-pointing vanilla events,
+ * the war beacon's capture tick and capture, the Distress Beacon. They are {@code sounds.json} entries re-pointing vanilla events,
  * sent as direct (unregistered) fixed-range sound events, so no sound registry is needed; "A + B" pairs play
  * their {@code _layer} together.
  *
@@ -26,6 +26,9 @@ public final class PayloadSounds {
     public static final String METEOR_WHOOSH = "entity.meteor.whoosh";
     public static final String WAR_BEACON_CAPTURE_TICK = "block.war_beacon.capture_tick";
     public static final String WAR_BEACON_CAPTURED = "block.war_beacon.captured";
+    public static final String DISTRESS_BEACON_WAKE = "block.distress_beacon.wake";
+    public static final String DISTRESS_BEACON_HIT = "block.distress_beacon.hit";
+    public static final String DISTRESS_BEACON_FALL = "block.distress_beacon.fall";
 
     /** The client's attenuation distance for a volume-1 sound. */
     static final float BASE_RANGE = 16.0F;

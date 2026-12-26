@@ -1,0 +1,36 @@
+{
+  "display": {
+    "title": "story.neroevents.core.salvage_run.title",
+    "summary": "story.neroevents.core.salvage_run.summary"
+  },
+  "weight": 4,
+  "cooldown_ticks": 144000,
+  "chain_budget": 800,
+  "conditions": {
+    "min_online": 1
+  },
+  "steps": [
+    {
+      "id": "crash",
+      "events": [
+        "neroevents:core/debris_crash"
+      ],
+      "title": "story.neroevents.core.salvage_run.crash.title",
+      "branches": [
+        {
+          "min_score": 20,
+          "next": "resupply"
+        }
+      ]
+    },
+    {
+      "id": "resupply",
+      "events": [
+        "neroevents:core/salvage_drop"
+      ],
+      "title": "story.neroevents.core.salvage_run.resupply.title",
+      "intro": "story.neroevents.core.salvage_run.resupply.intro",
+      "interlude_ticks": 1200
+    }
+  ]
+}

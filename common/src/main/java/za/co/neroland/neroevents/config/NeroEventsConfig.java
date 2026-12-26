@@ -80,6 +80,9 @@ public final class NeroEventsConfig {
     public static final ConfigValue<Integer> MAX_CONCURRENT_RAIDS = SCHEMA.intRange(
             "maxConcurrentRaids", 1, 0, 8, true,
             "most raid events at once");
+    public static final ConfigValue<Integer> MAX_CONCURRENT_CHAINS = SCHEMA.intRange(
+            "maxConcurrentChains", 1, 0, 4, true,
+            "Maximum simultaneous stories (event chains). A story keeps one maxConcurrentEvents slot until it ends; 0 = off.");
 
     // --- Single-player -----------------------------------------------------------
 

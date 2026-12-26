@@ -9,9 +9,6 @@ An alien swarm arrives in a space dimension and attacks an area where players ar
 | Can damage | Players in the fight. **The swarm never breaks blocks** |
 | Location | Never shown — an invasion target is never named, marked or sent to anyone's screen |
 
-> **This build:** the NeroCreatures integration is switched off, so alien invasions do not appear yet.
-> They will in a later build.
-
 ## What to do
 
 Hold the line against the swarm. Each wave is announced on your screen. Damage you deal to the

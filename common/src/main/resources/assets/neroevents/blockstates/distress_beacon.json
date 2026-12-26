@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "active=false,damage=0": {
+      "model": "neroevents:block/distress_beacon"
+    },
+    "active=false,damage=1": {
+      "model": "neroevents:block/distress_beacon"
+    },
+    "active=false,damage=2": {
+      "model": "neroevents:block/distress_beacon"
+    },
+    "active=false,damage=3": {
+      "model": "neroevents:block/distress_beacon"
+    },
+    "active=true,damage=0": {
+      "model": "neroevents:block/distress_beacon_active"
+    },
+    "active=true,damage=1": {
+      "model": "neroevents:block/distress_beacon_active_1"
+    },
+    "active=true,damage=2": {
+      "model": "neroevents:block/distress_beacon_active_2"
+    },
+    "active=true,damage=3": {
+      "model": "neroevents:block/distress_beacon_active_3"
+    }
+  }
+}

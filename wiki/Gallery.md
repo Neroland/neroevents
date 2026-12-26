@@ -5,7 +5,7 @@ and entity, plus one **station** per event type that shows the event happening, 
 Console that cycle through every kind of event message. It is a tool for screenshots, videos and trying the
 mod out. It is for operators in creative mode only. In single-player, create the test world with cheats on.
 
-**Use a test world.** The gallery replaces every block in a 41 × 69 area (and 18 blocks up) north of you,
+**Use a test world.** The gallery replaces every block in a 41 × 81 area (and 18 blocks up) north of you,
 and removes loose dropped items within 64 blocks.
 
 ## What it is not
@@ -52,6 +52,8 @@ Each station has a floating label. A station whose real event needs another mod 
 | --- | --- |
 | **Supply drop** | An empty pod drops onto a lit pad every 20 seconds, cycling through the three tiers, lands with its sound and lights its beacon. |
 | **Meteor shower** | A real crater (crust, slag ring, embedded ore and a crater pocket) dug into a stone plinth; a meteor streaks into it every 5 seconds with its whoosh, impact sound and flash. The pocket holds nothing. |
+| **Scavengers** | A Scout, a Cutter and a Hauler around a fresh wreck. They stand still and cannot fight. |
+| **Distress beacon** | A beacon whose ring falls from 100 to 20 and is then repaired, every 30 seconds, with the cracks and sparks of each step. |
 | **Debris crash** | A hull fragment falls onto a pod-shell wreck every 6 seconds, with dust and embers. The crate holds nothing. |
 | **Wreck yard** | The four wreck layouts (strut field, cargo spill, hull rib, pod shell) and the pod shell at both decay stages: scorched after `wreckLingerDays`, then rubble. |
 | **Faction war** | Three war beacons in two demo colours; the middle one is captured by one side, held, then taken back, with the capture ring, the contested look and the capture sounds. No faction is involved. *Needs NeroFactions* for the real event. |
@@ -60,11 +62,15 @@ Each station has a floating label. A station whose real event needs another mod 
 | **Storms** | Four posts for the solar storm, the dust storm, the ion squall and the cryo blizzard. While you stand in the gallery your sky, fog, particles and sound cycle through all four (the shelter line on the HUD shows too). This preview is drawn by NeroEvents itself, so it works without Nerospace, and it does nothing else: no power drain, no effects, no other player sees it. If a real storm is running in the dimension, the preview stays off. *Needs Nerospace* for the real event. |
 | **Market shock** | A board of six goods in item frames with the price changes the shipped market shock makes, and an Event Console. *Needs NeroEconomy* for the real event. |
 
+![The scavengers](https://raw.githubusercontent.com/Neroland/neroevents/main/art/gallery/neroevents_gallery_11_scavengers.png)
+
+![The Distress Beacon](https://raw.githubusercontent.com/Neroland/neroevents/main/art/gallery/neroevents_gallery_12_distress_beacon.png)
+
 ## The demo HUD and console
 
-While the demo runs, your HUD cycles every 20 seconds through five scenes — an information event with an open
-vote, a supply drop running, a meteor shower and a dust storm, a pirate raid with a boss coming, and a faction
-war with its objective line and world marker — so every severity colour, the banner, the countdown pill, the
+While the demo runs, your HUD cycles every 20 seconds through six scenes — an information event with an open
+vote, a supply drop running, a meteor shower and a dust storm, a pirate raid with a boss coming, a faction
+war with its objective line and world marker, and the third chapter of a story with its beacon — so every severity colour, the banner, the countdown pill, the
 vote line and the objective lines can be seen. The gallery's own Event Consoles light up in the same colour,
 and opening one shows a demo console with every tab filled in. The demo's buttons do nothing.
 

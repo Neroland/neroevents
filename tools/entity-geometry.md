@@ -1,6 +1,6 @@
 # NeroEvents entity geometry
 
-Exact part / cube / UV tables for the three NeroEvents entities. The texture sheets under
+Exact part / cube / UV tables for the NeroEvents entities. The texture sheets under
 `common/src/main/resources/assets/neroevents/textures/entity/` are painted to these layouts by
 `tools/gen_event_assets.py`, so the `LayerDefinition`s must use these numbers verbatim.
 
@@ -108,6 +108,42 @@ conduit 34–46 × 24–30.
 `entity/pod_beacon_glow.png` is a 16×64 four-frame strip (frametime 3, interpolated) drawn by the
 pod renderer as a camera-facing 1×1 block quad at the lens after landing, full-bright, tinted with
 the severity colour, alpha 0.4→1.0 over 20 t on a loop. It is not part of the model tree.
+
+## 6. Scavenger — `neroevents:scavenger`
+
+One 128 × 64 layout for all three roles, painted three times (`scavenger_scout.png`, `scavenger_cutter.png`,
+`scavenger_hauler.png`, each with a `_glow.png`). Every role shows the shared body and hides the other roles' gear, so the
+gear of different roles may share sheet space.
+
+| Part | Role | Parent | Pivot | uv | cube |
+|---|---|---|---|---|---|
+| `head` | all | `root` | 0, 0.5, -1.5 | 0, 0 | -4, -8, -4, 8, 8, 8 |
+| `respirator` | all | `head` | 0, 0, 0 | 32, 0 | -2, -3, -6, 4, 3, 2 |
+| `body` | all | `root` | 0, 11, 1 | 0, 16 | -4, -11, -2.5, 8, 11, 5 |
+| `belt` | all | `body` | 0, 0, 0 | 32, 32 | -5, -2, -3, 10, 3, 6 |
+| `right_arm` | all | `root` | -4, 2, -0.5 | 26, 16 | -3, -2, -2, 3, 12, 4 |
+| `left_arm` | all | `root` | 4, 2, -0.5 | 40, 16 | 0, -2, -2, 3, 12, 4 |
+| `right_leg` | all | `root` | -2, 11, 1 | 0, 32 | -2, 0, -2, 4, 13, 4 |
+| `left_leg` | all | `root` | 2, 11, 1 | 16, 32 | -2, 0, -2, 4, 13, 4 |
+| `hood` | Scout | `head` | 0, 0, 0 (x -8°) | 64, 0 | -4.5, -8.6, -3, 9, 3, 9 |
+| `antenna` | Scout | `head` | 3.5, -8, 2 (rotated) | 80, 24 | -0.5, -6, -0.5, 1, 6, 1 |
+| `satchel` | Scout | `body` | 0, 0, 0 (z 7°) | 64, 12 | -3.5, -9, 2.5, 6, 7, 3 |
+| `hook` | Scout | `right_arm` | -1.5, 9, -1 | 64, 24 | -0.5, -0.5, -8, 1, 1, 8 |
+| `hook_blade` | Scout | `hook` | 0, 0, -7 (rotated) | 82, 12 | -0.5, 0, -2, 1, 5, 2 |
+| `mask` | Cutter | `head` | 0, 0, 0 | 100, 0 | -4.5, -7, -5.2, 9, 5, 1 |
+| `tank_right` | Cutter | `body` | 0, 0, 0 | 64, 0 | -3.6, -10, 2.5, 3, 9, 3 |
+| `tank_left` | Cutter | `body` | 0, 0, 0 | 76, 0 | 0.6, -10, 2.5, 3, 9, 3 |
+| `pauldron` | Cutter | `left_arm` | 0, 0, 0 (z 12°) | 64, 28 | -0.5, -3.5, -3, 5, 3, 6 |
+| `torch` | Cutter | `right_arm` | -1.5, 9, 0 | 64, 14 | -1, -1.5, -7, 2, 3, 8 |
+| `nozzle` | Cutter | `torch` | 0, 0, 0 | 88, 14 | -0.5, -0.5, -10, 1, 1, 3 |
+| `flame` | Cutter | `torch` | 0, 0, -10 | 98, 14 | -1, -1, -4, 2, 2, 4 |
+| `brow` | Hauler | `head` | 0, 0, 0 | 64, 48 | -5, -9, -5, 10, 3, 10 |
+| `chest_plate` | Hauler | `body` | 0, 0, 0 | 64, 0 | -5, -11.5, -4, 10, 9, 2 |
+| `crate` | Hauler | `body` | 0, 0, 0 (x -6°) | 64, 12 | -5, -13, 2.5, 10, 11, 6 |
+| `plate_right` | Hauler | `right_arm` | 0, 0, 0 (z -10°) | 96, 0 | -4.5, -3.5, -3, 5, 4, 6 |
+| `plate_left` | Hauler | `left_arm` | 0, 0, 0 (z 10°) | 96, 10 | -0.5, -3.5, -3, 5, 4, 6 |
+| `maul` | Hauler | `right_arm` | -1.5, 9, 0 | 64, 30 | -1, -1, -12, 2, 2, 14 |
+| `maul_head` | Hauler | `maul` | 0, 0, 0 | 98, 30 | -2, -4, -15, 4, 8, 4 |
 
 ## war_beacon BER
 
@@ -248,3 +284,16 @@ so the ground ring is not clipped when the block itself is off-screen. Always fr
 Block model 11 elements; BER 3 boxes + 8 ring plates (16 quads if
 double-sided) + 24 ground quads (+1 split) + one text draw. Emissive texels: band 4 × 8 × 2 = 64 on
 a pylon of ~1 100 visible texels (≈ 6 %), plus the ring sprite — inside the 12 % budget.
+
+## distress_beacon BER
+
+The block model is the base (0 to 16); the renderer adds what stands on it, from three sheets under `textures/block/`:
+
+- **Post**: 3 × 6 texels, y 1.0 to 1.375, sampled from `distress_beacon_collar.png` (13..16, 10..16). Turns with the dish.
+- **Dish**: hollow, eight-sided, radius 6.5 and depth 2 texels, tilted 35° up, `distress_beacon_dish.png` mapped as a
+  disc (0.48 of the sheet), with a feed horn of two crossed 5-texel strips. An active beacon turns it 3° a tick and it
+  stutters at the last damage stage. A decoration's stands still.
+- **Health ring** (`distress_beacon_gauge.png`, translucent, full-bright): 20 segments facing the viewer. Teal above
+  half health, amber above a quarter, red below. Only on an active beacon.
+
+Drawn within 64 blocks. Render bounds: the block grown by 0.5 sideways and 2 up.

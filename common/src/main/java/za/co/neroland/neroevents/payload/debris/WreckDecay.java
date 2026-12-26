@@ -63,6 +63,11 @@ public final class WreckDecay {
         @Nullable CellKind kind(Identifier dimension, BlockPos pos);
 
         void replace(Identifier dimension, BlockPos pos, Replacement replacement);
+
+        /** Whether a running story still needs the wreck at {@code origin}: it does not decay until the story ends. */
+        default boolean held(Identifier dimension, BlockPos origin) {
+            return false;
+        }
     }
 
     /** The mutable record list plus the round-robin cursor (production: {@link WreckState}). */
@@ -77,6 +82,11 @@ public final class WreckDecay {
     }
 
     private WreckDecay() {
+    }
+
+    /** The running server's wreck cells, for other payloads that work on a wreck. */
+    public static DecayWorld worldOf(MinecraftServer server) {
+        return new ServerDecayWorld(server);
     }
 
     /** The scheduler-pass hook (registered by the integration step). Never throws. */
@@ -152,6 +162,9 @@ public final class WreckDecay {
         if (r.stage() >= 1 && now < r.placedAtEpochMs() + 2L * lingerMs) {
             return r;
         }
+        if (world.held(r.dimension(), r.origin())) {
+            return r;
+        }
         boolean allLoaded = true;
         boolean anyOurs = false;
         boolean lootLeft = false;
@@ -208,6 +221,12 @@ public final class WreckDecay {
 
         private @Nullable ServerLevel level(Identifier dimension) {
             return server.getLevel(ResourceKey.create(Registries.DIMENSION, dimension));
+        }
+
+        @Override
+        public boolean held(Identifier dimension, BlockPos origin) {
+            EventEngine engine = EventEngine.current();
+            return engine != null && engine.storySite(dimension, origin);
         }
 
         @Override

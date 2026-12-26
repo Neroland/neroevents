@@ -32,6 +32,16 @@ public interface Milestones {
         return false;
     }
 
+    /** A credited participant of a story's last chapter. Default: records nothing. */
+    default boolean recordChainFinished(UUID player) {
+        return false;
+    }
+
+    /** A story reached an ending. Scope = the chain id; value = which ending, from 1. Default: fires nothing. */
+    default boolean fireChainResolved(Identifier chainId, int ending) {
+        return false;
+    }
+
     /** Scope = the boss event's definition id; falling. */
     boolean fireBossDefeated(Identifier bossDefinitionId);
 
@@ -69,6 +79,16 @@ public interface Milestones {
             @Override
             public boolean recordWarVictor(UUID player) {
                 return server != null && EventMilestones.recordWarVictor(server, player);
+            }
+
+            @Override
+            public boolean recordChainFinished(UUID player) {
+                return server != null && EventMilestones.recordChainFinished(server, player);
+            }
+
+            @Override
+            public boolean fireChainResolved(Identifier chainId, int ending) {
+                return EventMilestones.fireChainResolved(chainId, ending);
             }
 
             @Override

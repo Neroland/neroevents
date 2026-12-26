@@ -12,7 +12,7 @@
   "setup": [
     "gamerule advance_time false",
     "setworldspawn 0 100 160",
-    "forceload add -32 -80 31 15",
+    "forceload add -32 -96 31 15",
     "wait 60",
     "/neroevents gallery",
     "wait 40",
@@ -152,6 +152,57 @@
       ],
       "yaw": 180.0,
       "pitch": 22.0
+    },
+    {
+      "slug": "scavengers",
+      "commands": [
+        "/neroevents gallery storm off",
+        "wait 60"
+      ],
+      "camera": [
+        -8.5,
+        203.2,
+        -66.5
+      ],
+      "yaw": 180.0,
+      "pitch": 14.0
+    },
+    {
+      "slug": "distress_beacon",
+      "commands": [
+        "/neroevents gallery cue distress_beacon"
+      ],
+      "camera": [
+        9.5,
+        203.0,
+        -70.0
+      ],
+      "yaw": 180.0,
+      "pitch": 18.0
+    },
+    {
+      "slug": "story_console_screen",
+      "commands": [
+        "/neroevents gallery cue hud_story"
+      ],
+      "camera": [
+        0.5,
+        201.0,
+        -3.0
+      ],
+      "yaw": 180.0,
+      "pitch": 24.1,
+      "open": [
+        0,
+        201,
+        -6
+      ],
+      "invoke": [
+        [
+          "selectTabForCapture",
+          2
+        ]
+      ]
     }
   ]
 }

@@ -26,6 +26,8 @@ import net.minecraft.server.packs.resources.ResourceManager;
 
 import za.co.neroland.neroevents.NeroEventsCommon;
 import za.co.neroland.neroevents.event.RewardSpec.RewardLine;
+import za.co.neroland.neroevents.event.chain.ChainDefinition;
+import za.co.neroland.neroevents.event.chain.ChainDefinitions;
 import za.co.neroland.neroevents.platform.Services;
 import za.co.neroland.neroevents.reward.ValueTable;
 import za.co.neroland.neroevents.telemetry.NeroEventsTelemetry;
@@ -58,6 +60,7 @@ public final class EventDefinitions {
     private static int cap = DEFAULT_CAP;
     private static Map<Identifier, EventDefinition> definitions = Map.of();
     private static List<ValidationIssue> issues = List.of();
+    private static Map<Identifier, ChainDefinition> chains = Map.of();
 
     private EventDefinitions() {
     }
@@ -67,6 +70,12 @@ public final class EventDefinitions {
     public static synchronized Map<Identifier, EventDefinition> definitionsForServer(MinecraftServer server) {
         ensureLoaded(server);
         return definitions;
+    }
+
+    /** The stories of {@code data/<namespace>/neroevents/chains/}, checked against the events above. */
+    public static synchronized Map<Identifier, ChainDefinition> chainsForServer(MinecraftServer server) {
+        ensureLoaded(server);
+        return chains;
     }
 
     public static synchronized List<ValidationIssue> issuesForServer(MinecraftServer server) {
@@ -120,12 +129,23 @@ public final class EventDefinitions {
             NeroEventsTelemetry.captureHandledException(e, "engine", "definition_load");
             loaded = Map.of();
         }
+        Map<Identifier, ChainDefinition> loadedChains;
+        try {
+            loadedChains = ChainDefinitions.validate(ChainDefinitions.read(server.getResourceManager(), collected),
+                    loaded, Services.PLATFORM::isModLoaded, collected);
+        } catch (RuntimeException e) {
+            NeroEventsCommon.LOGGER.warn("[NeroEvents] Chain load failed ({}); no stories are active.",
+                    e.getClass().getName());
+            NeroEventsTelemetry.captureHandledException(e, "engine", "chain_load");
+            loadedChains = Map.of();
+        }
         definitions = loaded;
+        chains = loadedChains;
         issues = List.copyOf(collected);
         loadedFor = server;
         loadedFrom = server.getResourceManager();
         generation++;
-        NeroEventsCommon.LOGGER.info("[NeroEvents] Loaded {} event definition(s){}", definitions.size(),
+        NeroEventsCommon.LOGGER.info("[NeroEvents] Loaded {} event definition(s) and {} chain(s){}", definitions.size(), chains.size(),
                 issues.isEmpty() ? "" : " with " + issues.size() + " issue(s)");
     }
 

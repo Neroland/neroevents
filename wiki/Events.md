@@ -72,27 +72,37 @@ by counting how many players are in each area — never by following any one pla
 Each event has its own page: how serious it is, what to do, what it can change in the world and which
 mod it needs. An event whose mod is not installed simply never comes up.
 
-| Event | Severity | Needs | Can change blocks | In this build |
-| --- | --- | --- | --- | --- |
-| [Supply drop](Event-Supply-Drop.md) | REWARD | Neroland Core | No | Yes |
-| [Meteor shower](Event-Meteor-Shower.md) | HAZARD | Neroland Core | Yes (craters) | Yes |
-| [Debris crash](Event-Debris-Crash.md) | HAZARD | Neroland Core | Yes (a wreck) | Yes |
-| [Solar storm](Event-Solar-Storm.md) | HAZARD | Nerospace | No | Not yet |
-| [Planetary storms](Event-Planetary-Storms.md) | HAZARD | Nerospace | No | Not yet |
-| [Pirate raid](Event-Pirate-Raid.md) | COMBAT | NeroCreatures | No | Not yet |
-| [Alien invasion](Event-Alien-Invasion.md) | COMBAT | NeroCreatures | No | Not yet |
-| [World boss](Event-World-Boss.md) | COMBAT | NeroCreatures | No | Not yet |
-| [Market shock](Event-Market-Shock.md) | INFO | NeroEconomy | No | Yes |
-| [Faction war](Event-Faction-War.md) | WAR | NeroFactions | No (temporary beacons) | Not yet |
+| Event | Severity | Needs | Can change blocks |
+| --- | --- | --- | --- |
+| [Supply drop](Event-Supply-Drop.md) | REWARD | Neroland Core | No |
+| [Meteor shower](Event-Meteor-Shower.md) | HAZARD | Neroland Core | Yes (craters) |
+| [Debris crash](Event-Debris-Crash.md) | HAZARD | Neroland Core | Yes (a wreck) |
+| [Scavenger raid](Event-Scavenger-Raid.md) | COMBAT | Neroland Core | No (may strip a wreck) |
+| [Distress Beacon](Event-Distress-Beacon.md) | COMBAT | Neroland Core | No (a temporary beacon) |
+| [Solar storm](Event-Solar-Storm.md) | HAZARD | Nerospace | No |
+| [Planetary storms](Event-Planetary-Storms.md) | HAZARD | Nerospace | No |
+| [Pirate raid](Event-Pirate-Raid.md) | COMBAT | NeroCreatures | No |
+| [Alien invasion](Event-Alien-Invasion.md) | COMBAT | NeroCreatures | No |
+| [World boss](Event-World-Boss.md) | COMBAT | NeroCreatures | No |
+| [Market shock](Event-Market-Shock.md) | INFO | NeroEconomy | No |
+| [Faction war](Event-Faction-War.md) | WAR | NeroFactions | No (temporary beacons) |
 
-In this beta build the Nerospace, NeroCreatures and NeroAgriculture integrations are not switched on
-yet, and faction wars wait for NeroFactions to be published, so storms, raids, invasions, the world boss
-and faction wars do not appear; they will in a later build. Server owners can add their own events:
-see [Writing your own events](Writing-Your-Own-Events.md).
+Server owners can add their own events: see
+[Writing your own events](Writing-Your-Own-Events.md).
+
+The scavenger raid and the Distress Beacon only come as chapters of a story, or when an operator starts them.
+
+## Stories
+
+Some events follow from each other. In a [story](Stories.md) the way one chapter ends decides the next: the wreck you
+salvage brings scavengers, and the beacon you hold brings a rescue. A story is picked like any other event and voted on
+once.
+
+![A Distress Beacon under attack](https://raw.githubusercontent.com/Neroland/neroevents/main/art/gallery/neroevents_gallery_12_distress_beacon.png)
 
 ## Restarts
 
 If the server stops during an event, the event picks up again after the restart in the same phase
-with the same timers. What does not survive is everyone's progress toward that event's rewards:
-nobody's participation is written to disk. An event that was paying out when the server stopped is
+with the same timers, and a story goes on from its chapter. What does not survive is everyone's progress
+toward that event's rewards: nobody's participation is written to disk. An event that was paying out when the server stopped is
 finished without rewards, so nobody is ever paid twice for it.

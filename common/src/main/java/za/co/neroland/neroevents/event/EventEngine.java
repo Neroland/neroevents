@@ -31,6 +31,8 @@ import za.co.neroland.neroevents.event.EventScheduler.Eligibility;
 import za.co.neroland.neroevents.event.anchor.AnchorPicker;
 import za.co.neroland.neroevents.event.announce.Announcer;
 import za.co.neroland.neroevents.event.announce.ChatAnnouncer;
+import za.co.neroland.neroevents.event.chain.ChainDefinition;
+import za.co.neroland.neroevents.event.chain.ChainView;
 import za.co.neroland.neroevents.event.persist.EventEngineState;
 import za.co.neroland.neroevents.event.persist.InstanceRecord;
 import za.co.neroland.neroevents.event.reward.EventHistorySink;
@@ -119,6 +121,7 @@ public final class EventEngine {
     private final EngineMetrics metrics = new EngineMetrics();
     private BandTable bands = BandTable.DEFAULT;
     private @Nullable String bandsSpec;
+    private final ChainRunner chains = new ChainRunner(this);
     private boolean passWarned;
     private boolean consentLogged;
     private int warnedGeneration = -1;
@@ -257,6 +260,7 @@ public final class EventEngine {
         engine.server = server;
         engine.settingsSource = EngineSettings::fromConfig;
         engine.definitionsSource = () -> EventDefinitions.definitionsForServer(server);
+        engine.chains.source(() -> EventDefinitions.chainsForServer(server));
         engine.onServerThread = server::isSameThread;
         ContributionPolicy.useConfig();
         engine.rewardConfig = RewardConfig::fromConfig;
@@ -282,6 +286,10 @@ public final class EventEngine {
 
     void definitions(Supplier<Map<Identifier, EventDefinition>> source) {
         this.definitionsSource = source;
+    }
+
+    void chains(Supplier<Map<Identifier, ChainDefinition>> source) {
+        this.chains.source(source);
     }
 
     void milestones(Milestones value) {
@@ -414,6 +422,84 @@ public final class EventEngine {
         return definitionsSource.get();
     }
 
+    /** The loaded stories. */
+    public Map<Identifier, ChainDefinition> chainDefinitions() {
+        return chains.definitions();
+    }
+
+    /** The running stories, as anyone may see them. */
+    public List<ChainView> stories() {
+        return chains.views(clock.now());
+    }
+
+    /** Why the scheduler would or would not pick a story now, rule by rule. */
+    public List<EventScheduler.RuleCheck> explainChain(ChainDefinition chain) {
+        return chains.explain(chain, snapshot());
+    }
+
+    /** A chapter's name: its own, or the title of the event it would use now. */
+    public String chapterKey(ChainDefinition.Step step) {
+        return chains.chapterKey(step);
+    }
+
+    /** Whether a running story takes place around {@code pos}. */
+    public boolean storySite(Identifier dimension, BlockPos pos) {
+        return chains.siteOf(dimension, pos);
+    }
+
+    /**
+     * An operator starts a story: like an operator's event start, only the kill switches, protection and a failed
+     * anchor pick can refuse it, and it is never voted on.
+     *
+     * @return the refusal code, or empty when it started
+     */
+    public Optional<String> startChain(ChainDefinition chain, Identifier dimension, @Nullable BlockPos anchor) {
+        assertServerThread();
+        if (!world.loadedDimensions().contains(dimension)) {
+            return Optional.of("unknown_dimension");
+        }
+        return chains.start(chain, dimension, anchor, false, clock.now());
+    }
+
+    /** An operator ends a running story and the chapter it is in; {@code false} when it is not running. */
+    public boolean stopChain(Identifier chainId) {
+        assertServerThread();
+        return chains.stop(chainId, clock.now());
+    }
+
+    Announcer announcer() {
+        return announcer;
+    }
+
+    /** The live or recent instance with this id, or {@code null}. */
+    @Nullable EventInstance find(UUID instanceId) {
+        for (EventInstance instance : live) {
+            if (instance.id().equals(instanceId)) {
+                return instance;
+            }
+        }
+        for (EventInstance instance : recent) {
+            if (instance.id().equals(instanceId)) {
+                return instance;
+            }
+        }
+        return null;
+    }
+
+    /** The quest contract of a story's ending: the world channel, and a record for each credited participant. */
+    void storyFinished(Identifier chainId, int ending, @Nullable EventInstance last) {
+        try {
+            milestones.fireChainResolved(chainId, ending);
+            if (last != null) {
+                for (UUID player : last.contributions().participants()) {
+                    milestones.recordChainFinished(player);
+                }
+            }
+        } catch (RuntimeException | LinkageError failure) {
+            NeroEventsTelemetry.captureHandledException(failure, "engine", "chain");
+        }
+    }
+
     public List<EventInstance> live() {
         return List.copyOf(live);
     }
@@ -464,7 +550,10 @@ public final class EventEngine {
             NeroEventsTelemetry.captureHandledException(failure, "rewards", "history");
             budget = Long.MAX_VALUE;
         }
-        return EventScheduler.snapshot(world, now, settings, bands, defs.values(), live, state, budget);
+        List<EventConditions> referenced = new ArrayList<>();
+        defs.values().forEach(def -> referenced.add(def.conditions()));
+        chains.definitions().values().forEach(chain -> referenced.add(chain.conditions()));
+        return EventScheduler.snapshot(world, now, settings, bands, referenced, live, chains.heldSlots(), state, budget);
     }
 
     // --- the tick -----------------------------------------------------------------------------------
@@ -485,6 +574,7 @@ public final class EventEngine {
             }
         }
         moveTerminal();
+        chains.tick(now);
         recent.removeIf(i -> {
             boolean gone = now >= i.terminalAt() + settings.instanceRetainTicks;
             if (gone) {
@@ -602,6 +692,10 @@ public final class EventEngine {
                 weights.put(def.id(), e.effectiveWeight());
             }
         }
+        if (rollChain(snap, weights, now)) {
+            state.setNextRollAt(EventScheduler.nextRollAt(now, settings, snap.band(), snap.singlePlayer(), random));
+            return;
+        }
         Optional<Identifier> chosen = EventScheduler.pick(weights, random);
         if (chosen.isEmpty()) {
             state.setNextRollAt(now + settings.schedulerRetryTicks);
@@ -614,9 +708,35 @@ public final class EventEngine {
         state.setNextRollAt(EventScheduler.nextRollAt(now, settings, snap.band(), snap.singlePlayer(), random));
     }
 
+    /**
+     * Stories share the roll with single events: first whether a story or an event is due, by their total weights,
+     * then which one. With no eligible story the random sequence is untouched.
+     *
+     * @return whether a story was picked (started or not)
+     */
+    private boolean rollChain(SchedulerSnapshot snap, Map<Identifier, Integer> eventWeights, long now) {
+        Map<Identifier, Eligibility> eligible = chains.eligible(snap);
+        if (eligible.isEmpty()) {
+            return false;
+        }
+        Map<Identifier, Integer> weights = new TreeMap<>();
+        eligible.forEach((id, e) -> weights.put(id, e.effectiveWeight()));
+        long chainTotal = weights.values().stream().mapToLong(Integer::longValue).sum();
+        long eventTotal = eventWeights.values().stream().mapToLong(Integer::longValue).sum();
+        if (random.nextLong(chainTotal + eventTotal) >= chainTotal) {
+            return false;
+        }
+        Identifier chosen = EventScheduler.pick(weights, random).orElseThrow();
+        Identifier dimension = EventScheduler.pickDimension(eligible.get(chosen).candidateDimensions(),
+                snap.onlinePerDimension(), random);
+        chains.start(chains.definitions().get(chosen), dimension, null, true, now);
+        return true;
+    }
+
     // --- creation and requests ------------------------------------------------------------------------
 
-    private record Creation(@Nullable EventInstance instance, @Nullable String code, @Nullable String detail) {
+    /** A new instance, or why there is none. */
+    record Creation(@Nullable EventInstance instance, @Nullable String code, @Nullable String detail) {
     }
 
     /**
@@ -666,7 +786,7 @@ public final class EventEngine {
         return new RequestResult.Queued(created.instance());
     }
 
-    private Creation createInstance(EventDefinition def, Identifier dimension, EventOrigin origin,
+    Creation createInstance(EventDefinition def, Identifier dimension, EventOrigin origin,
             @Nullable BlockPos requestedAnchor, long now) {
         PayloadType<PayloadConfig, PayloadState> type = def.payload();
         PayloadConfig config = def.payloadConfig();
@@ -879,8 +999,12 @@ public final class EventEngine {
     }
 
     private boolean wouldVote(EventInstance instance) {
-        return instance.origin() == EventOrigin.SCHEDULER && !instance.definition().consentExempt()
-                && effectiveConsent() == ConsentMode.VOTE;
+        boolean asks = switch (instance.origin()) {
+            case SCHEDULER -> !instance.definition().consentExempt();
+            case CHAIN -> chains.votes(instance);
+            default -> false;
+        };
+        return asks && effectiveConsent() == ConsentMode.VOTE;
     }
 
     private void maybeStart(EventInstance instance, long now) {
@@ -1096,8 +1220,12 @@ public final class EventEngine {
 
     /** The definition's cooldown, shortened by {@code singlePlayerCooldownMultiplier} while alone in single-player. */
     private long cooldownTicks(EventDefinition def) {
+        return cooldownTicks(def.cooldownTicks());
+    }
+
+    long cooldownTicks(long full) {
         boolean solo = settings.soloPacing(SinglePlayer.is(world));
-        return solo ? Math.round(def.cooldownTicks() * settings.singlePlayerCooldownMultiplier) : def.cooldownTicks();
+        return solo ? Math.round(full * settings.singlePlayerCooldownMultiplier) : full;
     }
 
     private void change(EventInstance instance, EventPhase to, long now, @Nullable String reason) {
@@ -1215,6 +1343,7 @@ public final class EventEngine {
             }
         }
         moveTerminal();
+        chains.restored();
         persist();
     }
 

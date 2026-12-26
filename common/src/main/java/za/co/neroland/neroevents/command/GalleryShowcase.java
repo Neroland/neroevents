@@ -52,6 +52,8 @@ import za.co.neroland.neroevents.console.ConsoleServer;
 import za.co.neroland.neroevents.console.EventConsoleBlock;
 import za.co.neroland.neroevents.console.EventConsoleMenu;
 import za.co.neroland.neroevents.event.Severity;
+import za.co.neroland.neroevents.holdout.DistressBeaconBlock;
+import za.co.neroland.neroevents.holdout.DistressBeaconBlockEntity;
 import za.co.neroland.neroevents.menu.MenuOpener;
 import za.co.neroland.neroevents.payload.PayloadSounds;
 import za.co.neroland.neroevents.payload.debris.DebrisEntity;
@@ -67,6 +69,8 @@ import za.co.neroland.neroevents.payload.registry.CorePayloadBlocks;
 import za.co.neroland.neroevents.payload.supply.SupplyPodEntity;
 import za.co.neroland.neroevents.platform.Services;
 import za.co.neroland.neroevents.protect.ProtectionEvaluation;
+import za.co.neroland.neroevents.scavenger.ScavengerEntity;
+import za.co.neroland.neroevents.scavenger.ScavengerRole;
 import za.co.neroland.neroevents.storm.ActiveStorms;
 import za.co.neroland.neroevents.storm.StormExposurePayload;
 import za.co.neroland.neroevents.storm.StormSyncPayload;
@@ -80,7 +84,7 @@ import za.co.neroland.neroevents.war.WarColours;
  * The gallery's event stations and its demo session: builds one station per event type (see
  * {@link GalleryStations}) and, while the invoking operator stays in the dimension, runs each station's loop —
  * a pod landing every 20 s, a meteor striking a pre-dug crater every 5 s, debris crashing onto a wreck every
- * 6 s, a war beacon being captured and recaptured — plus a storm preview and a demo HUD/console sent to that
+ * 6 s, a war beacon being captured and recaptured, a distress beacon losing health and being repaired — plus a storm preview and a demo HUD/console sent to that
  * operator only.
  *
  * <p>Display only, by construction: pods, meteors and debris carry no event instance (so no impact, landing or
@@ -98,6 +102,11 @@ public final class GalleryShowcase {
     static final int POD_CUE_DY = 9;
     static final int METEOR_REST = 70;
     static final int DEBRIS_REST = 90;
+    static final int BEACON_PERIOD = 600;
+    static final int BEACON_FALL = 400;
+    static final int BEACON_LOWEST = 20;
+    static final int BEACON_REPAIR_STEP = 30;
+    static final int BEACON_CUE_T = 250;
     static final int FALL_TIMEOUT = 80;
     static final int STORM_SWITCH_TICKS = 300;
     static final int STORM_RESEND_TICKS = 100;
@@ -131,6 +140,7 @@ public final class GalleryShowcase {
         long debrisSpawnedAt;
         final BlockPos debrisImpact;
         long warT;
+        long beaconT;
         @Nullable StormVariant stormPinned;
         boolean stormCycling = true;
         int stormIndex;
@@ -219,6 +229,8 @@ public final class GalleryShowcase {
         List<UUID> mobs = buildCreatures(level, origin);
         buildStorms(level, origin);
         buildMarket(level, origin);
+        buildScavengers(level, origin, evaluation, dimension);
+        buildDistressBeacon(level, origin);
         return new BuildReport(GalleryStations.ALL.size(), List.copyOf(missing), List.copyOf(mobs));
     }
 
@@ -417,6 +429,27 @@ public final class GalleryShowcase {
         level.setBlockAndUpdate(GalleryStations.MARKET_CONSOLE.at(origin), console);
     }
 
+    /** The three jobs, standing still in front of a wreck with empty crates. */
+    private static void buildScavengers(ServerLevel level, BlockPos origin, ProtectionEvaluation evaluation,
+            Identifier dimension) {
+        fillFloor(level, origin, GalleryStations.SCAVENGERS, Blocks.COBBLED_DEEPSLATE.defaultBlockState());
+        placeWreck(level, origin, GalleryStations.SCAVENGER_WRECK, evaluation, dimension);
+        ScavengerRole[] roles = ScavengerRole.values();
+        for (int i = 0; i < roles.length; i++) {
+            BlockPos at = GalleryStations.SCAVENGER_SPOTS.get(i).at(origin);
+            GalleryCommands.spawn(level, ScavengerEntity.display(level, roles[i], at.getX() + 0.5D, at.getY(),
+                    at.getZ() + 0.5D, 0.0F));
+            GalleryCommands.label(level, at.above(3), GalleryStations.SCAVENGER_LABELS.get(i));
+        }
+    }
+
+    /** A lit beacon bound to no event; its health runs down and up again while the session lasts. */
+    private static void buildDistressBeacon(ServerLevel level, BlockPos origin) {
+        fillFloor(level, origin, GalleryStations.DISTRESS_BEACON, Blocks.DEEPSLATE_TILES.defaultBlockState());
+        level.setBlockAndUpdate(GalleryStations.DISTRESS_BEACON.centre().at(origin),
+                CorePayloadBlocks.DISTRESS_BEACON.get().defaultBlockState().setValue(DistressBeaconBlock.ACTIVE, true));
+    }
+
     /** A fixed, invulnerable glow frame hanging on the wall north of {@code at}, facing south. */
     private static void frame(ServerLevel level, BlockPos at, ItemStack stack) {
         GlowItemFrame frame = new GlowItemFrame(level, at, Direction.SOUTH);
@@ -598,6 +631,7 @@ public final class GalleryShowcase {
             meteorLoop(s, level, owner, false);
             debrisLoop(s, level, owner, false);
             warLoop(s, level);
+            beaconLoop(s, level);
             stormPreview(s, owner);
             if (s.sceneAge() >= GalleryDemoData.SCENE_TICKS) {
                 s.hudScene = GalleryDemoData.next(s.hudScene);
@@ -711,6 +745,25 @@ public final class GalleryShowcase {
         s.debrisSpawnedAt = s.tick;
     }
 
+    /** The beacon's health at tick {@code t} of its loop: down to {@link #BEACON_LOWEST} percent, then repaired. */
+    static int beaconHealth(long t) {
+        long at = Math.floorMod(t, BEACON_PERIOD);
+        return at < BEACON_FALL ? (int) (100 - (100 - BEACON_LOWEST) * at / BEACON_FALL)
+                : (int) Math.min(100, BEACON_LOWEST + (at - BEACON_FALL) / BEACON_REPAIR_STEP * 20);
+    }
+
+    private static void beaconLoop(Session s, ServerLevel level) {
+        BlockPos pos = GalleryStations.DISTRESS_BEACON.centre().at(s.origin);
+        if (!loaded(level, pos)) {
+            return;
+        }
+        int health = beaconHealth(s.beaconT);
+        s.beaconT = (s.beaconT + 1) % BEACON_PERIOD;
+        if (level.getBlockEntity(pos) instanceof DistressBeaconBlockEntity beacon) {
+            beacon.show(health, 100);
+        }
+    }
+
     private static void warLoop(Session s, ServerLevel level) {
         BlockPos pos = GalleryStations.WAR_BEACONS.get(1).at(s.origin);
         if (!loaded(level, pos)) {
@@ -771,6 +824,7 @@ public final class GalleryShowcase {
             case "meteor_shower" -> meteorLoop(s, level, owner, true);
             case "debris_crash" -> debrisLoop(s, level, owner, true);
             case "faction_war" -> s.warT = GalleryWarScript.CUE_T;
+            case "distress_beacon" -> s.beaconT = BEACON_CUE_T;
             case "console" -> {
                 return openConsole(s, owner);
             }

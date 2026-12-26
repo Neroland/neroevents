@@ -84,6 +84,8 @@ final class EventsLinkSnapshots implements LinkSnapshotProvider {
                 case EventsLinkModule.SECTION_UPCOMING -> EventsLinkJson.list(
                         EventsLinkJson.upcoming(shown(engine, server)), clock);
                 case EventsLinkModule.SECTION_HISTORY -> history(server, engine, params, clock);
+                case EventsLinkModule.SECTION_CHAINS -> EventsLinkJson.chains(engine.stories(),
+                        EventsLinkSnapshots::stage, clock);
                 case EventsLinkModule.SECTION_ME -> me(server, engine, playerId, clock);
                 default -> new JsonObject();
             };
@@ -113,6 +115,19 @@ final class EventsLinkSnapshots implements LinkSnapshotProvider {
             }
         }
         return out;
+    }
+
+    /** What a running chapter's event adds: the beacon's health or the scavengers' wave. World data only. */
+    private static EventsLinkJson.Stage stage(UUID instanceId) {
+        EventEngine engine = EventEngine.current();
+        if (engine != null) {
+            for (EventInstance instance : engine.live()) {
+                if (instance.id().equals(instanceId)) {
+                    return EventsLinkJson.Stage.of(instance);
+                }
+            }
+        }
+        return EventsLinkJson.Stage.NONE;
     }
 
     private static EventsLinkJson.TitleKeys titles(EventEngine engine) {

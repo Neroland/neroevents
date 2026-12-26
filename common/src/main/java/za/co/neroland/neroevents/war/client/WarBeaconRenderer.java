@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
@@ -17,6 +16,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.neroevents.NeroEventsCommon;
+import za.co.neroland.neroevents.client.fx.FxQuads;
 import za.co.neroland.neroevents.client.fx.RenderBudget;
 import za.co.neroland.neroevents.war.WarBeaconBlockEntity;
 import za.co.neroland.neroevents.war.WarColours;
@@ -196,7 +196,7 @@ public class WarBeaconRenderer implements BlockEntityRenderer<WarBeaconBlockEnti
                 float cz = 0.5F + r * sin;
                 float tx = -sin;
                 float tz = cos;
-                quad(c, pose, FULL_BRIGHT, band, cos, 0, sin,
+                FxQuads.quad(c, pose, FULL_BRIGHT, band, cos, 0, sin,
                         cx - h * tx, cy - v, cz - h * tz, 0, v1,
                         cx + h * tx, cy - v, cz + h * tz, 1, v1,
                         cx + h * tx, cy + v, cz + h * tz, 1, v0,
@@ -248,7 +248,7 @@ public class WarBeaconRenderer implements BlockEntityRenderer<WarBeaconBlockEnti
         float c0 = (float) -Math.cos(a0);
         float s1 = (float) Math.sin(a1);
         float c1 = (float) -Math.cos(a1);
-        quad(c, pose, FULL_BRIGHT, argb, 0, 1, 0,
+        FxQuads.quad(c, pose, FULL_BRIGHT, argb, 0, 1, 0,
                 0.5F + inner * s0, y, 0.5F + inner * c0, u, v,
                 0.5F + inner * s1, y, 0.5F + inner * c1, u, v,
                 0.5F + outer * s1, y, 0.5F + outer * c1, u, v,
@@ -262,13 +262,13 @@ public class WarBeaconRenderer implements BlockEntityRenderer<WarBeaconBlockEnti
         float v0 = tv0 / 16F;
         float u1 = tu1 / 16F;
         float v1 = tv1 / 16F;
-        quad(c, pose, light, argb, 0, 0, -1, x1, y0, z0, u0, v1, x0, y0, z0, u1, v1, x0, y1, z0, u1, v0, x1, y1, z0,
+        FxQuads.quad(c, pose, light, argb, 0, 0, -1, x1, y0, z0, u0, v1, x0, y0, z0, u1, v1, x0, y1, z0, u1, v0, x1, y1, z0,
                 u0, v0); // north
-        quad(c, pose, light, argb, 0, 0, 1, x0, y0, z1, u0, v1, x1, y0, z1, u1, v1, x1, y1, z1, u1, v0, x0, y1, z1,
+        FxQuads.quad(c, pose, light, argb, 0, 0, 1, x0, y0, z1, u0, v1, x1, y0, z1, u1, v1, x1, y1, z1, u1, v0, x0, y1, z1,
                 u0, v0); // south
-        quad(c, pose, light, argb, -1, 0, 0, x0, y0, z0, u0, v1, x0, y0, z1, u1, v1, x0, y1, z1, u1, v0, x0, y1, z0,
+        FxQuads.quad(c, pose, light, argb, -1, 0, 0, x0, y0, z0, u0, v1, x0, y0, z1, u1, v1, x0, y1, z1, u1, v0, x0, y1, z0,
                 u0, v0); // west
-        quad(c, pose, light, argb, 1, 0, 0, x1, y0, z1, u0, v1, x1, y0, z0, u1, v1, x1, y1, z0, u1, v0, x1, y1, z1,
+        FxQuads.quad(c, pose, light, argb, 1, 0, 0, x1, y0, z1, u0, v1, x1, y0, z0, u1, v1, x1, y1, z0, u1, v0, x1, y1, z1,
                 u0, v0); // east
     }
 
@@ -279,41 +279,7 @@ public class WarBeaconRenderer implements BlockEntityRenderer<WarBeaconBlockEnti
         float v0 = tv0 / 16F;
         float u1 = tu1 / 16F;
         float v1 = tv1 / 16F;
-        quad(c, pose, light, argb, 0, ny, 0, x0, y, z0, u0, v0, x0, y, z1, u0, v1, x1, y, z1, u1, v1, x1, y, z0,
+        FxQuads.quad(c, pose, light, argb, 0, ny, 0, x0, y, z0, u0, v0, x0, y, z1, u0, v1, x1, y, z1, u1, v1, x1, y, z0,
                 u1, v0);
-    }
-
-    /** One quad emitted both ways (visible from either side through any cull state). */
-    private static void quad(VertexConsumer c, PoseStack.Pose pose, int light, int argb, float nx, float ny, float nz,
-            float ax, float ay, float az, float au, float av, float bx, float by, float bz, float bu, float bv,
-            float cx, float cy, float cz, float cu, float cv, float dx, float dy, float dz, float du, float dv) {
-        vertex(c, pose, light, argb, ax, ay, az, au, av, nx, ny, nz);
-        vertex(c, pose, light, argb, bx, by, bz, bu, bv, nx, ny, nz);
-        vertex(c, pose, light, argb, cx, cy, cz, cu, cv, nx, ny, nz);
-        vertex(c, pose, light, argb, dx, dy, dz, du, dv, nx, ny, nz);
-        vertex(c, pose, light, argb, dx, dy, dz, du, dv, -nx, -ny, -nz);
-        vertex(c, pose, light, argb, cx, cy, cz, cu, cv, -nx, -ny, -nz);
-        vertex(c, pose, light, argb, bx, by, bz, bu, bv, -nx, -ny, -nz);
-        vertex(c, pose, light, argb, ax, ay, az, au, av, -nx, -ny, -nz);
-    }
-
-    private static void vertex(VertexConsumer c, PoseStack.Pose pose, int light, int argb, float x, float y, float z,
-            float u, float v, float nx, float ny, float nz) {
-        //? if >=1.21 {
-        c.addVertex(pose, x, y, z)
-                .setColor((argb >> 16) & 0xFF, (argb >> 8) & 0xFF, argb & 0xFF, (argb >>> 24) & 0xFF)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, nx, ny, nz);
-        //?} else {
-        /*c.vertex(pose.pose(), x, y, z)
-                .color((argb >> 16) & 0xFF, (argb >> 8) & 0xFF, argb & 0xFF, (argb >>> 24) & 0xFF)
-                .uv(u, v)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(light)
-                .normal(pose, nx, ny, nz)
-                .endVertex();
-        *///?}
     }
 }

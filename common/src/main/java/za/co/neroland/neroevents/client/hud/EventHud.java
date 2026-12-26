@@ -20,8 +20,10 @@ import za.co.neroland.neroevents.client.HudSettings.Anchor;
 import za.co.neroland.neroevents.client.HudSettings.Element;
 import za.co.neroland.neroevents.client.HudSettings.Toggle;
 import za.co.neroland.neroevents.client.widget.Hull;
+import za.co.neroland.neroevents.client.widget.StoryDots;
 import za.co.neroland.neroevents.client.widget.WidgetText;
 import za.co.neroland.neroevents.console.ConsolePayloads.HudEntry;
+import za.co.neroland.neroevents.console.ConsolePayloads.StoryRow;
 import za.co.neroland.neroevents.console.ConsoleRows;
 import za.co.neroland.neroevents.event.EventPhase;
 import za.co.neroland.neroevents.event.Severity;
@@ -31,8 +33,8 @@ import za.co.neroland.neroevents.storm.client.ClientStormState;
 /**
  * The event HUD: a countdown pill while an event is announced or voting ("Meteor Shower in 4:32", plus "Vote at a
  * console · 12 yes · 3 no" during a vote), a banner for the first 100 ticks of an active event that then collapses
- * to the pill, up to three objective lines, the storm shelter line and vignette, and a world marker toward a
- * public event's anchor while the player is inside its bounds (never for raid targets — the server never sends
+ * to the pill, the story strip (one dot per chapter and the time to the next one), up to three objective lines,
+ * the storm shelter line and vignette, and a world marker toward a public event's anchor while the player is inside its bounds (never for raid targets — the server never sends
  * one). Every element is a 2-px severity band, the 8x8 glyph, an {@code INK} body at alpha {@code 0xC0}, a 1-px
  * {@code EDGE} border and {@code TITLE} text; each sits at its own anchor (plus the player's free offset) from {@link HudSettings}. Everything
  * drawn here arrived in {@code HudState}. CLIENT-ONLY.
@@ -47,9 +49,12 @@ public final class EventHud {
     public static final int OBJECTIVE_W = 160;
     public static final int OBJECTIVE_LINE = 12;
     public static final int SHELTER_H = 12;
+    public static final int STORY_H = 26;
     public static final int MARKER_MARGIN = 24;
     private static final int SLIDE_TICKS = 10;
     private static final int GAP = 2;
+    /** Below this the beacon line asks for a repair. */
+    private static final int BEACON_LOW = 50;
 
     private static int exposedTicks;
 
@@ -103,6 +108,11 @@ public final class EventHud {
             if (storm.isPresent() && storm.get().exposed() && settings.on(Toggle.COUNTDOWN)) {
                 pillStack.add(shelter(font, storm.get().variant()));
             }
+            if (settings.on(Toggle.STORY)) {
+                for (StoryRow story : ClientHudState.visibleStories()) {
+                    pillStack.add(story(story, since));
+                }
+            }
             int[] pillSpan = drawStack(g, font, pillStack, settings, Element.PILL, screenW, screenH);
 
             HudEntry focus = firstActive(entries);
@@ -155,8 +165,24 @@ public final class EventHud {
         return null;
     }
 
-    /** One HUD box: severity, first line, optional second line, minimum size. */
-    private record Block(Severity severity, Component line, Component second, int minW, int h, boolean glyph) {
+    /** One HUD box: severity, first line, optional second line or a story's dots, minimum size. */
+    private record Block(Severity severity, Component line, Component second, int minW, int h, boolean glyph,
+            StoryRow story) {
+
+        Block(Severity severity, Component line, Component second, int minW, int h, boolean glyph) {
+            this(severity, line, second, minW, h, glyph, null);
+        }
+    }
+
+    /** "Wreckfall: The Beacon", or "Wreckfall: next chapter in 1:20" during a pause, over the chapter dots. */
+    private static Block story(StoryRow story, int since) {
+        Component title = Component.translatable(story.titleKey());
+        Component line = story.running()
+                ? Component.translatable("hud.neroevents.story.running", title, Component.translatable(story.chapterKey()))
+                : Component.translatable("hud.neroevents.story.next", title,
+                        ConsoleText.clock(Math.max(0L, (long) story.ticksLeft() - since)));
+        return new Block(Severity.INFO, line, null, Math.max(PILL_W, StoryDots.width(story) + 10), STORY_H, false,
+                story);
     }
 
     private static Block pill(Font font, HudEntry entry, int since) {
@@ -190,6 +216,10 @@ public final class EventHud {
             int wave = Math.min(entry.progressTotal(), entry.progressDone() + 1);
             out.add(Component.translatable("hud.neroevents.objective.wave", wave, entry.progressTotal(),
                     entry.remaining()));
+        }
+        if (entry.beaconPercent() >= 0) {
+            out.add(Component.translatable(entry.beaconPercent() < BEACON_LOW ? "hud.neroevents.objective.beacon_low"
+                    : "hud.neroevents.objective.beacon", entry.beaconPercent()));
         }
         return out.size() > 3 ? out.subList(0, 3) : out;
     }
@@ -247,11 +277,14 @@ public final class EventHud {
             Hull.severityGlyph(g, tx, y + 4, block.severity());
             tx += Hull.GLYPH + 4;
         }
-        int ty = block.glyph() ? y + 4 : y + 2;
+        int ty = block.glyph() || block.story() != null ? y + 4 : y + 2;
         WidgetText.drawFitted(g, font, block.line(), tx, ty, x + w - 4 - tx, EventColours.TITLE);
         Component second = block.second();
         if (second != null) {
             WidgetText.drawFitted(g, font, second, tx, ty + VOTE_LINE_H, x + w - 4 - tx, EventColours.TITLE);
+        }
+        if (block.story() != null) {
+            StoryDots.draw(g, block.story(), tx, y + 15);
         }
     }
 

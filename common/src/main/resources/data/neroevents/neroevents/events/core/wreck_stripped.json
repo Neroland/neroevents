@@ -1,0 +1,35 @@
+{
+  "type": "neroevents:scavengers",
+  "category": "raid",
+  "severity": "COMBAT",
+  "display": {
+    "title": "event.neroevents.core.wreck_stripped.title",
+    "what_to_do": "event.neroevents.core.wreck_stripped.what_to_do",
+    "announce": "event.neroevents.core.wreck_stripped.announce"
+  },
+  "weight": 0,
+  "cooldown_ticks": 0,
+  "announce_ticks": 200,
+  "duration_ticks": 3600,
+  "location_public": true,
+  "bounds": {
+    "kind": "radius",
+    "radius": 48
+  },
+  "payload": {
+    "mode": "strip",
+    "waves": 1,
+    "base_count": 4,
+    "per_player": 1,
+    "max_alive": 12
+  },
+  "rewards": {
+    "budget": 100,
+    "lines": [
+      {
+        "kind": "xp",
+        "amount": 100
+      }
+    ]
+  }
+}

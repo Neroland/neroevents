@@ -45,7 +45,9 @@ final class PayloadRender {
     static <S extends EntityRenderState> void submitModel(SubmitNodeCollector collector, EntityModel<S> model, S state,
             PoseStack poseStack, RenderType renderType, int light, int color) {
         //? if >=26.3 {
-        collector.order(0).submitModel(model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, color);
+        // The seven-argument form ends in the outline colour, not the tint: a tint there draws a glowing outline.
+        collector.order(0).submitModel(model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, color,
+                null, state.outlineColor);
         //?} else {
         /*collector.order(0).submitModel(model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, color,
                 null, 0, null);

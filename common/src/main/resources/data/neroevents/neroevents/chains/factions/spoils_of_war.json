@@ -1,0 +1,51 @@
+{
+  "display": {
+    "title": "story.neroevents.factions.spoils_of_war.title",
+    "summary": "story.neroevents.factions.spoils_of_war.summary"
+  },
+  "weight": 2,
+  "cooldown_ticks": 216000,
+  "chain_budget": 1200,
+  "conditions": {
+    "min_online": 4,
+    "requires_mods": [
+      "nerofactions"
+    ]
+  },
+  "steps": [
+    {
+      "id": "war",
+      "events": [
+        "neroevents:factions/faction_war"
+      ],
+      "title": "story.neroevents.factions.spoils_of_war.war.title",
+      "branches": [
+        {
+          "min_score": 60,
+          "next": "spoils"
+        },
+        {
+          "next": "relief"
+        }
+      ]
+    },
+    {
+      "id": "spoils",
+      "events": [
+        "neroevents:core/rescue_drop"
+      ],
+      "title": "story.neroevents.factions.spoils_of_war.spoils.title",
+      "intro": "story.neroevents.factions.spoils_of_war.spoils.intro",
+      "interlude_ticks": 2400
+    },
+    {
+      "id": "relief",
+      "events": [
+        "neroevents:core/salvage_drop"
+      ],
+      "title": "story.neroevents.factions.spoils_of_war.relief.title",
+      "intro": "story.neroevents.factions.spoils_of_war.relief.intro",
+      "interlude_ticks": 2400
+    }
+  ]
+}

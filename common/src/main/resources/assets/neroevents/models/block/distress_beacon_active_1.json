@@ -1,0 +1,6 @@
+{
+  "parent": "neroevents:block/distress_beacon",
+  "textures": {
+    "side": "neroevents:block/distress_beacon_side_active_1"
+  }
+}

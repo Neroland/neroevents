@@ -12,6 +12,8 @@ can never start, cancel, skip or change an event.
   is left, how many players take part, the vote as numbers while it is open, and progress where the
   event has some. A location appears only for events whose location is public, never for a raid or
   invasion target.
+- **Stories** — the [stories](Stories.md) running now: the chapter, how the finished ones went, when the next one starts,
+  and the beacon's health or the wave while one runs. Never where it is.
 - **History** — the last events (50 by default, up to 200), each as one plain sentence with counts and
   totals. Never a location, never a list of players.
 - **Your rewards** — only to you: what you earned recently (unless you opted out of reward history),

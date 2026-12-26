@@ -87,14 +87,16 @@ history is not kept at all.
 NeroEvents also saves two world-data stores that name no player:
 
 - `neroevents:engine` — running events' timers, phase, dimension and anchor, per-event cooldowns,
-  operator weight overrides, how many events have resolved, and exclusion zones added by command.
+  operator weight overrides, how many events have resolved, exclusion zones added by command, and the
+  running stories (which story, which chapter, where, and how well each finished chapter went).
+  Nothing in it says who took part, and nobody's part in one chapter is carried into the next.
 - `neroevents:history` — the last `historyMaxEntries` (200) events as counts and totals only (which
   event, when, how it ended, how many took part, how much it paid in total, the public vote counts),
   plus the world's reward spend for the current day. There is no participant list and no location in
   it. The day is the UTC calendar day of the server clock.
 
 The progression records (`neroevents:first_participation`, `supply_claimed`, `raid_repelled`,
-`boss_contributor`, `storm_survived`, `war_victor` and `hook/supply_beacon`) are yes/no player-scope rows in Neroland Core's
+`boss_contributor`, `storm_survived`, `war_victor`, `chain_finished` and `hook/supply_beacon`) are yes/no player-scope rows in Neroland Core's
 progression store, covered by Core's PRIVACY.md and erased through Core's shared erasure hook.
 
 ### What is kept in memory only
@@ -139,7 +141,7 @@ through Neroland Core's link API (switch it off with `linkModuleEnabled=false`).
 
 - **To anyone who asks:** the same world information the Event Console shows — which events are
   announced, voting or running, their names, places, times, how many players take part (a number),
-  vote tallies as numbers, progress as numbers, past events as counts and totals, and a location only
+  vote tallies as numbers, progress as numbers, the running stories with their chapters, past events as counts and totals, and a location only
   for an event whose definition makes it public (never a raid or invasion target).
 - **Only to you:** your own reward history rows (unless you opted out), your reward crate as counts,
   your opt-out flag and retention days, your own vote on an open vote, the events you asked to be
@@ -182,7 +184,6 @@ opens the chat with the `/neroland data eraseme` command typed in for you to sen
   sweep) — removes your reward history, your crate, your opt-out row, your export file and everything
   held in memory about you, and refreshes the stores' backups so nothing comes back from them.
   **Erasure forfeits unclaimed reward crate items; claim them first with /neroevents claim.**
-
 
 Credits are paid through NeroEconomy when it is installed; NeroEconomy keeps its own ledger and
 documents it in its own PRIVACY.md. Reputation changes go through NeroFactions when it is installed:

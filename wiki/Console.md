@@ -22,7 +22,8 @@ the NeroEvents creative tab.
 
 ## Getting the other items
 
-Everything else NeroEvents adds comes from events, never from a crafting table:
+The [Distress Beacon](Event-Distress-Beacon.md#your-own-beacon) is a decoration you craft from salvage. Everything else
+comes from events:
 
 | Item | Where it comes from |
 | --- | --- |
@@ -73,6 +74,14 @@ Events that are announced but not started. When the server asks players to vote,
 big buttons, **YES** and **NO**, with the count under them ("12 yes · 3 no · 15 needed"). Your own
 vote shows on the button you chose; you can change it while the vote is open. Votes are counted as
 numbers only — nobody can see who voted which way. In single-player there is no vote.
+
+### Stories
+
+The [stories](Stories.md) running now. Each one shows its name, the chapter it is at and what that chapter asks of you,
+with one mark per chapter: green for one that went well, amber for fair, red for poor. Between chapters it counts down to
+the next one. During a beacon chapter you also see the beacon's health, and during a raid the wave.
+
+![The Stories tab](https://raw.githubusercontent.com/Neroland/neroevents/main/art/gallery/neroevents_gallery_13_story_console_screen.png)
 
 ### Past
 
