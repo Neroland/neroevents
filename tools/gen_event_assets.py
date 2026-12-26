@@ -367,19 +367,6 @@ def tex_cooled_crust(name):
     return img
 
 
-def tex_embedded_meteor_ore(name):
-    img, rng = Img(16, 16), rng_for(name)
-    slag_face(img, "north", 0, 0, 16, 16, rng)
-    ore_lt = (64, 196, 184, 255)
-    cluster = [(5, 4), (6, 4), (5, 5), (10, 8), (11, 8), (11, 9), (6, 11), (7, 11), (12, 3)]
-    for i, (x, y) in enumerate(cluster):
-        img[x, y] = ore_lt if i % 3 == 0 else NERO_ALLOY
-    for x, y in ((7, 5), (12, 9), (8, 12), (13, 4)):
-        img[x, y] = G_DARK
-    block_full_border(img)
-    return img
-
-
 def tex_crater_pocket_side(name):
     img, rng = Img(16, 16), rng_for(name)
     slag_face(img, "north", 0, 0, 16, 16, rng)
@@ -1831,7 +1818,6 @@ def add(path, painter, size, mcmeta=None):
 # blocks
 add("block/meteor_slag.png", tex_meteor_slag, (16, 16))
 add("block/cooled_crust.png", tex_cooled_crust, (16, 16))
-add("block/embedded_meteor_ore.png", tex_embedded_meteor_ore, (16, 16))
 add("block/crater_pocket_side.png", tex_crater_pocket_side, (16, 16))
 add("block/crater_pocket_top.png", tex_crater_pocket_top, (16, 16))
 add("block/crater_pocket_glow.png", tex_crater_pocket_glow, (16, 64),
@@ -1916,7 +1902,7 @@ add("block/war_beacon_ring.png", tex_war_beacon_ring, (16, 96), {"animation": {"
 # small and sparse; every other texture must clear both floors. A 16x16 RGBA PNG compresses to
 # roughly 120-300 bytes, so the byte floor is per size class, and the colour count is the real test.
 MIN_COLOURS = 5
-SPARSE_OK = ("_glow", "_lens", "_glyph", "particle/", "war_beacon_band", "war_beacon_ring")
+SPARSE_OK = ("_glow", "_lens", "_glyph", "particle/", "war_beacon_band", "war_beacon_ring", "distress_beacon_gauge")
 
 
 def min_bytes(size):

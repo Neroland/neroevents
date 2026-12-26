@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-26
+
+### Fixed
+
+- Storms slow NeroAgriculture's crops, as the wiki says. The released files left that part out.
+- Crashes caused by another mod's broken mixin are no longer reported as NeroEvents's.
+
+### Changed
+
+- Requires Neroland Core 1.38.1.
+- Dependencies: NeoForge 26.4.1.7-beta, NeroAgriculture 0.18.0.
+
 ## [0.19.0] - 2026-12-25
 
 ### Added
