@@ -7,7 +7,7 @@
 ## The mod
 
 - **NeroEvents** — server events for the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland
-  Core**. Current state: **0.19.0**, released through 0.18.0. In: the event engine
+  Core**. Current state: **0.19.1**. In: the event engine
   (datapack definitions documented in `EVENT-DEFINITIONS.md`, payload registry, scheduler, lifecycle,
   resumable records, anchor picker, protection contract, `/neroevents` commands); participation, the
   budgeted reward split, reward crate, reward history and aggregate history, consent voting, the privacy
@@ -17,13 +17,13 @@
   pirate raid / alien invasion / boss (NeroCreatures), market shock (NeroEconomy), faction war with the
   `war_beacon` block (NeroFactions) — plus NeroColonies and Open Parties and Claims protection; the Event
   Console, the HUD and its settings screen, effects and sounds; the full wiki. Each sibling integration
-  is a build flag (`<x>_compat` in `gradle.properties`); only NeroAgriculture is off in this build. The NeroLink link module (`link/`, schema 2, contract in
+  is a build flag (`<x>_compat` in `gradle.properties`); all are on. The NeroLink link module (`link/`, schema 2, contract in
   `USING-NEROLINK.md`): world sections built from the console's public views, a `me` section scoped to the
   requester, the `vote` / `claim_rewards` / `remind` actions, id-and-count broadcasts and opt-in notifications;
   its in-memory reminders, request ids and rate-limit windows are erased by the `link` store eraser.
 - Mod id: **`neroevents`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroevents`. Author: **Neroland**.
-- Version: **0.19.0** (`mod_version` in `gradle.properties`; only bump it as part of a release). 0.19.0 adds stories,
+- Version: **0.19.1** (`mod_version` in `gradle.properties`; only bump it as part of a release). 0.19.0 adds stories,
   scavengers and the Distress Beacon. 0.18.0 added
   `demo/NeroEventsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; display entities and blocks
   bound to no event, plus one exclusion zone so real events keep away; never start an event there; check it with
@@ -32,7 +32,7 @@
   1.20.5, which Forge has no release for), and Fabric** → **60 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
-- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.38.0). See
+- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.38.1). See
   `USING-CORE.md` for how it resolves and which Core APIs are used. NeroEconomy and NeroQuests are
   optional and never required.
 
