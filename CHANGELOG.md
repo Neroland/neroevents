@@ -38,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Builds against NeroEconomy 0.15.0, Nerospace 2.21.1, NeroCreatures 0.14.0, NeroColonies 1.8.0, NeroAgriculture 0.18.0
   and NeroFactions 0.14.0.
 
+### Fixed
+
+- Supply pods, meteors and falling debris no longer have a white outline on Minecraft 26.3 and newer, and the
+  see-through parts, such as the pod's glow and fading parachute, fade as they should.
+
 ## [0.18.0] - 2026-12-24
 
 ### Added
