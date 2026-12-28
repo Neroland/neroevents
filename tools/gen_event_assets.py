@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Generate the NeroEvents texture set (blocks, items, entities, particles, GUI glyphs).
 
-Standard library only (zlib + struct); no Pillow needed. Deterministic: every painter seeds its RNG
-from the texture name, so re-runs are byte-identical. Output paths are relative to the repo root
+Needs Pillow (the painters themselves use the standard library only). Block
+textures are finished in the Neroland block style and marked by tools/neroland_style.py (save_block)
+as they are written; items, entities, particles and GUI sheets are written as painted.
+Deterministic: every painter seeds its RNG from the texture name. Output paths are relative to the repo root
 (the parent of this tools/ folder), under common/src/main/resources/assets/neroevents/textures/.
 
 Conventions (shared with the rest of the Nero family):
@@ -28,7 +30,11 @@ import struct
 import sys
 import zlib
 
+from PIL import Image
+
 sys.dont_write_bytecode = True
+
+from neroland_style import save_block  # noqa: E402 (no __pycache__ in tools/)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX_ROOT = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "neroevents", "textures")
@@ -147,31 +153,16 @@ class Img:
         with open(path, "wb") as f:
             f.write(png)
 
+    def to_pil(self):
+        return Image.frombytes("RGBA", (self.w, self.h), bytes(v for c in self.data for v in c))
+
 
 def png_info(path):
-    """(width, height, distinct_colours) of a PNG written by this script (8-bit RGBA, no filters)."""
-    with open(path, "rb") as f:
-        data = f.read()
-    if data[:8] != b"\x89PNG\r\n\x1a\n":
-        return None
-    w, h = struct.unpack(">II", data[16:24])
-    pos, idat = 8, b""
-    while pos < len(data):
-        ln = struct.unpack(">I", data[pos:pos + 4])[0]
-        tag = data[pos + 4:pos + 8]
-        if tag == b"IDAT":
-            idat += data[pos + 8:pos + 8 + ln]
-        pos += 12 + ln
-    raw = zlib.decompress(idat)
-    colours = set()
-    stride = w * 4 + 1
-    for y in range(h):
-        row = raw[y * stride:(y + 1) * stride]
-        if row[0] != 0:
-            return (w, h, -1)
-        for x in range(w):
-            colours.add(bytes(row[1 + x * 4:5 + x * 4]))
-    return (w, h, len(colours))
+    """(width, height, distinct_colours) of a PNG."""
+    with Image.open(path) as im:
+        rgba = im.convert("RGBA")
+    raw = rgba.tobytes()
+    return (rgba.width, rgba.height, len({raw[i:i + 4] for i in range(0, len(raw), 4)}))
 
 
 # ---------------- painting primitives ----------------
@@ -1922,7 +1913,10 @@ def paint(force=False, only=None):
             continue
         img = painter(rel)
         assert (img.w, img.h) == size, "%s painted %dx%d, expected %dx%d" % (rel, img.w, img.h, size[0], size[1])
-        img.save(path)
+        if rel.startswith("block/"):
+            save_block(img.to_pil(), path)  # finished and marked, see tools/neroland_style.py
+        else:
+            img.save(path)
         if mcmeta is not None:
             with open(path + ".mcmeta", "w", newline="\n") as f:
                 json.dump(mcmeta, f, indent=2)
@@ -1940,7 +1934,7 @@ def check():
             bad += 1
             continue
         info = png_info(path)
-        if info is None or (info[0], info[1]) != size:
+        if (info[0], info[1]) != size:
             print("SIZE     %s: %s, expected %s" % (rel, info, size))
             bad += 1
         sparse = any(tag in rel for tag in SPARSE_OK)
