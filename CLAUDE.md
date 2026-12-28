@@ -106,7 +106,7 @@
   Validate JSON after edits.
 - **Block textures** go through `tools/neroland_style.py` (`save_block`, called by `tools/gen_event_assets.py`; `--check`
   fails on an unfinished one). It keeps every pixel's colour and only changes shading, with one fixed curve for all.
-  Natural blocks, glow layers and screens are skipped by name, see-through textures by their pixels. The file is the same in every Neroland mod. Never run a hue change over a block.
+  Natural blocks, glow layers and screens are skipped by name, see-through textures by their pixels. The file is the same in every Neroland mod. The one colour it changes is a machine light: a cyan light takes the mod's colour (rose red here), by the rules and name lists in the file. Never run any other hue change over a block.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports. Seams are resolved eagerly in step 0, never on a
