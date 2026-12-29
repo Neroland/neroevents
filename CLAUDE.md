@@ -7,7 +7,7 @@
 ## The mod
 
 - **NeroEvents** — server events for the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland
-  Core**. Current state: **0.19.1**. In: the event engine
+  Core**. Current state: **0.20.0**. In: the event engine
   (datapack definitions documented in `EVENT-DEFINITIONS.md`, payload registry, scheduler, lifecycle,
   resumable records, anchor picker, protection contract, `/neroevents` commands); participation, the
   budgeted reward split, reward crate, reward history and aggregate history, consent voting, the privacy
@@ -23,7 +23,8 @@
   its in-memory reminders, request ids and rate-limit windows are erased by the `link` store eraser.
 - Mod id: **`neroevents`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroevents`. Author: **Neroland**.
-- Version: **0.19.1** (`mod_version` in `gradle.properties`; only bump it as part of a release). 0.19.0 adds stories,
+- Version: **0.20.0** (`mod_version` in `gradle.properties`; only bump it as part of a release). 0.20.0 finishes the block
+  textures in the Neroland block style (see "Conventions"). 0.19.0 added stories,
   scavengers and the Distress Beacon. 0.18.0 added
   `demo/NeroEventsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; display entities and blocks
   bound to no event, plus one exclusion zone so real events keep away; never start an event there; check it with
@@ -32,7 +33,7 @@
   1.20.5, which Forge has no release for), and Fabric** → **60 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
-- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.38.1). See
+- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.39.2). See
   `USING-CORE.md` for how it resolves and which Core APIs are used. NeroEconomy and NeroQuests are
   optional and never required.
 
@@ -103,6 +104,9 @@
   module (`EventsLinkModule.init()`; goes LAST and swallows its own failures). Fill the slots; do not insert work wherever is convenient.
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures** go through `tools/neroland_style.py` (`save_block`, called by `tools/gen_event_assets.py`; `--check`
+  fails on an unfinished one). It keeps every pixel's colour and only changes shading, with one fixed curve for all.
+  Natural blocks, glow layers and screens are skipped by name, see-through textures by their pixels. The file is the same in every Neroland mod. The one colour it changes is a machine light: a cyan light takes the mod's colour (rose red here), by the rules and name lists in the file. Never run any other hue change over a block.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports. Seams are resolved eagerly in step 0, never on a
