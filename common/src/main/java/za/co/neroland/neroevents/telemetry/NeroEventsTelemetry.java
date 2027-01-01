@@ -25,6 +25,8 @@ import io.sentry.protocol.SentryException;
 import io.sentry.protocol.SentryStackFrame;
 import io.sentry.protocol.SentryStackTrace;
 
+import za.co.neroland.nerolandcore.telemetry.RegistrationKnockOn;
+
 import za.co.neroland.neroevents.NeroEventsCommon;
 import za.co.neroland.neroevents.config.NeroEventsConfig;
 import za.co.neroland.neroevents.platform.Services;
@@ -130,7 +132,8 @@ public final class NeroEventsTelemetry {
         // Performance: sample a small fraction of traced operations. Timing data only — no
         // personal data in a transaction.
         options.setTracesSampleRate(0.05D);
-        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
         IScopes own = isolatedScopes(options, "neroevents");
         scopes = own;
         own.configureScope(scope -> {

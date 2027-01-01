@@ -7,7 +7,7 @@
 ## The mod
 
 - **NeroEvents** — server events for the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland
-  Core**. Current state: **0.20.0**. In: the event engine
+  Core**. Current state: **0.21.0**. In: the event engine
   (datapack definitions documented in `EVENT-DEFINITIONS.md`, payload registry, scheduler, lifecycle,
   resumable records, anchor picker, protection contract, `/neroevents` commands); participation, the
   budgeted reward split, reward crate, reward history and aggregate history, consent voting, the privacy
@@ -23,7 +23,9 @@
   its in-memory reminders, request ids and rate-limit windows are erased by the `link` store eraser.
 - Mod id: **`neroevents`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroevents`. Author: **Neroland**.
-- Version: **0.20.0** (`mod_version` in `gradle.properties`; only bump it as part of a release). 0.20.0 finishes the block
+- Version: **0.21.0** (`mod_version` in `gradle.properties`; only bump it as part of a release). 0.21.0 adds
+  `progression/EventDeeds`: every `EventMilestones.record...` also reports a deed to Core, each time (an id is never
+  renamed), and `data/neroevents/neroland_seasons/` ships NeroTrophies' season challenges over them (`SeasonDataTest`). 0.20.0 finishes the block
   textures in the Neroland block style (see "Conventions"). 0.19.0 added stories,
   scavengers and the Distress Beacon. 0.18.0 added
   `demo/NeroEventsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; display entities and blocks
@@ -33,7 +35,7 @@
   1.20.5, which Forge has no release for), and Fabric** → **60 cells**, the same matrix as Neroland Core (1.20-1.20.4 compile for Java 17, 1.20.5-1.21.x for Java 21; old-version code lives in
   `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`; the source stays in the 26.x state).
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
-- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.39.2). See
+- Neroland Core is the only hard dependency (pinned `nerolandcore_version`, currently 1.42.0). See
   `USING-CORE.md` for how it resolves and which Core APIs are used. NeroEconomy and NeroQuests are
   optional and never required.
 

@@ -28,7 +28,7 @@ import za.co.neroland.neroevents.NeroEventsCommon;
  * participant list, the top contributor, the event's position or its region. A crossing can never
  * credit one player, which is why personal milestones are gates.
  *
- * <p><b>Privacy (POPIA/GDPR):</b> the UUID goes only into {@link ProgressionGates#open}; it is never
+ * <p><b>Privacy (POPIA/GDPR):</b> the UUID goes only into {@link ProgressionGates#open} and {@link EventDeeds}; it is never
  * logged or broadcast. Gate rows live in Core's progression store and are erased through Core's shared
  * erasure hook. Participation data the scheduler keeps to decide <i>who</i> to credit must stay minimal
  * and erasable; it is not this class's concern.
@@ -80,46 +80,48 @@ public final class EventMilestones {
 
     /** Records {@link #FIRST_PARTICIPATION} for a participant who met the contribution floor. */
     public static boolean recordFirstParticipation(MinecraftServer server, UUID participant) {
-        return record(server, participant, FIRST_PARTICIPATION);
+        return record(server, participant, FIRST_PARTICIPATION, EventDeeds.EVENT_JOINED);
     }
 
     /** Records {@link #SUPPLY_CLAIMED} for the player who claimed a supply drop. */
     public static boolean recordSupplyClaimed(MinecraftServer server, UUID participant) {
-        return record(server, participant, SUPPLY_CLAIMED);
+        return record(server, participant, SUPPLY_CLAIMED, EventDeeds.SUPPLY_CLAIMED);
     }
 
     /** Records {@link #RAID_REPELLED} for a participant who helped repel a raid. */
     public static boolean recordRaidRepelled(MinecraftServer server, UUID participant) {
-        return record(server, participant, RAID_REPELLED);
+        return record(server, participant, RAID_REPELLED, EventDeeds.RAID_REPELLED);
     }
 
     /** Records {@link #BOSS_CONTRIBUTOR} for a participant who met a world boss's contribution floor. */
     public static boolean recordBossContributor(MinecraftServer server, UUID participant) {
-        return record(server, participant, BOSS_CONTRIBUTOR);
+        return record(server, participant, BOSS_CONTRIBUTOR, EventDeeds.BOSS_BEATEN);
     }
 
     /** Records {@link #STORM_SURVIVED} for a player present in the storm's dimension at its natural end. */
     public static boolean recordStormSurvived(MinecraftServer server, UUID participant) {
-        return record(server, participant, STORM_SURVIVED);
+        return record(server, participant, STORM_SURVIVED, EventDeeds.STORM_SURVIVED);
     }
 
     /** Records {@link #WAR_VICTOR} for a credited participant on the winning side of a faction war. */
     public static boolean recordWarVictor(MinecraftServer server, UUID participant) {
-        return record(server, participant, WAR_VICTOR);
+        return record(server, participant, WAR_VICTOR, EventDeeds.WAR_WON);
     }
 
     /** Records {@link #CHAIN_FINISHED} for a credited participant of a story's last chapter. */
     public static boolean recordChainFinished(MinecraftServer server, UUID participant) {
-        return record(server, participant, CHAIN_FINISHED);
+        return record(server, participant, CHAIN_FINISHED, EventDeeds.STORY_FINISHED);
     }
 
     /**
-     * Opens a record gate for a player, online or offline. Server thread only.
+     * Opens a record gate for a player, online or offline, and reports the deed, which counts every time. Server
+     * thread only.
      *
      * @return {@code true} if the gate was newly opened
      */
-    static boolean record(MinecraftServer server, UUID participant, Identifier gate) {
+    static boolean record(MinecraftServer server, UUID participant, Identifier gate, Identifier deed) {
         if (server == null || participant == null) return false;
+        EventDeeds.report(server, participant, deed);
         return ProgressionGates.open(server, participant, gate);
     }
 

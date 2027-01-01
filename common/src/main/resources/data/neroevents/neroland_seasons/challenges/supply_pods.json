@@ -1,0 +1,13 @@
+{
+  "icon": "neroevents:supply_beacon",
+  "requires_mods": [
+    "neroevents"
+  ],
+  "deed": "neroevents:supply_claimed",
+  "steps": [
+    1,
+    4,
+    10
+  ],
+  "daily": 2
+}

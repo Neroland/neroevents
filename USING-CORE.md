@@ -5,7 +5,7 @@ and is never bundled into the NeroEvents jar.
 
 ## How the build resolves Core
 
-- The version is pinned once, as `nerolandcore_version` in `gradle.properties` (currently `1.39.2`).
+- The version is pinned once, as `nerolandcore_version` in `gradle.properties` (currently `1.42.0`).
 - Each loader node depends on `za.co.neroland.nerolandcore:nerolandcore-<loader>-<mc>:<version>`.
 - `stonecutter.gradle.kts` resolves it from `mavenLocal()` first (a Core you published locally with Core's
   `publishToMavenLocal`), then from Core's GitHub Packages Maven
@@ -37,6 +37,7 @@ NeoForge and Forge entry points, which attach Core's deferred registers to the m
 | `event.CoreEvents.onProgression`, `progression.GateScope` | `progression/QuestHooks` | hearing the `neroevents:hook/supply_beacon` hook gate |
 | `progression.ProgressionGates` (`open` / `close` / `isOpen`, offline-capable) | `progression/EventMilestones`, `progression/QuestHooks`, `event/world/ServerWorldView` | personal record gates, the hook re-arm, and counting online gate holders for `conditions.requires_gate` |
 | `event.ThresholdEvents.fire` (with `neroevents` as the source) | `progression/EventMilestones`, `economy/MarketShockRequests`, `storm/StormChannel`, `war/WarChannel` | the world channels `neroevents:event_resolved`, `chain_resolved`, `boss_defeated`, `storm` and `war_resolved`, and market-shock requests on `neroevents:market_shock_request`; scopes are event types, stories, places and factions, never players |
+| `deed.Deeds` | `progression/EventDeeds` | tells Core each time a player is credited, so that Trophy Seasons can count it; nothing is stored |
 | `event.ThresholdEvents.onCrossing` | `economy/EconomySignals`, `compat/creatures/CreaturesCompat` | NeroEconomy's world signals, and NeroCreatures' falling `boss_pressure` crossing (a boss fell in a dimension) |
 | `data.PlayerDataErasure`, `data.PlayerDataEraser` | `data/NeroEventsData` | the shared per-player erasure hook (registered early in common init) |
 | `data.SavedDataRecovery` (`get`, `backupNow`) | `event/persist/EventEngineState`, `history/EventHistoryState`, `reward/RewardLedgerState`, `reward/RewardCrateState`, `privacy/PrivacyOptOuts`, `payload/debris/WreckState` | crash-safe loading plus a last-known-good backup for every NeroEvents `SavedData`; `backupNow` after erasing a player |

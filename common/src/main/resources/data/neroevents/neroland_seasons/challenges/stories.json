@@ -1,0 +1,13 @@
+{
+  "icon": "neroevents:reward_crate_token",
+  "requires_mods": [
+    "neroevents"
+  ],
+  "deed": "neroevents:story_finished",
+  "steps": [
+    1,
+    2,
+    4
+  ],
+  "daily": 1
+}

@@ -1,0 +1,13 @@
+{
+  "icon": "neroevents:event_console",
+  "requires_mods": [
+    "neroevents"
+  ],
+  "deed": "neroevents:event_joined",
+  "steps": [
+    2,
+    6,
+    15
+  ],
+  "daily": 3
+}
