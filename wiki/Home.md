@@ -2,7 +2,7 @@
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
 Minecraft 1.21.1 through 26.4.1 run on all three loaders.
-Use Neroland Core 1.39.2 or newer (below 2.0) for the same Minecraft version and loader.
+Use Neroland Core 1.42.0 or newer (below 2.0) for the same Minecraft version and loader.
 
 Player- and server-owner documentation for **NeroEvents**, part of the Neroland ecosystem. Built on
 **Neroland Core**.
@@ -55,7 +55,9 @@ raids, invasions, the world boss, market shocks and faction wars join in when th
 - [NeroLink app and notifications](NeroLink-Companion.md) — the companion app: events, your rewards,
   reminders
 - [NeroEconomy integration](NeroEconomy-Integration.md) — what changes when NeroEconomy is installed
+- [Colony Watch Post](Colony-Watch-Post.md): a building for NeroColonies whose Lookout warns you of events
 - [NeroQuests integration](NeroQuests-Integration.md) — the *Event Log* quest chapter
+- [Trophy Seasons](Trophy-Seasons.md) — what counts towards the season challenges of NeroTrophies
 - [Create Compatibility](Create-Compatibility.md) — which blocks Create's contraptions leave in place, and why
 
 ## Privacy
