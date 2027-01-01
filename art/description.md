@@ -39,7 +39,7 @@ All optional. Supply drops, meteor showers, wrecks and the Wreckfall story work 
 - [NeroCreatures](https://www.curseforge.com/minecraft/mc-mods/nerocreatures): pirate raids, alien invasions and a world boss.
 - [NeroFactions](https://www.curseforge.com/minecraft/mc-mods/nerofactions): faction wars over a ring of beacons.
 - [NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy): events pay credits, and market shocks move prices for a while.
-- [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies): colony land is protected from craters and wrecks.
+- [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies): colony land is protected from craters and wrecks. Colonies can also build a Watch Post that tells everybody when an event is coming.
 - [NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests): the Event Log chapter, with a Supply Beacon that lets you call your own drop.
 
 ## Good to know

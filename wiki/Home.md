@@ -55,6 +55,7 @@ raids, invasions, the world boss, market shocks and faction wars join in when th
 - [NeroLink app and notifications](NeroLink-Companion.md) — the companion app: events, your rewards,
   reminders
 - [NeroEconomy integration](NeroEconomy-Integration.md) — what changes when NeroEconomy is installed
+- [Colony Watch Post](Colony-Watch-Post.md): a building for NeroColonies whose Lookout warns you of events
 - [NeroQuests integration](NeroQuests-Integration.md) — the *Event Log* quest chapter
 - [Trophy Seasons](Trophy-Seasons.md) — what counts towards the season challenges of NeroTrophies
 - [Create Compatibility](Create-Compatibility.md) — which blocks Create's contraptions leave in place, and why
