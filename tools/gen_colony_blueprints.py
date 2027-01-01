@@ -7,7 +7,7 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
 NeroColonies builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``. NeroEvents ships one
-chain there, levels I to III, with a duty file (NeroColonies 1.15.0 and later: a Lookout tells the colony's people when a
+chain there, levels I to III, with a duty file (NeroColonies 2.0.0 and later: a Lookout tells the colony's people when a
 server event is coming or begins, and rings the bell). All of it is data: NeroEvents never depends on NeroColonies.
 
 - Level I: 9 x 9, a lookout tower trimmed with salvaged plating over a small ops room with an Event Console.
@@ -430,7 +430,7 @@ def listed(key, rows):
 
 
 def duty_text():
-    """The job the building gives (NeroColonies 1.15.0 and later)."""
+    """The job the building gives (NeroColonies 2.0.0 and later)."""
     parts = [listed("buildings", ["%s:%s" % (OWN, bid_of(level)) for level in LEVELS]),
              '  "kind": %s' % json.dumps(DUTY["kind"])]
     for key, value in DUTY.items():

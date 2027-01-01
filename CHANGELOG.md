@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The **Watch Post** for NeroColonies 1.15.0 and later: a lookout tower in three levels, with an Event Console in its ops
+- The **Watch Post** for NeroColonies 2.0.0 and later: a lookout tower in three levels, with an Event Console in its ops
   room. Its Lookout tells the colony's people when an event is coming or begins, and rings a bell.
 
 ### Changed

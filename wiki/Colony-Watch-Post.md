@@ -1,7 +1,7 @@
 # Colony Watch Post
 
 The **Watch Post** is a building for [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies). Its
-Lookout keeps an eye on the server's events and warns the colony. It needs NeroColonies 1.15.0 or later. Without
+Lookout keeps an eye on the server's events and warns the colony. It needs NeroColonies 2.0.0 or later. Without
 NeroColonies nothing changes: the building is only data, and NeroEvents gets no new block or item from it.
 
 ![The three levels of the Watch Post](https://raw.githubusercontent.com/Neroland/neroevents/main/art/colony/neroevents_watch_post.png)
