@@ -7,28 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.22.0] - 2027-01-01
-
-### Added
-
-- The **Watch Post** for NeroColonies 2.0.0 and later: a lookout tower in three levels, with an Event Console in its ops
-  room. Its Lookout tells the colony's people when an event is coming or begins, and rings a bell.
-
-### Changed
-
-- Built against NeoForge 26.4.1.9-beta on Minecraft 26.4.1.
-
 ## [0.21.0] - 2027-01-01
 
 ### Added
 
 - Events you take part in, supply pods, raids and stories count towards NeroTrophies' Trophy Seasons: four season
   challenges.
+- The **Watch Post** for NeroColonies 2.0.0 and later: a lookout tower in three levels, with an Event Console in its ops
+  room. Its Lookout tells the colony's people when an event is coming or begins, and rings a bell.
 
 ### Changed
 
 - Needs Neroland Core 1.42.0.
 - Crash reports leave out follow-up errors that another mod's failed start causes.
+- Built against NeoForge 26.4.1.9-beta on Minecraft 26.4.1.
 
 ### Fixed
 
